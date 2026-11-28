@@ -26,6 +26,7 @@ Every Vulkos run in the project, in order. Each run has its own folder under `ph
 | [v2](physical/2026-10-30_v2_training/) | 30 Oct | v2 training | RTL only: on-chip learning added; config unchanged | 100 | 1,009 | 9,854.45 | 59.75 % | +72.57 | +0.116 | 366.3 | 166 | 1 | 0 / 0 / 0 |
 | [v3](physical/2026-11-06_v3_preprocessing/) | 6 Nov | v3 preprocessing | RTL only: on-chip 8×8 → 4×4 preprocessing added; config unchanged | 100 | 1,306 | 13,541.70 | 82.10 % | +72.88 | +0.108 | 509.5 | 214 | 1 | 0 / 0 / 0 |
 | [v3.1](physical/2026-11-11_v3.1_repair_at_slow_corner/) | 11 Nov | v3 | `DEFAULT_CORNER` = slow corner (`max_ss_100C_1v60`) | 100 | 1,306 | 13,541.70 | 82.10 % | +72.88 | +0.106 | 509.5 | 214 | 1 | 0 / 0 / 0 |
+| [v3.2](physical/2026-11-11_v3.2_max_fanout_6/) | 11 Nov | v3 | + `MAX_FANOUT_CONSTRAINT` 10 → 6 | 100 | 1,380 | 14,358.80 | 87.06 % | +69.69 | +0.134 | 547.8 | 75 | 1 | 0 / 0 / 0 |
 
 ---
 
@@ -765,4 +766,35 @@ The violation limits are not relaxed. `MAX_TRANSITION_CONSTRAINT` (0.75 ns) and 
 **Decision.**
 - Keep the setting. It is harmless and makes the reports focus on the worst corner.
 - Next, attack the buffering itself. First, lower the maximum fanout, so that each inserted buffer drives fewer pins and leaves more margin for the real wire load.
+
+### 7.2 Run v3.2: max fanout 6
+
+**Change.** `"MAX_FANOUT_CONSTRAINT": 6` in the `pdk::sky130A` block (default 10). The v3.1 setting is kept.
+
+**Motivation.** v3.1 showed that the post-placement repair already fixes every violation it can see, but with estimated wires. Each buffer it inserts may drive up to 10 pins, which leaves little margin once the real routed wires add their load.
+
+With a limit of 6, the repair must split each large net into more, smaller branches. Each buffer then drives less load, and its output edge stays faster even after routing. The limit also applies at sign-off, so this makes the check **stricter**, not looser.
+
+**Result: slew violations 214 → 75 (−65 %).** None remain at the typical corner.
+
+| | v3.1 | v3.2 |
+|---|---:|---:|
+| Slew violations (worst corner / typical corner) | 214 / 11 | **75 / 0** |
+| Fanout violations | 1 (clock root 16 > 10) | 1 (clock root 16 > 6) |
+| Buffers inserted by the post-placement repair | 81 in 34 nets | **157 in 55 nets** |
+| `clkdlybuf4s25_1` cells in the design | 74 | 169 |
+| Standard cells / utilisation | 1,306 / 82.10 % | 1,380 / **87.06 %** |
+| Wire length | 33,287 µm | 41,300 µm (+24 %) |
+| Power (worst corner) | 509.5 µW | 547.8 µW (+7.5 %) |
+| Worst setup slack | +72.88 ns | +69.69 ns |
+
+**Why it worked, and why only partly.**
+- **It worked** because smaller fanout per buffer means less capacitance on each net, and slew grows with load. The repair now handles 55 nets instead of 34.
+- **The remaining 75 violations sit on just 10 nets, and every one is driven by the weak delay cell `clkdlybuf4s25_1`.** The repair keeps choosing this cell for buffering; the design now has 169 of them. It is a *delay* cell, built to be slow, with a weak output stage. Even with 6 loads, it cannot meet 0.75 ns once real wires are attached.
+- **The clock-root violation is untouched.** It belongs to the clock tree, which this setting does not control, and it is now measured against the stricter limit of 6.
+- **The cost:** +4.96 points of utilisation, +24 % wire length and +7.5 % power, all from the extra buffers. Utilisation of 87 % leaves little room for further buffering.
+
+**Decision.**
+- Keep max fanout 6.
+- Next, stop the flow from using weak delay cells as buffers, so that it has to use proper buffers that can drive the load.
 

@@ -1,0 +1,879 @@
+[
+  {
+    "experiment": "full",
+    "seed": -1,
+    "n_train": 360,
+    "real": {
+      "status": "infeasible",
+      "solver_status": 2,
+      "message": "The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)",
+      "witness": null
+    },
+    "bounded": {
+      "status": "infeasible",
+      "solver_status": 2,
+      "message": "The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)",
+      "witness": null
+    }
+  },
+  {
+    "experiment": "general",
+    "seed": 0,
+    "n_train": 270,
+    "real": {
+      "status": "infeasible",
+      "solver_status": 2,
+      "message": "The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)",
+      "witness": null
+    },
+    "bounded": {
+      "status": "infeasible",
+      "solver_status": 2,
+      "message": "The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)",
+      "witness": null
+    }
+  },
+  {
+    "experiment": "general",
+    "seed": 1,
+    "n_train": 270,
+    "real": {
+      "status": "infeasible",
+      "solver_status": 2,
+      "message": "The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)",
+      "witness": null
+    },
+    "bounded": {
+      "status": "infeasible",
+      "solver_status": 2,
+      "message": "The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)",
+      "witness": null
+    }
+  },
+  {
+    "experiment": "general",
+    "seed": 2,
+    "n_train": 270,
+    "real": {
+      "status": "infeasible",
+      "solver_status": 2,
+      "message": "The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)",
+      "witness": null
+    },
+    "bounded": {
+      "status": "infeasible",
+      "solver_status": 2,
+      "message": "The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)",
+      "witness": null
+    }
+  },
+  {
+    "experiment": "general",
+    "seed": 3,
+    "n_train": 270,
+    "real": {
+      "status": "infeasible",
+      "solver_status": 2,
+      "message": "The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)",
+      "witness": null
+    },
+    "bounded": {
+      "status": "infeasible",
+      "solver_status": 2,
+      "message": "The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)",
+      "witness": null
+    }
+  },
+  {
+    "experiment": "general",
+    "seed": 4,
+    "n_train": 270,
+    "real": {
+      "status": "infeasible",
+      "solver_status": 2,
+      "message": "The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)",
+      "witness": null
+    },
+    "bounded": {
+      "status": "infeasible",
+      "solver_status": 2,
+      "message": "The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)",
+      "witness": null
+    }
+  },
+  {
+    "experiment": "general",
+    "seed": 5,
+    "n_train": 270,
+    "real": {
+      "status": "infeasible",
+      "solver_status": 2,
+      "message": "The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)",
+      "witness": null
+    },
+    "bounded": {
+      "status": "infeasible",
+      "solver_status": 2,
+      "message": "The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)",
+      "witness": null
+    }
+  },
+  {
+    "experiment": "general",
+    "seed": 6,
+    "n_train": 270,
+    "real": {
+      "status": "infeasible",
+      "solver_status": 2,
+      "message": "The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)",
+      "witness": null
+    },
+    "bounded": {
+      "status": "infeasible",
+      "solver_status": 2,
+      "message": "The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)",
+      "witness": null
+    }
+  },
+  {
+    "experiment": "general",
+    "seed": 7,
+    "n_train": 270,
+    "real": {
+      "status": "infeasible",
+      "solver_status": 2,
+      "message": "The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)",
+      "witness": null
+    },
+    "bounded": {
+      "status": "infeasible",
+      "solver_status": 2,
+      "message": "The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)",
+      "witness": null
+    }
+  },
+  {
+    "experiment": "general",
+    "seed": 8,
+    "n_train": 270,
+    "real": {
+      "status": "infeasible",
+      "solver_status": 2,
+      "message": "The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)",
+      "witness": null
+    },
+    "bounded": {
+      "status": "infeasible",
+      "solver_status": 2,
+      "message": "The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)",
+      "witness": null
+    }
+  },
+  {
+    "experiment": "general",
+    "seed": 9,
+    "n_train": 270,
+    "real": {
+      "status": "infeasible",
+      "solver_status": 2,
+      "message": "The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)",
+      "witness": null
+    },
+    "bounded": {
+      "status": "infeasible",
+      "solver_status": 2,
+      "message": "The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)",
+      "witness": null
+    }
+  },
+  {
+    "experiment": "demo",
+    "seed": 0,
+    "n_train": 40,
+    "real": {
+      "status": "infeasible",
+      "solver_status": 2,
+      "message": "The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)",
+      "witness": null
+    },
+    "bounded": {
+      "status": "infeasible",
+      "solver_status": 2,
+      "message": "The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)",
+      "witness": null
+    }
+  },
+  {
+    "experiment": "demo",
+    "seed": 1,
+    "n_train": 40,
+    "real": {
+      "status": "infeasible",
+      "solver_status": 2,
+      "message": "The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)",
+      "witness": null
+    },
+    "bounded": {
+      "status": "infeasible",
+      "solver_status": 2,
+      "message": "The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)",
+      "witness": null
+    }
+  },
+  {
+    "experiment": "demo",
+    "seed": 2,
+    "n_train": 40,
+    "real": {
+      "status": "infeasible",
+      "solver_status": 2,
+      "message": "The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)",
+      "witness": null
+    },
+    "bounded": {
+      "status": "infeasible",
+      "solver_status": 2,
+      "message": "The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)",
+      "witness": null
+    }
+  },
+  {
+    "experiment": "demo",
+    "seed": 3,
+    "n_train": 40,
+    "real": {
+      "status": "infeasible",
+      "solver_status": 2,
+      "message": "The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)",
+      "witness": null
+    },
+    "bounded": {
+      "status": "infeasible",
+      "solver_status": 2,
+      "message": "The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)",
+      "witness": null
+    }
+  },
+  {
+    "experiment": "demo",
+    "seed": 4,
+    "n_train": 40,
+    "real": {
+      "status": "infeasible",
+      "solver_status": 2,
+      "message": "The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)",
+      "witness": null
+    },
+    "bounded": {
+      "status": "infeasible",
+      "solver_status": 2,
+      "message": "The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)",
+      "witness": null
+    }
+  },
+  {
+    "experiment": "demo",
+    "seed": 5,
+    "n_train": 40,
+    "real": {
+      "status": "infeasible",
+      "solver_status": 2,
+      "message": "The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)",
+      "witness": null
+    },
+    "bounded": {
+      "status": "infeasible",
+      "solver_status": 2,
+      "message": "The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)",
+      "witness": null
+    }
+  },
+  {
+    "experiment": "demo",
+    "seed": 6,
+    "n_train": 40,
+    "real": {
+      "status": "feasible",
+      "solver_status": 0,
+      "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+      "witness": [
+        0.0,
+        -2.0,
+        -8.0,
+        0.0,
+        0.0,
+        6.0,
+        6.0,
+        0.0,
+        0.0,
+        6.0,
+        -2.0,
+        0.0,
+        0.0,
+        -2.0,
+        -4.0,
+        2.0,
+        3.0
+      ]
+    },
+    "bounded": {
+      "status": "feasible",
+      "solver_status": 0,
+      "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+      "witness": [
+        7.0,
+        -1.0,
+        -8.0,
+        7.0,
+        7.0,
+        7.0,
+        7.0,
+        7.0,
+        7.0,
+        7.0,
+        -1.0,
+        7.0,
+        7.0,
+        -1.0,
+        -2.0,
+        7.0,
+        -3.0
+      ]
+    }
+  },
+  {
+    "experiment": "demo",
+    "seed": 7,
+    "n_train": 40,
+    "real": {
+      "status": "infeasible",
+      "solver_status": 2,
+      "message": "The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)",
+      "witness": null
+    },
+    "bounded": {
+      "status": "infeasible",
+      "solver_status": 2,
+      "message": "The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)",
+      "witness": null
+    }
+  },
+  {
+    "experiment": "demo",
+    "seed": 8,
+    "n_train": 40,
+    "real": {
+      "status": "infeasible",
+      "solver_status": 2,
+      "message": "The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)",
+      "witness": null
+    },
+    "bounded": {
+      "status": "infeasible",
+      "solver_status": 2,
+      "message": "The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)",
+      "witness": null
+    }
+  },
+  {
+    "experiment": "demo",
+    "seed": 9,
+    "n_train": 40,
+    "real": {
+      "status": "feasible",
+      "solver_status": 0,
+      "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+      "witness": [
+        0.0,
+        0.0,
+        -2.0,
+        0.0,
+        0.0,
+        0.0,
+        4.0,
+        0.0,
+        0.0,
+        2.0,
+        -0.0,
+        0.0,
+        0.0,
+        0.0,
+        -2.0,
+        2.0,
+        1.0
+      ]
+    },
+    "bounded": {
+      "status": "feasible",
+      "solver_status": 0,
+      "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+      "witness": [
+        7.0,
+        5.0,
+        -7.0,
+        7.0,
+        7.0,
+        -5.0,
+        7.0,
+        7.0,
+        7.0,
+        7.0,
+        6.0,
+        7.0,
+        7.0,
+        -6.0,
+        -8.0,
+        7.0,
+        7.0
+      ]
+    }
+  },
+  {
+    "experiment": "demo",
+    "seed": 10,
+    "n_train": 40,
+    "real": {
+      "status": "infeasible",
+      "solver_status": 2,
+      "message": "The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)",
+      "witness": null
+    },
+    "bounded": {
+      "status": "infeasible",
+      "solver_status": 2,
+      "message": "The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)",
+      "witness": null
+    }
+  },
+  {
+    "experiment": "demo",
+    "seed": 11,
+    "n_train": 40,
+    "real": {
+      "status": "infeasible",
+      "solver_status": 2,
+      "message": "The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)",
+      "witness": null
+    },
+    "bounded": {
+      "status": "infeasible",
+      "solver_status": 2,
+      "message": "The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)",
+      "witness": null
+    }
+  },
+  {
+    "experiment": "demo",
+    "seed": 12,
+    "n_train": 40,
+    "real": {
+      "status": "infeasible",
+      "solver_status": 2,
+      "message": "The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)",
+      "witness": null
+    },
+    "bounded": {
+      "status": "infeasible",
+      "solver_status": 2,
+      "message": "The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)",
+      "witness": null
+    }
+  },
+  {
+    "experiment": "demo",
+    "seed": 13,
+    "n_train": 40,
+    "real": {
+      "status": "infeasible",
+      "solver_status": 2,
+      "message": "The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)",
+      "witness": null
+    },
+    "bounded": {
+      "status": "infeasible",
+      "solver_status": 2,
+      "message": "The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)",
+      "witness": null
+    }
+  },
+  {
+    "experiment": "demo",
+    "seed": 14,
+    "n_train": 40,
+    "real": {
+      "status": "infeasible",
+      "solver_status": 2,
+      "message": "The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)",
+      "witness": null
+    },
+    "bounded": {
+      "status": "infeasible",
+      "solver_status": 2,
+      "message": "The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)",
+      "witness": null
+    }
+  },
+  {
+    "experiment": "demo",
+    "seed": 15,
+    "n_train": 40,
+    "real": {
+      "status": "infeasible",
+      "solver_status": 2,
+      "message": "The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)",
+      "witness": null
+    },
+    "bounded": {
+      "status": "infeasible",
+      "solver_status": 2,
+      "message": "The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)",
+      "witness": null
+    }
+  },
+  {
+    "experiment": "demo",
+    "seed": 16,
+    "n_train": 40,
+    "real": {
+      "status": "infeasible",
+      "solver_status": 2,
+      "message": "The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)",
+      "witness": null
+    },
+    "bounded": {
+      "status": "infeasible",
+      "solver_status": 2,
+      "message": "The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)",
+      "witness": null
+    }
+  },
+  {
+    "experiment": "demo",
+    "seed": 17,
+    "n_train": 40,
+    "real": {
+      "status": "infeasible",
+      "solver_status": 2,
+      "message": "The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)",
+      "witness": null
+    },
+    "bounded": {
+      "status": "infeasible",
+      "solver_status": 2,
+      "message": "The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)",
+      "witness": null
+    }
+  },
+  {
+    "experiment": "demo",
+    "seed": 18,
+    "n_train": 40,
+    "real": {
+      "status": "infeasible",
+      "solver_status": 2,
+      "message": "The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)",
+      "witness": null
+    },
+    "bounded": {
+      "status": "infeasible",
+      "solver_status": 2,
+      "message": "The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)",
+      "witness": null
+    }
+  },
+  {
+    "experiment": "demo",
+    "seed": 19,
+    "n_train": 40,
+    "real": {
+      "status": "feasible",
+      "solver_status": 0,
+      "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+      "witness": [
+        0.0,
+        -2.0,
+        -3.0,
+        0.0,
+        0.0,
+        4.0,
+        2.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        -0.0,
+        -1.0,
+        2.0,
+        0.0
+      ]
+    },
+    "bounded": {
+      "status": "feasible",
+      "solver_status": 0,
+      "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+      "witness": [
+        7.0,
+        -6.0,
+        -8.0,
+        7.0,
+        7.0,
+        7.0,
+        6.0,
+        7.0,
+        7.0,
+        7.0,
+        0.0,
+        7.0,
+        7.0,
+        -8.0,
+        5.0,
+        7.0,
+        2.0
+      ]
+    }
+  },
+  {
+    "experiment": "demo",
+    "seed": 20,
+    "n_train": 40,
+    "real": {
+      "status": "infeasible",
+      "solver_status": 2,
+      "message": "The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)",
+      "witness": null
+    },
+    "bounded": {
+      "status": "infeasible",
+      "solver_status": 2,
+      "message": "The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)",
+      "witness": null
+    }
+  },
+  {
+    "experiment": "demo",
+    "seed": 21,
+    "n_train": 40,
+    "real": {
+      "status": "infeasible",
+      "solver_status": 2,
+      "message": "The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)",
+      "witness": null
+    },
+    "bounded": {
+      "status": "infeasible",
+      "solver_status": 2,
+      "message": "The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)",
+      "witness": null
+    }
+  },
+  {
+    "experiment": "demo",
+    "seed": 22,
+    "n_train": 40,
+    "real": {
+      "status": "infeasible",
+      "solver_status": 2,
+      "message": "The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)",
+      "witness": null
+    },
+    "bounded": {
+      "status": "infeasible",
+      "solver_status": 2,
+      "message": "The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)",
+      "witness": null
+    }
+  },
+  {
+    "experiment": "demo",
+    "seed": 23,
+    "n_train": 40,
+    "real": {
+      "status": "infeasible",
+      "solver_status": 2,
+      "message": "The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)",
+      "witness": null
+    },
+    "bounded": {
+      "status": "infeasible",
+      "solver_status": 2,
+      "message": "The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)",
+      "witness": null
+    }
+  },
+  {
+    "experiment": "demo",
+    "seed": 24,
+    "n_train": 40,
+    "real": {
+      "status": "infeasible",
+      "solver_status": 2,
+      "message": "The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)",
+      "witness": null
+    },
+    "bounded": {
+      "status": "infeasible",
+      "solver_status": 2,
+      "message": "The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)",
+      "witness": null
+    }
+  },
+  {
+    "experiment": "demo",
+    "seed": 25,
+    "n_train": 40,
+    "real": {
+      "status": "infeasible",
+      "solver_status": 2,
+      "message": "The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)",
+      "witness": null
+    },
+    "bounded": {
+      "status": "infeasible",
+      "solver_status": 2,
+      "message": "The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)",
+      "witness": null
+    }
+  },
+  {
+    "experiment": "demo",
+    "seed": 26,
+    "n_train": 40,
+    "real": {
+      "status": "feasible",
+      "solver_status": 0,
+      "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+      "witness": [
+        0.0,
+        -0.0,
+        -2.0,
+        0.0,
+        0.0,
+        0.0,
+        -0.0,
+        0.0,
+        0.0,
+        4.0,
+        6.0,
+        0.0,
+        0.0,
+        -2.0,
+        -4.0,
+        0.0,
+        1.0
+      ]
+    },
+    "bounded": {
+      "status": "feasible",
+      "solver_status": 0,
+      "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+      "witness": [
+        7.0,
+        7.0,
+        0.0,
+        7.0,
+        7.0,
+        -6.0,
+        7.0,
+        7.0,
+        7.0,
+        7.0,
+        7.0,
+        7.0,
+        7.0,
+        -8.0,
+        -8.0,
+        7.0,
+        -0.0
+      ]
+    }
+  },
+  {
+    "experiment": "demo",
+    "seed": 27,
+    "n_train": 40,
+    "real": {
+      "status": "infeasible",
+      "solver_status": 2,
+      "message": "The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)",
+      "witness": null
+    },
+    "bounded": {
+      "status": "infeasible",
+      "solver_status": 2,
+      "message": "The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)",
+      "witness": null
+    }
+  },
+  {
+    "experiment": "demo",
+    "seed": 28,
+    "n_train": 40,
+    "real": {
+      "status": "feasible",
+      "solver_status": 0,
+      "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+      "witness": [
+        0.0,
+        -2.0,
+        -0.0,
+        0.0,
+        0.0,
+        -0.0,
+        -0.0,
+        0.0,
+        0.0,
+        2.0,
+        2.0,
+        0.0,
+        0.0,
+        0.0,
+        -2.0,
+        2.0,
+        1.0
+      ]
+    },
+    "bounded": {
+      "status": "feasible",
+      "solver_status": 0,
+      "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+      "witness": [
+        7.0,
+        -8.0,
+        6.0,
+        7.0,
+        7.0,
+        0.0,
+        0.0,
+        7.0,
+        7.0,
+        7.0,
+        7.0,
+        7.0,
+        7.0,
+        0.0,
+        -7.0,
+        7.0,
+        1.0
+      ]
+    }
+  },
+  {
+    "experiment": "demo",
+    "seed": 29,
+    "n_train": 40,
+    "real": {
+      "status": "infeasible",
+      "solver_status": 2,
+      "message": "The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)",
+      "witness": null
+    },
+    "bounded": {
+      "status": "infeasible",
+      "solver_status": 2,
+      "message": "The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)",
+      "witness": null
+    }
+  }
+]

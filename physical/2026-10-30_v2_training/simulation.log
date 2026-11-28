@@ -1,0 +1,25 @@
+PASS case 1: x=0000 train=0 target=0 score=-1 pred=0 updated=0 cycles=17
+PASS case 2: x=0001 train=0 target=0 score=-3 pred=0 updated=0 cycles=17
+PASS case 3: x=0002 train=0 target=0 score=2 pred=1 updated=0 cycles=17
+PASS case 4: x=0003 train=0 target=0 score=0 pred=1 updated=0 cycles=17
+PASS case 5: x=0000 train=0 target=0 score=0 pred=1 updated=0 cycles=17
+PASS case 6: x=ffff train=0 target=0 score=-160 pred=0 updated=0 cycles=17
+PASS case 7: x=ffff train=0 target=0 score=143 pred=1 updated=0 cycles=17
+PASS case 8: x=0000 train=0 target=0 score=0 pred=1 updated=0 cycles=17
+PASS case 9: x=8000 train=1 target=1 score=0 pred=1 updated=0 cycles=17
+PASS case 10: x=8000 train=1 target=0 score=0 pred=1 updated=1 cycles=34
+PASS case 11: x=8000 train=0 target=0 score=-2 pred=0 updated=0 cycles=17
+PASS case 12: x=8000 train=1 target=0 score=-2 pred=0 updated=0 cycles=17
+PASS case 13: x=0000 train=1 target=0 score=0 pred=1 updated=1 cycles=34
+PASS case 14: x=0003 train=1 target=1 score=-3 pred=0 updated=1 cycles=34
+PASS case 15: x=0001 train=1 target=1 score=-25 pred=0 updated=1 cycles=34
+PASS case 16: x=0001 train=1 target=0 score=23 pred=1 updated=1 cycles=34
+PASS case 17: x=ffff train=1 target=1 score=-97 pred=0 updated=1 cycles=34
+PASS case 18: x=ffff train=1 target=0 score=80 pred=1 updated=1 cycles=34
+PASS case 19: x=0001 train=1 target=0 score=0 pred=1 updated=1 cycles=34
+PASS case 20: x=0002 train=1 target=1 score=-1 pred=0 updated=1 cycles=34
+PASS case 21: x=0003 train=1 target=0 score=0 pred=1 updated=1 cycles=34
+PASS case 22: x=0002 train=1 target=1 score=-1 pred=0 updated=1 cycles=34
+PASS case 23: x=0001 train=0 target=0 score=-2 pred=0 updated=0 cycles=17
+ALL RTL INFERENCE AND TRAINING TESTS PASSED (23 transactions)
+tb/tb_v2_training.v:573: $finish called at 15140000 (1ps)

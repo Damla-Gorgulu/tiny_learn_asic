@@ -23,6 +23,7 @@ Every Vulkos run in the project, in order. Each run has its own folder under `ph
 | Run | Date | RTL | What changed | Clock period (ns) | Std cells | Cell area (µm²) | Utilisation | Setup slack (ns) | Hold slack (ns) | Power, worst corner (µW) | Slew viol. | Fanout viol. | DRC / LVS / antenna |
 |---|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---|
 | [v1](physical/2026-10-28_v1_inference_baseline/) | 28 Oct | v1 inference | Default Vulkos config (baseline) | 100 | 910 | 8,784.68 | 53.26 % | +70.53 | +0.136 | 268.9 | 115 | 1 | 0 / 0 / 0 |
+| [v2](physical/2026-10-30_v2_training/) | 30 Oct | v2 training | RTL only: on-chip learning added; config unchanged | 100 | 1,009 | 9,854.45 | 59.75 % | +72.57 | +0.116 | 366.3 | 166 | 1 | 0 / 0 / 0 |
 
 ---
 
@@ -318,3 +319,119 @@ Default limits applied by the flow: maximum slew 0.75 ns, maximum fanout 10.
 
 - **Keep v1 as the inference-only baseline** and move straight to adding on-chip learning.
 - **Leave the slew and fanout violations for now.** Learning will add logic and change how the cells are placed and connected, so fixing these violations now could be wasted effort. They will be addressed on the complete design.
+
+---
+
+## 3. On-chip training RTL and physical run (v2)
+
+| | |
+|---|---|
+| **Original date** | 30 Oct 2026 |
+| **Replicated** | 28 Nov 2026, Vulkos run `RUN_2026-11-28_22-13-57` (tag `v2-training`) |
+| **Files** | [`rtl/v2_training/`](rtl/v2_training/tt_um_tinylearn.v), [`tb/tb_v2_training.v`](tb/tb_v2_training.v), [`physical/2026-10-30_v2_training/`](physical/2026-10-30_v2_training/) |
+| **Replication check** | All physical metrics identical to the original run |
+
+### 3.1 Motivation
+
+The v1 run used 53.26 % of the tile, which leaves about 47 % free. This iteration adds the feature that makes the project an *on-chip learning* chip: the chip updates its own weights when it makes a mistake. Two questions:
+
+1. **Function.** Does the hardware update rule behave exactly like the Python model? That means updating only on a wrong prediction, ±1 steps, and saturation at −8/+7 and −32/+31.
+2. **Cost.** How much area, power and timing does learning add on top of inference? Does the design still fit one tile?
+
+The config is kept **identical to v1**, so every change in the metrics is caused by the learning logic alone.
+
+### 3.2 Verilog design (`rtl/v2_training/tt_um_tinylearn.v`)
+
+**Same pins and commands as v1.** EXECUTE now also reads two pins:
+- `uio_in[5]`: train enable
+- `uio_in[4]`: true label
+
+**Learning reuses the inference datapath:**
+- The prediction is made first, exactly as in v1.
+- If training is enabled and the prediction is wrong, the chip walks through the 16 pixels again. For each pixel that is on, it adds +1 (label 1) or −1 (label 0) to that pixel's weight. A weight that is already at its limit is left unchanged.
+- One more cycle updates the bias in the same way.
+- Updates happen one weight per cycle using the same pixel counter, so there is a single small ±1 adder rather than 16.
+
+**New registers (+5 flip-flops, 116 in total):**
+- a wider state register (5 states)
+- train mode
+- the true label
+- an update flag, shown on `uo_out[3]`
+
+**Latency:**
+- inference or a correctly classified training example: **17 cycles**
+- a misclassified training example: **34 cycles**
+
+The reported prediction is always the one made *before* the update, as in the Python model.
+
+```mermaid
+flowchart LR
+    IDLE((IDLE)) -- "EXECUTE:<br/>acc ← bias, i ← 0, busy ← 1" --> ACC((ACC))
+    ACC -- "pixels 0–14:<br/>add wᵢ if pixel i is on" --> ACC
+    ACC -- "pixel 15 added" --> DEC((DECIDE))
+    DEC -- "inference, or<br/>prediction correct:<br/>done ← 1" --> IDLE
+    DEC -- "training and<br/>prediction wrong:<br/>i ← 0" --> UW((UPDATE<br/>WEIGHTS))
+    UW -- "pixels 0–14:<br/>wᵢ ← wᵢ ± 1 if on<br/>(saturating)" --> UW
+    UW -- "pixel 15 updated" --> UB((UPDATE<br/>BIAS))
+    UB -- "b ← b ± 1 (saturating)<br/>update flag ← 1, done ← 1" --> IDLE
+    IDLE -- "load / write / clear" --> IDLE
+```
+
+### 3.3 Testbench (`tb/tb_v2_training.v`)
+
+**How it works.** As in v1, the testbench drives the chip only through its pins. For every transaction it checks:
+- the score
+- the prediction
+- whether an update happened (`uo_out[3]`)
+- the **exact latency** (17 or 34 cycles)
+- the busy/done handshake
+
+After each training step it also reads back the affected weights and the bias.
+
+| Cases | Group | What it checks |
+|---|---|---|
+| 1–8 | v1 inference tests | Inference is unchanged by the new logic |
+| 9 | Correct training example | No update when the prediction is already right |
+| 10–12 | Negative update | Wrong prediction for label 0: active weight −1, bias −1, inactive weights unchanged. The image is then classified 0, and retraining it changes nothing |
+| 13 | Bias-only update | Empty image: only the bias changes |
+| 14 | Positive update | Wrong prediction for label 1: both active weights +1, bias +1 |
+| 15–16 | Weight saturation | A weight at +7 stays at +7; a weight at −8 stays at −8; the bias still moves |
+| 17–18 | Bias saturation | The bias stays at +31 / −32 while the weights still move |
+| 19–23 | Multi-step training | Four consecutive training examples, with weights and bias checked after each step, then one inference check |
+
+**Result: 23/23 pass.**
+
+### 3.4 Configuration
+
+Unchanged from v1: the default Vulkos Tiny Tapeout config, 100 ns clock, `PL_TARGET_DENSITY_PCT` 60, 1×1 tile.
+
+### 3.5 Results
+
+| Metric | v1 inference | **v2 training** | Change |
+|---|---:|---:|---:|
+| Standard cells | 910 | **1,009** | +99 (+10.9 %) |
+| Standard-cell area | 8,784.68 µm² | **9,854.45 µm²** | **+1,069.77 µm² (+12.18 %)** |
+| Core utilisation | 53.26 % | **59.75 %** | +6.49 points |
+| After synthesis only | 481 cells / 6,474.96 µm² | 564 cells / 7,427.12 µm² | +83 cells / +14.7 % |
+| Flip-flops | 111 | 116 | +5 |
+| Worst setup / hold slack | +70.53 / +0.136 ns | +72.57 / +0.116 ns | No violations |
+| Power, typical / worst corner | 227.9 / 268.9 µW | 311.3 / 366.3 µW | +37 % / +36 % |
+| DRC / LVS / antenna | 0 / 0 / 0 | 0 / 0 / 0 | — |
+| Slew violations | 115 | **166** | +51 |
+| Fanout violations | 1 | 1 | — |
+
+![v2 layout](physical/2026-10-30_v2_training/layout.png)
+
+### 3.6 Interpretation
+
+- **On-chip learning costs about 12 % more cell area,** which is about 6.5 % of the tile. This is small because learning reuses the existing weight registers, pixel counter and control. It only adds a ±1 adder with saturation checks, two extra states and a few control flip-flops.
+- **Timing is still not a concern.** The setup slack even improved slightly, by 2 ns, most likely because cells were placed differently. The critical path still uses under 30 % of the clock period.
+- **Power rose more than area (+36 % against +12 %).** These figures are the flow's estimates with default switching activity, not measurements. They are useful for comparing runs, not as absolute values.
+- **Slew violations grew from 115 to 166.** The cause is the same as in v1: weak `clkdlybuf4s25_1` buffers on high-fanout nets. These nets now include the pixel counter and state bits, which drive both the accumulate path and the update path. Violations still appear only at the slow corner. The clock-root fanout violation (16 branches against a limit of 10) is unchanged.
+- **Limitation of this testbench.** The 23 hand-written cases cover every rule of the update, but not long training sequences on real data. Equivalence with the Python model over full training runs still needs to be shown.
+
+### 3.7 Decision
+
+- **Keep v2 as the trainable design.** It fits the tile with about 40 % of the core still free, and it passes all directed tests.
+- **Check bit-exact equivalence with the Python model before changing the design further,** by replaying the Python training sequences through the RTL.
+

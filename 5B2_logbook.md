@@ -25,6 +25,7 @@ Every Vulkos run in the project, in order. Each run has its own folder under `ph
 | [v1](physical/2026-10-28_v1_inference_baseline/) | 28 Oct | v1 inference | Default Vulkos config (baseline) | 100 | 910 | 8,784.68 | 53.26 % | +70.53 | +0.136 | 268.9 | 115 | 1 | 0 / 0 / 0 |
 | [v2](physical/2026-10-30_v2_training/) | 30 Oct | v2 training | RTL only: on-chip learning added; config unchanged | 100 | 1,009 | 9,854.45 | 59.75 % | +72.57 | +0.116 | 366.3 | 166 | 1 | 0 / 0 / 0 |
 | [v3](physical/2026-11-06_v3_preprocessing/) | 6 Nov | v3 preprocessing | RTL only: on-chip 8×8 → 4×4 preprocessing added; config unchanged | 100 | 1,306 | 13,541.70 | 82.10 % | +72.88 | +0.108 | 509.5 | 214 | 1 | 0 / 0 / 0 |
+| [v3.1](physical/2026-11-11_v3.1_repair_at_slow_corner/) | 11 Nov | v3 | `DEFAULT_CORNER` = slow corner (`max_ss_100C_1v60`) | 100 | 1,306 | 13,541.70 | 82.10 % | +72.88 | +0.106 | 509.5 | 214 | 1 | 0 / 0 / 0 |
 
 ---
 
@@ -722,4 +723,46 @@ Unchanged from v1 and v2: the default Vulkos config, 100 ns clock, `PL_TARGET_DE
 - **v3 is the final functional design.** No further RTL features will be added.
 - **Next, fix the slew and fanout violations through config changes only,** keeping this RTL fixed, and record each change as a separate run.
 - **Then try a shorter clock period,** to use the large setup slack.
+
+---
+
+## 7. Electrical closure: removing the slew and fanout violations (v3.x)
+
+**Goal.** Bring v3 to **0 slew, 0 fanout, 0 capacitance violations**, with DRC, LVS and antenna still clean, inside the same 1×1 tile.
+
+**Method.**
+- The RTL stays fixed at v3; only the config changes.
+- Each run adds **one** change on top of the previous run, so its effect can be measured on its own.
+- Each change is chosen from what the previous run's reports show.
+- Every run has its own folder under `physical/` and its own row in the results table at the top.
+
+The violation limits are not relaxed. `MAX_TRANSITION_CONSTRAINT` (0.75 ns) and the sign-off fanout limit stay as they are, so a lower count means a better layout, not a looser check.
+
+**Starting point (v3).**
+- **214 slew violations on 20 nets.** All are driven by small buffers that the flow inserted, mostly the weak delay cell `clkdlybuf4s25_1`. They appear mainly at the slow corner (`ss`, 100 °C, 1.60 V), and 11 also appear at the typical corner.
+- **1 fanout violation.** The clock root `clkbuf_0_clk` drives 16 branches against a limit of 10.
+
+### 7.1 Run v3.1: repair at the slow corner
+
+**Change.** `"pdk::sky130A": { "DEFAULT_CORNER": "max_ss_100C_1v60" }` (the default was `nom_tt_025C_1v80`).
+
+**Motivation.** Almost all the violations are at the slow corner, while the flow's default corner is the typical one. If the repair steps were sizing buffers at the typical corner, they would leave nets that are fine there but too slow at the slow corner. Making the slow corner the default should make the repair target the worst case.
+
+**Result: no effect.** Cells, area and utilisation are identical, and the counts are still 214 slew and 1 fanout. Slack and wire length changed only in the last digits.
+
+| | v3 | v3.1 |
+|---|---:|---:|
+| Slew violations (worst corner / `nom_ss` corner) | 214 / 183 | 214 / 192 |
+| Fanout violations | 1 | 1 |
+| Post-placement repair | 13 slew + 24 fanout found; 81 buffers in 34 nets; 0 left | identical |
+
+**Why it did not work.**
+- **The assumption was wrong.** The repair step (`repair_design`, after placement) already loads **all 9 corners** and checks the limits at each of them, in both runs. Changing the default corner therefore did not change what it repaired. The setting only matters for steps that work on a single corner.
+- **The real problem is when and with what the repair is done.**
+  - *When:* the repair runs **after placement but before routing**, so it uses *estimated* wire lengths. At that point it reports 0 violations remaining. The 214 violations only appear at sign-off, once the real routed wires are extracted.
+  - *What:* to fix nets it inserts 81 buffers, plus 17 input buffers, mostly the weak `clkdlybuf4s25_1`. These are exactly the cells that drive the failing nets after routing.
+
+**Decision.**
+- Keep the setting. It is harmless and makes the reports focus on the worst corner.
+- Next, attack the buffering itself. First, lower the maximum fanout, so that each inserted buffer drives fewer pins and leaves more margin for the real wire load.
 

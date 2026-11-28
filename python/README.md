@@ -24,6 +24,7 @@ Seeds are fixed, so a re-run gives byte-identical CSV/JSON outputs. `--output DI
 | `src/separability.py` | Pattern collisions, accuracy ceiling, LP / bounded-integer MILP separability |
 | `src/baselines.py` | Majority-class and logistic-regression references |
 | `src/experiments.py` | Full study: splits, training, precision/order/noise/preprocessing experiments, plots, report |
+| `src/pixel_count_study.py` | Baseline study: chip model vs pixel counting (results in `results/pixel_count/`) |
 | `src/export_rtl_vectors.py` | Exports the 30 original teaching trials as golden test vectors for the RTL |
 | `src/validate_rtl_vectors.py` | Independent checker: decodes the vectors and recomputes every value without using the model code |
 | `golden_vectors/` | The exported vectors (`.mem`), per-trial accuracy and audit manifest; see its README |

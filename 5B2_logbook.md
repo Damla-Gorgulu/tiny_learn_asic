@@ -524,3 +524,79 @@ Median held-out balanced accuracy over 30 trials: 84.6773%
 
 The v2 learning engine is verified both functionally and against the reference model. It is the base for all further changes.
 
+---
+
+## 5. Pixel-count baseline study: is the chip just counting pixels?
+
+| | |
+|---|---|
+| **Original date** | 3 Nov 2026 |
+| **Replicated** | 28 Nov 2026, in `python/` (tag `v2.2-baseline-study`) |
+| **Files** | [`python/src/pixel_count_study.py`](python/src/pixel_count_study.py), [`python/results/pixel_count/`](python/results/pixel_count/) |
+| **Replication check** | All result tables byte-identical to the original run |
+
+### 5.1 Motivation
+
+A 0 and a 1 can differ in how much "ink" they contain. If counting how many pixels are on were enough to tell them apart, the chip wouldn't need 16 separate weights. A single counter and one comparison would do, at a fraction of the area. So before committing area to on-chip preprocessing and the final design, this study asks:
+
+1. How well does pixel counting alone classify 0 vs 1?
+2. Is the 16-weight perceptron clearly better?
+3. Does it actually use pixel **positions**?
+
+### 5.2 Test setup
+
+- **Same data as before.** It uses the 30 original teaching-demo trials: the same 40 training images and 320 test images per trial.
+- **The chip model is not retrained.** The trained weights come from the golden vectors in section 4, and every test prediction is checked against them.
+
+**Baselines compared with the chip model:**
+
+| Baseline | How it works |
+|---|---|
+| **Count threshold** | Predict 1 if the number of on pixels is ≤ T (or ≥ T). The best T and direction are chosen using **only the 40 training images** |
+| **Online count learner** | A perceptron with one shared 4-bit weight for the pixel count plus a 6-bit bias. It uses the same update rule and the same 800 training steps as the chip |
+| **Always 0 / always 1** | Lower bound (50 %) |
+
+**Extra checks:**
+- **Equal-count test.** Keep only test images whose pixel count occurs in both classes. Counting can't separate those images.
+- **Position shuffle.** Randomly rearrange the pixels of each test image. The count stays the same, but the shape is destroyed.
+- **Weight map.** Look at which pixels get positive or negative weights.
+- **Other digit pairs** (exploratory): 3/8, 4/9 and 0/8.
+
+### 5.3 Results
+
+| Method | Median balanced accuracy | Mean |
+|---|---:|---:|
+| **Chip model (16 weights)** | **84.68 %** | 83.00 % |
+| Count threshold | 67.95 % | 66.21 % |
+| Online count learner | 50.00 % | 51.73 % |
+| Always 0 / always 1 | 50.00 % | 50.00 % |
+
+- **The chip model beats the count threshold in 28 of 30 trials.** The mean advantage is **16.8 percentage points** (bootstrap 95 % interval 14.2–19.2).
+- **Equal-count images:** the chip model still reaches 84.62 % median, against 68.06 % for counting.
+- **Position shuffle:** the chip model's accuracy drops from 83.0 % to **50.4 %**, which is chance. The count baselines are unaffected, because the count doesn't change.
+- **Surprise:** after the 4×4 reduction, 1s have slightly **more** on pixels than 0s on average (5.43 vs 4.69). The expected "0s have more ink" doesn't hold.
+- **Other digit pairs:** 4/9 shows the largest advantage. The chip model gets 96.4 % median, against 66.6 % for counting.
+
+![Chip model vs counting, per trial](python/results/pixel_count/plots/paired_accuracy.png)
+
+**Learned weights, averaged over 30 trials:**
+- Centre pixels are positive (favouring "1").
+- Top and bottom middle pixels are negative (favouring "0").
+- Most outer pixels stay at 0; the exception is the bottom-right pixel (+4.0).
+
+This matches where 1s and 0s actually differ (right-hand map).
+
+![Mean weights and where the digits differ](python/results/pixel_count/plots/weight_summary.png)
+
+### 5.4 Interpretation
+
+- **Counting pixels is not enough.** The best count rule reaches about 68 %. The online count learner, which has the same hardware style as the chip but only one shared weight, fails completely (50 %).
+- **The chip model uses shape.** Its weights form a clear "vertical stroke vs ring" pattern. When positions are shuffled but the count is kept, its accuracy falls to chance. When counts are equal, its accuracy is unaffected.
+- **The 16 trainable weights are justified.** They add about 17 points of accuracy over the cheapest alternative.
+- **Limits.** All 30 trials reuse the same public dataset, so the statistics describe variation across splits on this data, not independent handwriting populations. The other digit pairs are exploratory only.
+
+### 5.5 Decision
+
+- **Keep the 16-weight spatial perceptron** and the 0 vs 1 task.
+- **Note 4/9 as a stronger demonstration pair for future work.** It needs no hardware change, only different training data.
+

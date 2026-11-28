@@ -1,0 +1,5 @@
+direction,threshold,trials
+<=,5,1
+>=,5,27
+>=,6,1
+>=,7,1

@@ -9,6 +9,8 @@ python3 -m venv .venv
 .venv/bin/pip install -r requirements.txt
 .venv/bin/python -m src.experiments     # about 1 min; regenerates data/, results/, report/feasibility_report.md
 .venv/bin/python -m pytest -q           # 14 tests
+.venv/bin/python -m src.export_rtl_vectors          # golden vectors for the RTL testbench
+.venv/bin/python src/validate_rtl_vectors.py         # independent check of those vectors
 ```
 
 Seeds are fixed, so a re-run gives byte-identical CSV/JSON outputs. `--output DIR` writes a separate copy.
@@ -22,6 +24,9 @@ Seeds are fixed, so a re-run gives byte-identical CSV/JSON outputs. `--output DI
 | `src/separability.py` | Pattern collisions, accuracy ceiling, LP / bounded-integer MILP separability |
 | `src/baselines.py` | Majority-class and logistic-regression references |
 | `src/experiments.py` | Full study: splits, training, precision/order/noise/preprocessing experiments, plots, report |
+| `src/export_rtl_vectors.py` | Exports the 30 original teaching trials as golden test vectors for the RTL |
+| `src/validate_rtl_vectors.py` | Independent checker: decodes the vectors and recomputes every value without using the model code |
+| `golden_vectors/` | The exported vectors (`.mem`), per-trial accuracy and audit manifest; see its README |
 | `tests/` | Arithmetic limits, tie rule, inference immutability, encoding round trips, separability, artefact integrity |
 | `data/` | 4×4 dataset with source IDs, split manifests, fixed 40-image demo set and 320-image held-out set |
 | `results/` | Per-seed metrics, learning curves, noise, separability, plots, first RTL golden traces (`rtl_golden_vectors.*`) |

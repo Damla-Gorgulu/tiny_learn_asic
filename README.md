@@ -37,8 +37,9 @@ tiny_learn_asic/
 ├── tb/                        self-checking Verilog testbenches
 │   ├── tb_v1_inference.v      8 directed inference cases
 │   ├── tb_v2_training.v       23 directed inference + training transactions
-│   ├── tb_v2_golden.v         33,600-transaction Python-vs-RTL regression (reads golden_vectors/*.mem)
+│   ├── tb_v2_golden.v         33,600-transaction Python-vs-RTL regression (reads python/golden_vectors/*.mem)
 │   └── tb_v3_preprocess.v     10 preprocessing + training checks
+│   └── logs/                  output of long regressions (e.g. the golden-vector run)
 │
 ├── physical/                  one folder per Vulkos/LibreLane run
 │   └── <date>_<id>_<name>/    one run: README.md (summary + metrics), config.json (+ any .sdc),
@@ -80,7 +81,7 @@ python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
 .venv/bin/python -m pytest -q              # test suite
 ```
 
-**RTL simulation and hardening (Vulkos):** create a project, place one `rtl/vX_*/tt_um_tinylearn.v` in `src/tt_um_tinylearn.v` and the matching testbench in `tb/` (e.g. `tb/tt_um_tinylearn_tb.v`), then paste that run's `physical/*/config.json`. Run the simulation first, then the flow. Locally: `iverilog -g2012 -o sim.vvp rtl/v1_inference/tt_um_tinylearn.v tb/tb_v1_inference.v && vvp sim.vvp`.
+**RTL simulation and hardening (Vulkos):** create a project, place one `rtl/vX_*/tt_um_tinylearn.v` in `src/tt_um_tinylearn.v` and the matching testbench in `tb/` (e.g. `tb/tt_um_tinylearn_tb.v`), then paste that run's `physical/*/config.json`. Run the simulation first, then the flow. Locally: `iverilog -g2012 -o sim.vvp rtl/v1_inference/tt_um_tinylearn.v tb/tb_v1_inference.v && vvp sim.vvp`. Golden-vector regression: `iverilog -g2012 -o gold.vvp rtl/v2_training/tt_um_tinylearn.v tb/tb_v2_golden.v && vvp gold.vvp +VECTORS=python/golden_vectors/golden_vectors.mem`.
 
 ## Data attribution
 

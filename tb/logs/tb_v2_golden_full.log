@@ -1,0 +1,37 @@
+Loading golden vectors: tb/golden_vectors.mem
+TRIAL 1 PASSED: train=800 updates=86 test=320 TP=151 TN=104 FP=54 FN=11 balanced_accuracy=79.5163%
+TRIAL 2 PASSED: train=800 updates=97 test=320 TP=95 TN=151 FP=7 FN=67 balanced_accuracy=77.1058%
+TRIAL 3 PASSED: train=800 updates=113 test=320 TP=151 TN=121 FP=37 FN=11 balanced_accuracy=84.8961%
+TRIAL 4 PASSED: train=800 updates=156 test=320 TP=126 TN=135 FP=23 FN=36 balanced_accuracy=81.6104%
+TRIAL 5 PASSED: train=800 updates=75 test=320 TP=149 TN=105 FP=53 FN=13 balanced_accuracy=79.2155%
+TRIAL 6 PASSED: train=800 updates=123 test=320 TP=141 TN=144 FP=14 FN=21 balanced_accuracy=89.0881%
+TRIAL 7 PASSED: train=800 updates=112 test=320 TP=151 TN=125 FP=33 FN=11 balanced_accuracy=86.1619%
+TRIAL 8 PASSED: train=800 updates=134 test=320 TP=139 TN=129 FP=29 FN=23 balanced_accuracy=83.7240%
+TRIAL 9 PASSED: train=800 updates=88 test=320 TP=141 TN=140 FP=18 FN=21 balanced_accuracy=87.8223%
+TRIAL 10 PASSED: train=800 updates=53 test=320 TP=155 TN=122 FP=36 FN=7 balanced_accuracy=86.4471%
+TRIAL 11 PASSED: train=800 updates=85 test=320 TP=142 TN=142 FP=16 FN=20 balanced_accuracy=88.7639%
+TRIAL 12 PASSED: train=800 updates=202 test=320 TP=148 TN=131 FP=27 FN=14 balanced_accuracy=87.1347%
+TRIAL 13 PASSED: train=800 updates=152 test=320 TP=157 TN=101 FP=57 FN=5 balanced_accuracy=80.4188%
+TRIAL 14 PASSED: train=800 updates=139 test=320 TP=146 TN=133 FP=25 FN=16 balanced_accuracy=87.1503%
+TRIAL 15 PASSED: train=800 updates=141 test=320 TP=61 TN=154 FP=4 FN=101 balanced_accuracy=67.5613%
+TRIAL 16 PASSED: train=800 updates=113 test=320 TP=134 TN=145 FP=13 FN=28 balanced_accuracy=87.2441%
+TRIAL 17 PASSED: train=800 updates=130 test=320 TP=111 TN=148 FP=10 FN=51 balanced_accuracy=81.0947%
+TRIAL 18 PASSED: train=800 updates=126 test=320 TP=144 TN=132 FP=26 FN=18 balanced_accuracy=86.2166%
+TRIAL 19 PASSED: train=800 updates=115 test=320 TP=58 TN=154 FP=4 FN=104 balanced_accuracy=66.6354%
+TRIAL 20 PASSED: train=800 updates=30 test=320 TP=144 TN=124 FP=34 FN=18 balanced_accuracy=83.6850%
+TRIAL 21 PASSED: train=800 updates=148 test=320 TP=144 TN=131 FP=27 FN=18 balanced_accuracy=85.9001%
+TRIAL 22 PASSED: train=800 updates=123 test=320 TP=142 TN=144 FP=14 FN=20 balanced_accuracy=89.3968%
+TRIAL 23 PASSED: train=800 updates=130 test=320 TP=137 TN=142 FP=16 FN=25 balanced_accuracy=87.2207%
+TRIAL 24 PASSED: train=800 updates=116 test=320 TP=131 TN=115 FP=43 FN=31 balanced_accuracy=76.8245%
+TRIAL 25 PASSED: train=800 updates=66 test=320 TP=122 TN=139 FP=19 FN=40 balanced_accuracy=81.6417%
+TRIAL 26 PASSED: train=800 updates=117 test=320 TP=151 TN=120 FP=38 FN=11 balanced_accuracy=84.5796%
+TRIAL 27 PASSED: train=800 updates=24 test=320 TP=126 TN=145 FP=13 FN=36 balanced_accuracy=84.7750%
+TRIAL 28 PASSED: train=800 updates=180 test=320 TP=111 TN=148 FP=10 FN=51 balanced_accuracy=81.0947%
+TRIAL 29 PASSED: train=800 updates=25 test=320 TP=135 TN=141 FP=17 FN=27 balanced_accuracy=86.2869%
+TRIAL 30 PASSED: train=800 updates=169 test=320 TP=111 TN=147 FP=11 FN=51 balanced_accuracy=80.7782%
+ALL PYTHON-RTL GOLDEN VECTORS PASSED: trials=30 training=24000 testing=9600 updates=3368
+Median held-out balanced accuracy over 30 trials: 84.6773%
+- tb/tb_v2_golden.v:224: Verilog $finish
+- S i m u l a t i o n   R e p o r t: Verilator 5.054 2026-11-01
+- Verilator: $finish at 25ms; walltime 0.622 s; speed 39.817 ms/s
+- Verilator: cpu 0.618 s on 1 threads; allocated 3 MB

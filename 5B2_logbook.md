@@ -435,3 +435,92 @@ Unchanged from v1: the default Vulkos Tiny Tapeout config, 100 ns clock, `PL_TAR
 - **Keep v2 as the trainable design.** It fits the tile with about 40 % of the core still free, and it passes all directed tests.
 - **Check bit-exact equivalence with the Python model before changing the design further,** by replaying the Python training sequences through the RTL.
 
+---
+
+## 4. Golden-vector equivalence: Python ↔ RTL (v2)
+
+| | |
+|---|---|
+| **Original date** | 30 Oct 2026 |
+| **Replicated** | 28 Nov 2026, Vulkos simulation (Verilator 5.052) (tag `v2.1-golden`) |
+| **Files** | [`tb/tb_v2_golden.v`](tb/tb_v2_golden.v), [`python/golden_vectors/`](python/golden_vectors/), [`python/src/export_rtl_vectors.py`](python/src/export_rtl_vectors.py), [`python/src/validate_rtl_vectors.py`](python/src/validate_rtl_vectors.py), [`tb/logs/tb_v2_golden_full.log`](tb/logs/tb_v2_golden_full.log) |
+| **Design under test** | `rtl/v2_training/tt_um_tinylearn.v`, unchanged. No physical run is needed |
+
+### 4.1 Motivation
+
+The 23 directed tests in section 3 show that each rule of the update works on its own. They don't show that the chip behaves like the Python model over a real training run. In a real run:
+- thousands of updates build on each other
+- a single off-by-one or saturation error would change every later weight and the final accuracy
+
+The 84.68 % result from section 1 only applies to the chip if the chip is **bit-exact** with the Python model. This stage tests exactly that, on the same data, splits and training order as the feasibility study.
+
+### 4.2 Test setup
+
+**Golden vectors (Python side).** `export_rtl_vectors.py` replays the 30 original teaching-demo trials:
+- the same seeds
+- the same 20 + 20 training images
+- the same shuffled order for each of the 20 passes
+- the same 320 test images
+
+It writes one 128-bit record per step, holding:
+- the image and label
+- the score and prediction before any update
+- whether an update happened
+- the weights and bias after the step
+
+| Record type | Count |
+|---|---:|
+| RESET (start of a trial) | 30 |
+| TRAIN | 24,000 (30 trials × 20 passes × 40 images) |
+| TEST | 9,600 (30 trials × 320 images) |
+| End marker | 1 |
+
+**Two safeguards on the Python side:**
+- The export rebuilds every trial and confirms that it gives the same splits, final weights and per-trial accuracy as the original study. If anything differs, it stops.
+- A separate checker (`validate_rtl_vectors.py`) does not use the model code. It decodes every record and recomputes every value from scratch.
+
+The regenerated `.mem` files are byte-identical to the original 30 Oct export.
+
+**Testbench (RTL side, `tb/tb_v2_golden.v`).** It reads the records and drives the chip **only through its pins**:
+- **RESET:** issue CLEAR_MODEL, then check that all weights and the bias are 0.
+- **TRAIN / TEST:** load the image, then EXECUTE with the train bit and label. Check:
+  - the score and prediction before the update
+  - the update flag
+  - the exact latency (17 cycles, or 34 with an update)
+- **After every record:** read back all 16 weights through the pins (SELECT_WEIGHT → `uo_out[7:4]`) and check the bias. TEST records must leave the model unchanged.
+- **At the end of each trial:** compute the confusion matrix and balanced accuracy from the **chip's own predictions**. At the end of the run, compute the median over the trials.
+
+The first mismatch stops the simulation and prints the record. As a sanity check, one bit was deliberately flipped in an expected weight, and the testbench stopped at that record.
+
+### 4.3 Results
+
+| Check | Result |
+|---|---|
+| Records compared | 33,630 (30 trials, 24,000 training, 9,600 test) |
+| Mismatches | **0**: score, prediction, update flag, latency, all 16 weights and bias agree on every record |
+| Learning updates performed on chip | 3,368 |
+| Median held-out balanced accuracy, RTL | **84.6773 %** |
+| Median held-out balanced accuracy, Python (section 1) | 84.6773 % |
+| Per-trial balanced accuracy | All 30 trials identical to Python |
+| Simulators | Verilator 5.052 (Vulkos), plus Icarus Verilog and Verilator 5.054 (local) |
+
+Vulkos output:
+```
+TRIAL 30 PASSED: train=800 updates=169 test=320 TP=111 TN=147 FP=11 FN=51 balanced_accuracy=80.7782%
+ALL PYTHON-RTL GOLDEN VECTORS PASSED: trials=30 training=24000 testing=9600 updates=3368
+Median held-out balanced accuracy over 30 trials: 84.6773%
+```
+
+### 4.4 Interpretation
+
+- **The v2 RTL is bit-exact with the Python model** across 30 complete training runs on real data, including every saturation event that occurs in them. The accuracy measured in Python is therefore the accuracy of the chip, at RTL level.
+- **What this does not cover:**
+  - the gate-level netlist and the timing after layout
+  - preprocessing, which is still done by the host at this stage
+  - the arithmetic corner cases that never occur in these 30 trials; the directed tests in section 3 cover those
+- **The bias check reads the internal register directly** (`dut.bias`), because the chip has no bias read-back pin. All weights are checked through the real pins.
+
+### 4.5 Decision
+
+The v2 learning engine is verified both functionally and against the reference model. It is the base for all further changes.
+

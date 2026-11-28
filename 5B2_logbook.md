@@ -24,6 +24,7 @@ Every Vulkos run in the project, in order. Each run has its own folder under `ph
 |---|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---|
 | [v1](physical/2026-10-28_v1_inference_baseline/) | 28 Oct | v1 inference | Default Vulkos config (baseline) | 100 | 910 | 8,784.68 | 53.26 % | +70.53 | +0.136 | 268.9 | 115 | 1 | 0 / 0 / 0 |
 | [v2](physical/2026-10-30_v2_training/) | 30 Oct | v2 training | RTL only: on-chip learning added; config unchanged | 100 | 1,009 | 9,854.45 | 59.75 % | +72.57 | +0.116 | 366.3 | 166 | 1 | 0 / 0 / 0 |
+| [v3](physical/2026-11-06_v3_preprocessing/) | 6 Nov | v3 preprocessing | RTL only: on-chip 8×8 → 4×4 preprocessing added; config unchanged | 100 | 1,306 | 13,541.70 | 82.10 % | +72.88 | +0.108 | 509.5 | 214 | 1 | 0 / 0 / 0 |
 
 ---
 
@@ -599,4 +600,126 @@ This matches where 1s and 0s actually differ (right-hand map).
 
 - **Keep the 16-weight spatial perceptron** and the 0 vs 1 task.
 - **Note 4/9 as a stronger demonstration pair for future work.** It needs no hardware change, only different training data.
+
+---
+
+## 6. On-chip preprocessing RTL and physical run (v3)
+
+| | |
+|---|---|
+| **Original date** | 6 Nov 2026 |
+| **Replicated** | 28 Nov 2026, Vulkos run `RUN_2026-11-28_23-11-06` (tag `v3-preprocessing`) |
+| **Files** | [`rtl/v3_preprocessing/`](rtl/v3_preprocessing/tt_um_tinylearn.v), [`tb/tb_v3_preprocess.v`](tb/tb_v3_preprocess.v), [`physical/2026-11-06_v3_preprocessing/`](physical/2026-11-06_v3_preprocessing/) |
+| **Replication check** | All physical metrics identical to the original run |
+
+### 6.1 Motivation
+
+Until now the host had to shrink each 8×8 grayscale image to 4×4 binary itself (2×2 average, threshold 8) before sending it. That leaves part of the classification pipeline off chip. This iteration moves the preprocessing **onto the chip**, so the host only sends raw pixel values.
+
+There are two questions:
+1. **Exactness.** Is the on-chip preprocessing *exactly* the Python rule?
+2. **Cost.** Does the complete pipeline (preprocessing, inference and learning) still fit one tile? v2 left about 40 % of the core free.
+
+### 6.2 Verilog design (`rtl/v3_preprocessing/tt_um_tinylearn.v`)
+
+**Exact integer rule.** The Python rule "mean of a 2×2 block ≥ 8" is the same as "**sum of the 4 values ≥ 32**". This needs no division and has no rounding.
+
+**Streaming, not storing.** The 64 grayscale pixels (0–16) arrive one per command, row by row. The chip does not store the image. It keeps:
+- the previous pixel (5 bits)
+- four 2-pixel sums for the upper row of the current block row (4 × 6 bits)
+- a 6-bit pixel counter
+
+In total that is 35 bits, instead of the 320 bits needed to hold the whole image.
+
+| Pixel position | Action |
+|---|---|
+| Even column | Store the pixel |
+| Odd column, upper row of a block | Add it to the stored pixel and save the pair sum for that block |
+| Odd column, lower row of a block | Pair sum + saved upper pair sum = block sum. Write bit = (sum ≥ 32) into the 4×4 pixel register |
+
+```mermaid
+flowchart LR
+    P["grayscale pixel<br/>(0–16)"] --> E{"column<br/>even?"}
+    E -- yes --> F["store as<br/>first pixel"]
+    E -- no --> S["pair sum =<br/>first + this"]
+    S --> R{"upper row<br/>of block?"}
+    R -- yes --> T["save pair sum<br/>for this block"]
+    R -- no --> B["block sum =<br/>saved + pair sum"]
+    B --> C["4×4 bit =<br/>block sum ≥ 32"]
+```
+
+**Protocol.** It uses the previously unused opcode 000:
+- with `uio_in[6] = 1`: START_FRAME
+- with `uio_in[6] = 0`: push the next pixel on `ui_in[4:0]`
+
+**Safety rules:**
+- EXECUTE is ignored until all 64 pixels have arrived.
+- A value above 16 is rejected, and the same pixel can be sent again.
+- A direct 4×4 load cancels an unfinished frame.
+
+**Compatibility.** The old 4×4 commands, learning and the state machine are unchanged.
+
+**Registers:** 116 → 152 flip-flops (+36), all of them for preprocessing.
+
+### 6.3 Testbench (`tb/tb_v3_preprocess.v`)
+
+| # | Check | What it shows |
+|---:|---|---|
+| 1 | All-zero frame | Every 4×4 bit is 0 |
+| 2 | All-16 frame | Every 4×4 bit is 1 |
+| 3 | Block sums of 31 and 32 | Threshold is exactly ≥ 32 |
+| 4 | Only the bottom-right block bright | Lands in bit 15 (correct ordering) |
+| 5 | EXECUTE during an unfinished frame | Ignored |
+| 6 | Value 17 sent | Rejected; frame continues correctly |
+| 7 | New START_FRAME after an aborted frame | Clean restart |
+| 8 | Training on a grayscale frame | Learning works through the new input path |
+| 9 | Inference after training | Model kept and used |
+| 10 | Old direct 4×4 load | Still works |
+
+**Result: 10/10 pass in Vulkos.**
+
+**Regression checks, run locally on v3:**
+- the v2 directed testbench: 23/23 pass
+- the full golden-vector testbench: 0 mismatches over 33,630 records, median 84.6773 %
+
+So adding preprocessing did not change inference or learning.
+
+### 6.4 Configuration
+
+Unchanged from v1 and v2: the default Vulkos config, 100 ns clock, `PL_TARGET_DENSITY_PCT` 60, 1×1 tile.
+
+### 6.5 Results
+
+| Metric | v2 training | **v3 preprocessing** | Change |
+|---|---:|---:|---:|
+| Standard cells | 1,009 | **1,306** | +297 (+29.4 %) |
+| Standard-cell area | 9,854.45 µm² | **13,541.70 µm²** | **+3,687.25 µm² (+37.4 %)** |
+| Core utilisation | 59.75 % | **82.10 %** | +22.35 points |
+| After synthesis only | 564 cells / 7,427.12 µm² | 788 cells / 9,903.25 µm² | +224 cells / +33.3 % |
+| Flip-flops | 116 | 152 | +36 |
+| Worst setup / hold slack | +72.57 / +0.116 ns | +72.88 / +0.108 ns | No violations |
+| Power, typical / worst corner | 311.3 / 366.3 µW | 433.4 / 509.5 µW | +39 % |
+| Wire length | 22,716 µm | 33,305 µm | +46.6 % |
+| DRC / LVS / antenna | 0 / 0 / 0 | 0 / 0 / 0 | — |
+| Slew violations | 166 | **214** | +48; 11 now also at the typical corner |
+| Fanout violations | 1 | 1 | — |
+
+![v3 layout](physical/2026-11-06_v3_preprocessing/layout.png)
+
+### 6.6 Interpretation
+
+- **The complete pipeline fits one tile.** Preprocessing, inference and on-chip learning together use 82.10 % of the core. Compared with v1 (inference only), the total area grew by 54 %. Learning added +1,070 µm² and preprocessing +3,687 µm².
+- **Preprocessing costs more area than learning.** It is mostly the adders, the comparator and the 29 sum and pixel registers. Place and route also had to add more buffers (136 hold cells, against 99 in v2) and more wiring (+47 %).
+- **Timing is still not a concern.** About 73 ns of the 100 ns clock is unused, so the clock can later be made faster.
+- **The electrical violations are now the main problem.**
+  - There are 214 slew violations on 20 nets. They now include the grayscale input pins and the preprocessing output index, as well as the pixel counter, state bits and control decodes.
+  - Some pins fail even at the **typical** corner, not only at the slow one.
+  - The clock root still drives 16 branches against a limit of 10.
+- **Less room to fix them.** At 82 % utilisation there is less free area for the bigger buffers and extra cells a fix needs.
+
+### 6.7 Decision
+
+- **v3 is the final functional design.** No further RTL features will be added.
+- **Next, fix the slew and fanout violations through config changes only,** keeping this RTL fixed, and record each change as a separate run.
+- **Then try a shorter clock period,** to use the large setup slack.
 

@@ -1,0 +1,15 @@
+PASS: zero frame
+PASS: full-on frame
+PASS: exact threshold boundary (31 vs 32)
+PASS: bottom-right block produces bit15
+PASS: incomplete frame blocks execute
+PASS: invalid grayscale rejected
+PASS: fresh frame after aborted reception
+PASS: on-chip training through raw grayscale input
+PASS: post-training inference and retained model
+PASS: old direct 4x4 mode preserved
+ALL 10 PREPROCESS + TRAINING CHECKS PASSED
+- tb/tb_v3_preprocess.v:168: Verilog $finish
+- S i m u l a t i o n   R e p o r t: Verilator 5.052 2026-09-05
+- Verilator: $finish at 10us; walltime 0.001 s; speed 19.037 ms/s
+- Verilator: cpu 0.001 s on 1 threads; allocated 3 MB

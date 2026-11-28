@@ -41,7 +41,8 @@ tiny_learn_asic/
 │   └── tb_v3_preprocess.v     10 preprocessing + training checks
 │
 ├── physical/                  one folder per Vulkos/LibreLane run
-│   └── <date>_<id>_<name>/    config.json (+ any .sdc) and metrics.md for that run
+│   └── <date>_<id>_<name>/    one run: README.md (summary + metrics), config.json (+ any .sdc),
+│                              simulation.log, layout.png, reports/ (key LibreLane reports)
 │
 ├── 5B2_final/                 final design used for "Achievement" (Tiny Tapeout template layout)
 │   ├── src/                   final RTL + config.json (+ .sdc if used)
@@ -67,7 +68,7 @@ Each project stage is one commit (or a few), tagged in chronological order so th
 | `v3.A` … `v3.L` | Electrical-closure experiments A–L | 6–16 Nov 2026 |
 | `final` | Contents of `5B2_final/` | — |
 
-Physical-design experiments change only `config.json` (or `.sdc`), so each one is a separate commit containing that run's config and metrics.
+Physical-design experiments change only `config.json` (or `.sdc`), so each one is a separate commit containing that run's config, reports and metrics. Full GDS files and intermediate step folders are not stored; they can be regenerated from the RTL and config. A table of all runs is at the top of the logbook.
 
 ## Reproducing
 
@@ -79,7 +80,7 @@ python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
 .venv/bin/python -m pytest -q              # test suite
 ```
 
-**RTL simulation and hardening (Vulkos):** create a project, place one `rtl/vX_*/tt_um_tinylearn.v` in `src/` and the matching testbench in `tb/`, then paste that run's `physical/*/config.json`. Run the simulation first, then the flow.
+**RTL simulation and hardening (Vulkos):** create a project, place one `rtl/vX_*/tt_um_tinylearn.v` in `src/tt_um_tinylearn.v` and the matching testbench in `tb/` (e.g. `tb/tt_um_tinylearn_tb.v`), then paste that run's `physical/*/config.json`. Run the simulation first, then the flow. Locally: `iverilog -g2012 -o sim.vvp rtl/v1_inference/tt_um_tinylearn.v tb/tb_v1_inference.v && vvp sim.vvp`.
 
 ## Data attribution
 

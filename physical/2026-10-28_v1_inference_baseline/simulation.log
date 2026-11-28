@@ -1,0 +1,10 @@
+PASS case 1: image=0000 score=-1 class=0
+PASS case 2: image=0001 score=-3 class=0
+PASS case 3: image=0002 score=2 class=1
+PASS case 4: image=0003 score=0 class=1
+PASS case 5: image=0000 score=0 class=1
+PASS case 6: image=ffff score=-160 class=0
+PASS case 7: image=ffff score=143 class=1
+PASS case 8: image=0000 score=0 class=1
+ALL RTL INFERENCE TESTS PASSED (8 cases)
+tb/tb_v1_inference.v:137: $finish called at 4390000 (1ps)

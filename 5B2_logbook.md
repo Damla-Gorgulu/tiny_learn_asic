@@ -4,24 +4,7 @@ This logbook is written while each project stage is replicated cleanly in this r
 
 ---
 
-## 0. Project requirements and constraints
-
-**Coursework brief (5B2 IDE-26):**
-- Practise the digital IC flow (RTL → GDSII) and evaluate power, performance and area (PPA) with open-source EDA tools.
-- Make good use of one fixed tile of about 160 × 100 µm on the SKY130 Tiny Tapeout shuttle (`ttsky-verilog-template`).
-- Tools: Vulkos (hosted LibreLane). GitHub is used for version control.
-- Recommended strategy: start small, then add function until the area is used, optimising primarily for area.
-- Assessment: Knowledge 25%, Technicality 25%, Communication 20%, Achievement 30%. Achievement covers sign-off PPA, DRC/LVS and how thoroughly the design was tested.
-
-**Key dates:**
-
-| Event | Date |
-|---|---|
-| Midterm checkpoint | ~4 Nov 2026 |
-| Final interview (15 min, one slide, live repo and logbook) | 4 Dec 2026, 13:45 |
-| Submission (archive with `5B2_logbook.*` and `5B2_final/`) | 5 Dec 2026, 16:00 |
-
-**Technology constraints:**
+## 0. Technology constraints
 
 | Parameter | Value |
 |---|---|
@@ -30,6 +13,16 @@ This logbook is written while each project stage is replicated cleanly in this r
 | Top-level interface | `ui_in[7:0]`, `uo_out[7:0]`, `uio_in/out/oe[7:0]`, `ena`, `clk`, `rst_n` |
 
 **Project goal.** Build a chip that **learns on chip**: it starts with zero weights, receives labelled examples, and updates its own weight registers. A host only supplies data. It never computes predictions or weight updates.
+
+---
+
+## Results at a glance: physical runs
+
+Every Vulkos run in the project, in order. Each run has its own folder under `physical/` with the config, reports and layout. Utilisation is the fraction of the core filled by standard cells: utilisation = standard-cell area / core area, where the core area is fixed by the tile at 16,493.3 µm². Slack and violation counts are the worst over all 9 timing corners.
+
+| Run | Date | RTL | What changed | Clock period (ns) | Std cells | Cell area (µm²) | Utilisation | Setup slack (ns) | Hold slack (ns) | Power, worst corner (µW) | Slew viol. | Fanout viol. | DRC / LVS / antenna |
+|---|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---|
+| [v1](physical/2026-10-28_v1_inference_baseline/) | 28 Oct | v1 inference | Default Vulkos config (baseline) | 100 | 910 | 8,784.68 | 53.26 % | +70.53 | +0.136 | 268.9 | 115 | 1 | 0 / 0 / 0 |
 
 ---
 
@@ -179,3 +172,149 @@ Deliverables handed to the RTL stage:
 - `report/golden_vectors_format.md`: what the vectors contain and their file format
 
 **Next:** an inference-only RTL with a Tiny Tapeout pin interface, checked against this model, then a first physical run to measure how much of the tile inference alone uses.
+
+---
+
+## 2. Inference-only RTL and first physical run (v1)
+
+| | |
+|---|---|
+| **Original date** | 28 Oct 2026 |
+| **Replicated** | 28 Nov 2026, Vulkos run `RUN_2026-11-28_21-18-01` (tag `v1-inference`) |
+| **Files** | [`rtl/v1_inference/`](rtl/v1_inference/tt_um_tinylearn.v), [`tb/tb_v1_inference.v`](tb/tb_v1_inference.v), [`physical/2026-10-28_v1_inference_baseline/`](physical/2026-10-28_v1_inference_baseline/) |
+| **Replication check** | All physical metrics identical to the original run |
+
+### 2.1 Motivation
+
+Build the simplest hardware that runs the model frozen in section 1, **without learning yet**, for three reasons:
+
+1. **Measure the fixed cost.** The 64 weight bits, the bias, the input register and the adder are needed whether or not the chip learns. Measuring them first shows how much of the tile is left for the learning logic.
+2. **Check the flow end to end.** Confirm that a design with the Tiny Tapeout pin interface goes through Vulkos (synthesis → place & route → sign-off) before adding complexity.
+3. **Fix the pin interface early.** The training version keeps the same commands, so the interface is tested once and reused.
+
+If inference alone fills most of the tile, the plan changes (for example to 3-bit weights or fewer inputs) before any learning logic is written.
+
+### 2.2 Verilog design (`rtl/v1_inference/tt_um_tinylearn.v`)
+
+**Serial architecture.**
+- One 10-bit adder processes **one pixel per clock cycle**, instead of 16 adders working in parallel. This is much smaller.
+- At 10 MHz a full classification takes 1.7 µs, which is far faster than needed.
+
+**Registers (111 flip-flops):**
+- 16 input pixels
+- 16 × 4-bit weights
+- 6-bit bias
+- 10-bit accumulator
+- pixel counter, weight-select pointer, state machine and status bits
+
+**State machine:**
+- `IDLE`: wait for a command.
+- `ACC`: 16 cycles; add the weight of every pixel that is on.
+- `DECIDE`: 1 cycle; prediction = sign bit of the accumulator, inverted, so a score ≥ 0 gives class 1.
+
+A classification therefore takes **17 clock cycles**.
+
+```mermaid
+flowchart LR
+    IDLE((IDLE)) -- "EXECUTE command:<br/>acc ← bias, i ← 0, busy ← 1" --> ACC((ACC))
+    ACC -- "pixels 0–14:<br/>add wᵢ if pixel i is on, i ← i + 1" --> ACC
+    ACC -- "pixel 15 added" --> DECIDE((DECIDE))
+    DECIDE -- "prediction ← (acc ≥ 0)<br/>busy ← 0, done ← 1" --> IDLE
+    IDLE -- "load / write / clear commands" --> IDLE
+```
+
+**Pin interface** (standard Tiny Tapeout ports; `uio` pins are all inputs):
+
+| Pin | Use |
+|---|---|
+| `ui_in[7:0]` | Data byte for the command |
+| `uio_in[2:0]` | Command code (opcode) |
+| `uio_in[3]` | Strobe: a rising edge issues the command |
+| `uio_in[5]` | Training enable. Reserved; EXECUTE is ignored if it is set |
+| `uo_out[0]` / `[1]` / `[2]` | Prediction / busy / done |
+| `uo_out[7:4]` | Read-back of the selected weight |
+
+| Opcode | Command | Effect |
+|---|---|---|
+| 001 / 010 | LOAD_LOW / LOAD_HIGH | Load pixels 0–7 / 8–15 |
+| 011 | EXECUTE | Start a classification |
+| 100 / 101 | SELECT_WEIGHT / WRITE_WEIGHT | Choose a weight / write it |
+| 110 | WRITE_BIAS | Write the bias |
+| 111 | CLEAR_MODEL | Set all weights and the bias to 0 |
+
+In this version the weights are written over the pins, so the arithmetic can be tested.
+
+### 2.3 Testbench (`tb/tb_v1_inference.v`)
+
+**How it works.**
+- It drives the chip only through its pins, as a real host would.
+- Each command is issued with a strobe pulse.
+- Every check stops the simulation with an error if it fails.
+
+**What each check confirms:**
+- the prediction, the exact accumulator score, busy going high then low, and done staying high
+- every weight written is read back correctly
+
+| Case | Weights / bias | Image | Expected score → class | Checks |
+|---:|---|---|---|---|
+| 1 | w₀ = −2, w₁ = +3, b = −1 | no pixels | −1 → 0 | Bias alone |
+| 2 | same | pixel 0 | −3 → 0 | Negative weight |
+| 3 | same | pixel 1 | +2 → 1 | Positive weight |
+| 4 | same | pixels 0, 1 | 0 → 1 | Tie rule (score 0 is class 1) |
+| 5 | after CLEAR_MODEL | no pixels | 0 → 1 | Clear command |
+| 6 | all w = −8, b = −32 | all 16 | −160 → 0 | Smallest possible score, no overflow |
+| 7 | all w = +7, b = +31 | all 16 | +143 → 1 | Largest possible score, no overflow |
+| 8 | after reset | no pixels | 0 → 1 | Reset clears weights, bias, busy and done |
+
+**Result: 8/8 pass.**
+
+### 2.4 Configuration (`config.json`)
+
+This run uses the **unmodified default Vulkos Tiny Tapeout configuration**. Only the design name and source file were filled in. This makes it the reference point for all later config changes.
+
+| Setting | Value | Meaning |
+|---|---|---|
+| `DIE_AREA` | `0 0 161.00 111.52` | One 1×1 Tiny Tapeout tile |
+| `CLOCK_PERIOD` | 100 ns | 10 MHz target |
+| `PL_TARGET_DENSITY_PCT` | 60 | How tightly the placer packs cells |
+| PDK / cell library | `sky130A` / `sky130_fd_sc_hd` | Set by Vulkos |
+| Below the "do not change" line | Tiny Tapeout hardening rules | Margins, power grid, pin layout. Never edited in this project |
+
+Default limits applied by the flow: maximum slew 0.75 ns, maximum fanout 10.
+
+### 2.5 Results
+
+| Metric | Value |
+|---|---|
+| Standard cells / area | 910 cells / 8,784.68 µm² |
+| **Core utilisation** | **53.26 %** of the 16,493.3 µm² core |
+| After synthesis only | 481 cells / 6,474.96 µm²; 45 % of that area is flip-flops |
+| Worst setup / hold slack | +70.53 ns / +0.136 ns. No timing violations at any corner |
+| Power | 227.9 µW typical corner; 268.9 µW worst corner (fast, −40 °C) |
+| DRC / LVS / antenna | 0 / 0 / 0 |
+| Slew violations | **115** |
+| Fanout violations | **1** |
+
+**Where the area goes.** Place and route almost doubles the cell count, from 481 to 910. The added cells are:
+- 107 delay cells to fix hold time
+- 54 buffers for high-fanout and input nets
+- 38 clock-tree buffers
+- 17 tie cells
+
+![v1 layout](physical/2026-10-28_v1_inference_baseline/layout.png)
+
+### 2.6 Interpretation
+
+- **The design fits comfortably.** Just over half the tile is used, and the cost of storing the weights is now known. About 47 % of the core remains for the learning logic.
+- **Timing is not a concern.** The longest path uses under 30 ns of the 100 ns clock.
+- **The 115 slew violations are an electrical-rule issue, not a functional one.**
+  - They appear only at the slow corner (`ss`, 100 °C, 1.60 V).
+  - All 115 come from about 11 nets: the reset input, one opcode input, and internal control signals that fan out to the weight-register write multiplexers.
+  - Each of these nets is driven by a small delay buffer (`clkdlybuf4s25_1`) that the flow inserted. Its signal edges are too slow: the worst is 1.17 ns against the 0.75 ns limit.
+- **The fanout violation is in the clock tree.** The root clock buffer `clkbuf_0_clk` drives 16 branches, but the limit is 10.
+- **One lint warning:** `uio_in[4]`, `[6]` and `[7]` are unused. They are reserved for the label and later stages, so this is expected.
+
+### 2.7 Decision
+
+- **Keep v1 as the inference-only baseline** and move straight to adding on-chip learning.
+- **Leave the slew and fanout violations for now.** Learning will add logic and change how the cells are placed and connected, so fixing these violations now could be wasted effort. They will be addressed on the complete design.

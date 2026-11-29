@@ -30,6 +30,7 @@ Every Vulkos run in the project, in order. Each run has its own folder under `ph
 | [v3.3](physical/2026-11-11_v3.3_exclude_weak_buffers/) | 11 Nov | v3 | + exclude weak delay/low-drive cells (`EXTRA_EXCLUDED_CELLS`) | 100 | 1,421 | 13,055.00 | 79.15 % | +72.54 | +0.107 | 493.0 | 6 | 1 | 0 / 0 / 0 |
 | [v3.4](physical/2026-11-11_v3.4_repair_after_routing/) | 11 Nov | v3 | + repair design and timing again after global routing | 100 | 1,421 | 13,055.00 | 79.15 % | +72.54 | +0.107 | 493.1 | 6 | 1 | 0 / 0 / 0 |
 | [v3.5](physical/2026-11-11_v3.5_slew_margin_30/) | 11 Nov | v3 | + `DESIGN_REPAIR_MAX_SLEW_PCT` 20 → 30 | 100 | 1,427 | 13,097.60 | 79.41 % | +72.36 | +0.106 | 493.9 | **0** | 3 | 0 / 0 / 0 |
+| [v3.6](physical/2026-11-11_v3.6_antenna_jumpers_only/) | 11 Nov | v3 | + antenna repair with jumpers only (no diodes) | 100 | 1,425 | 13,092.60 | 79.38 % | +72.40 | +0.106 | 493.9 | 0 | 1 | 0 / 0 / **2** |
 
 ---
 
@@ -908,4 +909,44 @@ In short, repairing at a later stage does not help when the repair still uses a 
 - Keep the 30 % margin. Slew is now closed.
 - Next, fix antenna violations **without diodes**, using routing *jumpers* instead. A jumper briefly moves the wire to a higher metal layer, which breaks the long antenna wire into shorter pieces and adds no pin to the net. This should remove the 2 diode-caused fanout violations.
 - The clock-root fanout comes after that, as a separate clock-tree change.
+
+### 7.6 Run v3.6: antenna repair with jumpers only
+
+**Change.**
+- `"GRT_ANTENNA_REPAIR_JUMPER_ONLY": true`
+- `"DRT_ANTENNA_REPAIR_JUMPER_ONLY": true`
+
+All earlier settings are kept.
+
+**Motivation.** In v3.5, two of the three fanout violations were caused by antenna diodes. Each diode added a 7th pin to a net that the repair had sized for 6 loads. The flow can fix antenna violations in a second way, with **jumpers**: a short hop of the wire up to a higher metal layer. This splits the long wire that collects charge, and it adds no pin to the net, so it cannot cause a fanout violation.
+
+**Result: fanout violations 3 → 1, but 2 antenna violations appeared.**
+
+| | v3.5 | v3.6 |
+|---|---:|---:|
+| Fanout violations | 3 | **1** (clock root only) |
+| Antenna diodes | 2 | 0 |
+| Antenna violations at sign-off | 0 | **2** |
+| Slew violations | 0 | 0 |
+| Standard cells / utilisation | 1,427 / 79.41 % | 1,425 / 79.38 % |
+| Worst setup / hold slack | +72.36 / +0.106 ns | +72.40 / +0.106 ns |
+
+**Why it only partly worked.**
+- **The fanout part worked exactly as intended.** No diodes were inserted, so `fanout139` and `fanout141` are back to 6 loads.
+- **The jumpers could not fix these two nets.**
+  - The violations are on the same two nets that needed diodes in v3.5: `net139` and `net141`. Both are long metal-3 wires that end at inputs of one 4-input OR gate, `_0707_`.
+  - Their antenna ratios are 1.13× and **3.03×** the allowed value.
+  - The detailed router tried jumper-only repair 3 times, and each time the same 2 violations were left.
+  - A jumper only helps if there is free space on a higher metal layer at the right spot. These wires probably end in a congested area near the gate, where no usable jumper position was found. Net141 is also 3× over the limit, so one short jump would not be enough anyway.
+- **Global routing reported 0 antenna violations** for these nets. The long metal-3 segments only appear in detailed routing, so the earlier repair stage could not see them.
+
+**Trade-off at this point.**
+- *Diodes* fix the antenna violations but add pins, which causes 2 fanout violations.
+- *Jumpers* keep the fanout correct but leave 2 antenna violations.
+
+Neither config alone fixes both, because the two nets are routed as long wires into one gate.
+
+**Decision.**
+- Keep jumper-only repair for now, and fix the last fanout violation, the clock root, with a clock-tree change.
+- A different clock tree also changes where cells are placed and how these nets are routed, so it may remove these antenna violations as well. The next run will show whether it does.
 

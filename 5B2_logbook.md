@@ -34,6 +34,7 @@ Every Vulkos run in the project, in order. Each run has its own folder under `ph
 | [v3.7](physical/2026-11-11_v3.7_clock_tree/) | 11 Nov | v3 | + clock tree: buffer every 40 µm, balanced levels | 100 | 1,432 | 13,180.10 | 79.91 % | +72.64 | +0.106 | 502.4 | 0 | **0** | 0 / 0 / **1** |
 | [v3.8](physical/2026-11-11_v3.8_fanout5_pnr_diodes/) | 11 Nov | v3 | + place-and-route SDC with max fanout 5; diodes allowed in detailed-routing antenna repair | 100 | 1,611 | 14,043.50 | 85.15 % | +71.88 | +0.107 | 542.8 | 0 | 1 | 0 / 0 / **0** |
 | [v3.9](physical/2026-11-12_v3.9_met4_clk100/) | 12 Nov | v3 | + signal routing on met1–met4 only (Tiny Tapeout rule); separate sign-off SDC with fanout limit 6 | 100 | 1,605 | 14,023.40 | 85.03 % | +71.53 | +0.107 | 545.1 | 5 | 1 | 0 / 0 / 0 |
+| [v3.10](physical/2026-11-12_v3.10_slew30_antenna_margin0/) | 12 Nov | v3 | + 30 % slew margin after global routing; antenna repair margin 0 (not applied) | 100 | 1,605 | 14,023.40 | 85.03 % | +71.53 | +0.107 | 545.1 | 5 | 1 | 0 / 0 / 0 |
 
 ---
 
@@ -1072,3 +1073,29 @@ All earlier settings are kept.
 - **Slew:** raise the post-routing repair margin to 30 % (`GRT_DESIGN_REPAIR_MAX_SLEW_PCT` = 30). The same change after placement removed the last slew violations in v3.5.
 - **Fanout:** set the detailed-routing antenna repair margin to 0 % (`DRT_ANTENNA_REPAIR_MARGIN` = 0), so diodes go only on pins that really break the antenna rule. The sign-off antenna check is unchanged and still uses the full limit, and the repair can run up to 3 iterations if a ratio creeps back over the limit after re-routing.
 - The two changes target different violations, so each one's effect can still be read off the result.
+
+### 7.10 Run v3.10: 30 % slew margin after global routing, antenna repair margin 0
+
+**Change.**
+- `"GRT_DESIGN_REPAIR_MAX_SLEW_PCT": 30` (default 10): the design repair after global routing aims for 30 % below the slew limit, the same margin as after placement.
+- `"DRT_ANTENNA_REPAIR_MARGIN": 0` (default 10): the detailed-routing antenna repair should only add diodes to pins that really break the antenna rule.
+
+**Motivation.** The two changes follow from the v3.9 analysis: two nets over the slew limit that the repair after global routing did not catch, and one net with 5 logic loads plus 2 diodes against a fanout limit of 6.
+
+**Result: no effect. The layout is identical to v3.9.**
+
+Every metric matches v3.9: 1,605 cells, 13 diodes, 42,954 µm of wire, +71.53 ns setup slack, 545.1 µW worst-corner power, 5 slew pins and 1 fanout violation. The metrics file is byte-for-byte the same as v3.9's.
+
+**Why it did not work.** The run log shows what each setting did.
+- **Slew margin, applied but no effect.** The repair after global routing ran with `-slew_margin 30.0` (v3.9: 10.0). It found 1 slew violation, but it inserted no buffers and resized no cells. With nothing changed, global and detailed routing gave the same result as v3.9.
+  - The real problem is the wire, not the margin. `_0277_` is 208 µm long, and `net210` (the fanout net) is 279 µm, the longest in the design. Before detailed routing, the estimated wire load on `_0277_` stays under the limit, so a bigger margin only helps if the estimate is close. Here it is not.
+- **Antenna margin, not applied.** The detailed-routing antenna repair still ran with `-ratio_margin 10`. It again found 12 violations and inserted 13 diodes. The config value `0` did not reach the command. A value of 0 is most likely treated as "not set" and replaced by the default.
+
+**Decision.**
+- **Wire length:** set `DESIGN_REPAIR_MAX_WIRE_LENGTH` and `GRT_DESIGN_REPAIR_MAX_WIRE_LENGTH` to 150 µm (default 0, meaning off). The repair then buffers every signal wire longer than 150 µm, after placement and again after global routing.
+  - This splits `_0277_`, which should remove its slew violation.
+  - It also splits `net210`. The antenna ratio grows with wire length, so a shorter wire should need fewer diodes on that net.
+  - About 10 nets are over 150 µm, so the area cost is small.
+- **Antenna margin:** use 1 % instead of 0, so that the value is actually applied.
+- The second slew net, `_0295_` (47 µm, 0.3 ps over the limit), is too short to be split. Its margin is small enough that the changes around it may clear it. If it stays, it is the next target.
+

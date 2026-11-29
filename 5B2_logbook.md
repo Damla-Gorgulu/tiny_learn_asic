@@ -27,6 +27,7 @@ Every Vulkos run in the project, in order. Each run has its own folder under `ph
 | [v3](physical/2026-11-06_v3_preprocessing/) | 6 Nov | v3 preprocessing | RTL only: on-chip 8×8 → 4×4 preprocessing added; config unchanged | 100 | 1,306 | 13,541.70 | 82.10 % | +72.88 | +0.108 | 509.5 | 214 | 1 | 0 / 0 / 0 |
 | [v3.1](physical/2026-11-11_v3.1_repair_at_slow_corner/) | 11 Nov | v3 | `DEFAULT_CORNER` = slow corner (`max_ss_100C_1v60`) | 100 | 1,306 | 13,541.70 | 82.10 % | +72.88 | +0.106 | 509.5 | 214 | 1 | 0 / 0 / 0 |
 | [v3.2](physical/2026-11-11_v3.2_max_fanout_6/) | 11 Nov | v3 | + `MAX_FANOUT_CONSTRAINT` 10 → 6 | 100 | 1,380 | 14,358.80 | 87.06 % | +69.69 | +0.134 | 547.8 | 75 | 1 | 0 / 0 / 0 |
+| [v3.3](physical/2026-11-11_v3.3_exclude_weak_buffers/) | 11 Nov | v3 | + exclude weak delay/low-drive cells (`EXTRA_EXCLUDED_CELLS`) | 100 | 1,421 | 13,055.00 | 79.15 % | +72.54 | +0.107 | 493.0 | 6 | 1 | 0 / 0 / 0 |
 
 ---
 
@@ -797,4 +798,47 @@ With a limit of 6, the repair must split each large net into more, smaller branc
 **Decision.**
 - Keep max fanout 6.
 - Next, stop the flow from using weak delay cells as buffers, so that it has to use proper buffers that can drive the load.
+
+### 7.3 Run v3.3: exclude weak buffer cells
+
+**Change.** Add `EXTRA_EXCLUDED_CELLS` with:
+- the delay-cell families `clkdlybuf*`, `dlygate*` and `dlymetal*`
+- the low-power and low-drive families `clkinvlp*` and `lpflow*`
+- the weakest buffers `buf_1` and `clkbuf_1`
+
+All v3.1 and v3.2 settings are kept.
+
+**Motivation.** In v3.2 every remaining violating net was driven by `clkdlybuf4s25_1`. The flow was using this cell for three jobs:
+- input buffers
+- fanout buffers
+- (as `dlygate4sd3_1`) hold fixing
+
+Delay cells are built to be *slow*. They have a weak output stage, so they cannot drive several pins plus a routed wire within 0.75 ns. Removing them from the list of allowed cells forces the flow to use real buffers (`buf_2` and larger), which have a stronger output.
+
+**Result: slew violations 75 → 6 (−92 %). Area and power also fell.**
+
+| | v3.2 | v3.3 |
+|---|---:|---:|
+| Slew violations (worst corner / typical corner) | 75 / 0 | **6 / 0** |
+| Fanout violations | 1 | 1 (clock root 16 > 6) |
+| Delay cells in the netlist | 169 `clkdlybuf4s25_1` + 133 `dlygate4sd3_1` | **0** |
+| Hold-fix cells | 133 (`dlygate4sd3_1`) | 174 (`buf_2` / `clkbuf_2`) |
+| Standard cells / area | 1,380 / 14,358.80 µm² | 1,421 / **13,055.00 µm²** (−9.1 %) |
+| Utilisation | 87.06 % | **79.15 %** |
+| Power (worst corner) | 547.8 µW | **493.0 µW** (−10 %) |
+| Wire length | 41,300 µm | 33,949 µm (−18 %) |
+| Worst setup / hold slack | +69.69 / +0.134 ns | +72.54 / +0.107 ns |
+
+**Why it worked.**
+- **Stronger drivers.** Each repair buffer and input buffer is now a normal buffer. Its output edge is fast enough even with the routed wire attached.
+- **Less area despite more cells.** Delay cells are physically large. Replacing about 300 of them with small `buf_2`/`clkbuf_2` cells saves 1,304 µm², even though hold fixing needed 41 more cells. Less area also meant shorter wiring and lower power.
+- **Hold timing is still met** (+0.107 ns). The hold fix used plain buffers instead of delay cells, which simply takes a few more of them.
+
+**What is left.**
+- **6 slew pins on 2 nets**, now driven by **logic gates**, not buffers: an `a2111oi_2` and a `nor4_2`. Both are complex gates with weak pull-up, driving a long wire through a small buffer the flow added (worst 0.83 ns against 0.75 ns). The repair that sized them ran *after placement*, using estimated wire lengths. After routing, the real wires turned out a little longer.
+- **The clock-root fanout violation** (16 branches) is a clock-tree problem, still not addressed.
+
+**Decision.**
+- Keep the exclusion list.
+- Next, run the design repair again **after global routing**, when the wire routes, and so their load, are known much more accurately. This should fix the last 2 nets.
 

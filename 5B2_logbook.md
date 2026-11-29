@@ -33,6 +33,7 @@ Every Vulkos run in the project, in order. Each run has its own folder under `ph
 | [v3.6](physical/2026-11-11_v3.6_antenna_jumpers_only/) | 11 Nov | v3 | + antenna repair with jumpers only (no diodes) | 100 | 1,425 | 13,092.60 | 79.38 % | +72.40 | +0.106 | 493.9 | 0 | 1 | 0 / 0 / **2** |
 | [v3.7](physical/2026-11-11_v3.7_clock_tree/) | 11 Nov | v3 | + clock tree: buffer every 40 µm, balanced levels | 100 | 1,432 | 13,180.10 | 79.91 % | +72.64 | +0.106 | 502.4 | 0 | **0** | 0 / 0 / **1** |
 | [v3.8](physical/2026-11-11_v3.8_fanout5_pnr_diodes/) | 11 Nov | v3 | + place-and-route SDC with max fanout 5; diodes allowed in detailed-routing antenna repair | 100 | 1,611 | 14,043.50 | 85.15 % | +71.88 | +0.107 | 542.8 | 0 | 1 | 0 / 0 / **0** |
+| [v3.9](physical/2026-11-12_v3.9_met4_clk100/) | 12 Nov | v3 | + signal routing on met1–met4 only (Tiny Tapeout rule); separate sign-off SDC with fanout limit 6 | 100 | 1,605 | 14,023.40 | 85.03 % | +71.53 | +0.107 | 545.1 | 5 | 1 | 0 / 0 / 0 |
 
 ---
 
@@ -1032,3 +1033,42 @@ All earlier settings are kept.
 **Decision.**
 - The `via4` violation is on the via from metal 4 to metal 5. Tiny Tapeout does not allow signal routing on metal 5 (the Tiny Tapeout template sets `RT_MAX_LAYER` to `met4`), and every run so far has routed some wires on it. The next run limits routing to metal 4, which is a requirement anyway and also removes that via.
 - Sign-off gets its own SDC with the real limit of 6 (`SIGNOFF_SDC_FILE`). Place-and-route keeps the limit of 5, so a net that needs one diode still passes.
+
+### 7.9 Run v3.9: route on met1–met4 only, sign-off fanout limit 6
+
+**Change.**
+- `"RT_MAX_LAYER": "met4"`: signals may only be routed on metal 1 to metal 4.
+- `"SIGNOFF_SDC_FILE": "dir::signoff_maxfanout6.sdc"`: sign-off uses its own copy of the constraints with the real fanout limit of 6. Place-and-route keeps the limit of 5.
+
+All earlier settings are kept.
+
+**Motivation.**
+- **met5 is not allowed.** The Tiny Tapeout precheck fails any layout that contains shapes on `met5.drawing`, `met5.pin` or `met5.label` (`forbidden_layers` in the Tiny Tapeout precheck). The Vulkos config did not set a maximum routing layer, and v3.8 had 304 µm of wire on met5. This is a hard requirement, not an optimisation.
+- One of the two antenna violations on the problem net in v3.8 was on `via4`, the via up to met5. Removing met5 removes that via.
+- v3.8 showed that without `SIGNOFF_SDC_FILE`, sign-off reuses the place-and-route SDC, so it checked a fanout limit of 5 instead of 6.
+
+**Result: no met5 left and antenna is still clean, but 5 slew pins and 1 fanout violation remain.**
+
+| | v3.8 | v3.9 |
+|---|---:|---:|
+| Wire on met5 | 304 µm | **0 µm** |
+| Sign-off fanout limit | 5 | **6** |
+| Antenna violations / diodes | 0 / 12 | 0 / 13 |
+| Slew / fanout / capacitance violations | 0 / 1 / 0 | 5 / 1 / 0 |
+| Standard cells / utilisation | 1,611 / 85.15 % | 1,605 / 85.03 % |
+| Power (worst corner) | 542.8 µW | 545.1 µW |
+| Worst setup / hold slack | +71.88 / +0.107 ns | +71.53 / +0.107 ns |
+
+**Why it only partly worked.**
+- **met5 rule:** met5 wire went from 304 µm to 0. The remaining met5 entries in the layout are routing-track definitions, not shapes.
+- **Fanout:** the same net (now `net210`, ending at `_0707_`) again has 5 logic loads and 2 diodes, 7 in total, against the limit of 6.
+  - After detailed routing, the check found **9** pins over the antenna limit. The repair uses a 10 % safety margin (`DRT_ANTENNA_REPAIR_MARGIN` = 10), so it treated **12** pins as violating and inserted 13 diodes.
+  - So the margin added diodes on 3 pins that were within the real limit. The report does not say which pins those were, but if one of the two diodes on this net is among them, removing the margin leaves 5 + 1 = 6 loads, which passes.
+- **Slew:** two nets that were fine in v3.8 are over the limit at the slow corners. `_0277_` (XNOR gate → mux and buffer) reaches 0.966 ns, and `_0295_` reaches 0.7503 ns.
+  - Without met5, some long wires take longer detours on the lower layers, which are more resistive.
+  - Neither net was flagged before detailed routing. The repair after global routing uses only a 10 % slew margin (`GRT_DESIGN_REPAIR_MAX_SLEW_PCT`), and it changed nothing.
+
+**Decision.**
+- **Slew:** raise the post-routing repair margin to 30 % (`GRT_DESIGN_REPAIR_MAX_SLEW_PCT` = 30). The same change after placement removed the last slew violations in v3.5.
+- **Fanout:** set the detailed-routing antenna repair margin to 0 % (`DRT_ANTENNA_REPAIR_MARGIN` = 0), so diodes go only on pins that really break the antenna rule. The sign-off antenna check is unchanged and still uses the full limit, and the repair can run up to 3 iterations if a ratio creeps back over the limit after re-routing.
+- The two changes target different violations, so each one's effect can still be read off the result.

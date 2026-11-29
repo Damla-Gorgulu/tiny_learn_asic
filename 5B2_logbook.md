@@ -31,6 +31,7 @@ Every Vulkos run in the project, in order. Each run has its own folder under `ph
 | [v3.4](physical/2026-11-11_v3.4_repair_after_routing/) | 11 Nov | v3 | + repair design and timing again after global routing | 100 | 1,421 | 13,055.00 | 79.15 % | +72.54 | +0.107 | 493.1 | 6 | 1 | 0 / 0 / 0 |
 | [v3.5](physical/2026-11-11_v3.5_slew_margin_30/) | 11 Nov | v3 | + `DESIGN_REPAIR_MAX_SLEW_PCT` 20 → 30 | 100 | 1,427 | 13,097.60 | 79.41 % | +72.36 | +0.106 | 493.9 | **0** | 3 | 0 / 0 / 0 |
 | [v3.6](physical/2026-11-11_v3.6_antenna_jumpers_only/) | 11 Nov | v3 | + antenna repair with jumpers only (no diodes) | 100 | 1,425 | 13,092.60 | 79.38 % | +72.40 | +0.106 | 493.9 | 0 | 1 | 0 / 0 / **2** |
+| [v3.7](physical/2026-11-11_v3.7_clock_tree/) | 11 Nov | v3 | + clock tree: buffer every 40 µm, balanced levels | 100 | 1,432 | 13,180.10 | 79.91 % | +72.64 | +0.106 | 502.4 | 0 | **0** | 0 / 0 / **1** |
 
 ---
 
@@ -949,4 +950,47 @@ Neither config alone fixes both, because the two nets are routed as long wires i
 **Decision.**
 - Keep jumper-only repair for now, and fix the last fanout violation, the clock root, with a clock-tree change.
 - A different clock tree also changes where cells are placed and how these nets are routed, so it may remove these antenna violations as well. The next run will show whether it does.
+
+### 7.7 Run v3.7: clock tree
+
+**Change.**
+- `"CTS_DISTANCE_BETWEEN_BUFFERS": 40`
+- `"CTS_BALANCE_LEVELS": true`
+
+All earlier settings are kept.
+
+**Motivation.** The last fanout violation has been the same in every run: the clock root buffer `clkbuf_0_clk` drives 16 second-level clock buffers directly. This is a clock-tree problem, so the signal-net repair settings used so far could not touch it.
+- `CTS_DISTANCE_BETWEEN_BUFFERS = 40` makes the clock-tree tool insert a buffer at least every 40 µm along the clock wires. This adds intermediate levels, so no single buffer has to drive all 16 branches.
+- `CTS_BALANCE_LEVELS` keeps every clock path the same number of buffers deep, so the extra level does not create clock skew.
+
+**Result: fanout violations 1 → 0. Slew, fanout and capacitance are now all clean. One antenna violation remains.**
+
+| | v3.6 | v3.7 |
+|---|---:|---:|
+| Slew / fanout / capacitance violations | 0 / 1 / 0 | **0 / 0 / 0** |
+| Clock path depth (buffers root → flip-flop) | 3 | **5** |
+| Clock buffers | 60 | 66 |
+| Worst clock skew | 0.28 ns | 0.30 ns |
+| Antenna violations | 2 | **1** |
+| Standard cells / utilisation | 1,425 / 79.38 % | 1,432 / 79.91 % |
+| Power (worst corner) | 493.9 µW | 502.4 µW |
+| Worst setup / hold slack | +72.40 / +0.106 ns | +72.64 / +0.106 ns |
+
+**Why it worked.**
+- The clock tree now has 5 levels instead of 3. The root drives only a few intermediate buffers, and each of those drives a few more.
+- The cost is 6 extra clock buffers, +0.53 points of utilisation and +8.5 µW, because more buffers switch every clock cycle.
+- Timing is unaffected.
+
+**What is left: one antenna violation.**
+- The new clock tree moved cells, which re-routed `net141`; it is now clean.
+- `net139` is still a long metal-3 wire into the OR gate `_0707_`. Its antenna ratio is **1.07×** the limit.
+- Jumpers failed on it at both routing stages.
+- A diode would fix it, but the net already has exactly **6** loads, so a diode would make it 7 and bring back a fanout violation, as in v3.5.
+
+**Decision.** Give the fanout repair one pin of headroom for diodes:
+- **Placement, clock-tree synthesis and routing** use a separate SDC with a maximum fanout of **5**.
+- **Sign-off** keeps the normal limit of **6**.
+- **Diodes are allowed again** in detailed-routing antenna repair. A net repaired to ≤ 5 loads can take one diode and still pass the sign-off limit of 6.
+
+This does not relax any sign-off check. It makes the earlier repair stricter, so that the later antenna fix fits within the limit.
 

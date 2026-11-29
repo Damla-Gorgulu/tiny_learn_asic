@@ -28,6 +28,7 @@ Every Vulkos run in the project, in order. Each run has its own folder under `ph
 | [v3.1](physical/2026-11-11_v3.1_repair_at_slow_corner/) | 11 Nov | v3 | `DEFAULT_CORNER` = slow corner (`max_ss_100C_1v60`) | 100 | 1,306 | 13,541.70 | 82.10 % | +72.88 | +0.106 | 509.5 | 214 | 1 | 0 / 0 / 0 |
 | [v3.2](physical/2026-11-11_v3.2_max_fanout_6/) | 11 Nov | v3 | + `MAX_FANOUT_CONSTRAINT` 10 → 6 | 100 | 1,380 | 14,358.80 | 87.06 % | +69.69 | +0.134 | 547.8 | 75 | 1 | 0 / 0 / 0 |
 | [v3.3](physical/2026-11-11_v3.3_exclude_weak_buffers/) | 11 Nov | v3 | + exclude weak delay/low-drive cells (`EXTRA_EXCLUDED_CELLS`) | 100 | 1,421 | 13,055.00 | 79.15 % | +72.54 | +0.107 | 493.0 | 6 | 1 | 0 / 0 / 0 |
+| [v3.4](physical/2026-11-11_v3.4_repair_after_routing/) | 11 Nov | v3 | + repair design and timing again after global routing | 100 | 1,421 | 13,055.00 | 79.15 % | +72.54 | +0.107 | 493.1 | 6 | 1 | 0 / 0 / 0 |
 
 ---
 
@@ -841,4 +842,33 @@ Delay cells are built to be *slow*. They have a weak output stage, so they canno
 **Decision.**
 - Keep the exclusion list.
 - Next, run the design repair again **after global routing**, when the wire routes, and so their load, are known much more accurately. This should fix the last 2 nets.
+
+### 7.4 Run v3.4: repair again after global routing
+
+**Change.**
+- `"RUN_POST_GRT_DESIGN_REPAIR": true`
+- `"RUN_POST_GRT_RESIZER_TIMING": true`
+
+All earlier settings are kept.
+
+**Motivation.** In v3.3 the last 6 violations sat on 2 gate-driven nets. Their real routed wires turned out longer than the post-placement repair had estimated. A second design repair *after global routing* sees the planned wire routes, so it should estimate those loads better and upsize or buffer the 2 nets. Timing repair was re-enabled at the same point so that setup and hold are re-checked after any change.
+
+**Result: no effect.** Every metric is identical to v3.3:
+- 1,421 cells
+- 79.15 % utilisation
+- 6 slew violations and 1 fanout violation
+- the same slack
+
+Vulkos did not produce the usual run archive for this run. The results come from the run's `metrics.json` and full log, which are saved in the run folder.
+
+**Why it did not work.** The log shows that both new steps ran, but found nothing to do:
+- **Post-routing design repair.** It checked all 1,231 nets with a **10 %** slew margin and judged none of them to be violating: 0 buffers, 0 resized cells. The *global*-routing estimate of the two nets' wires is still more optimistic than the *detailed* routing and extraction used at sign-off, where the worst net reaches 0.83 ns. The two violations are only 3–10 % over the limit, which is within the error of that estimate.
+- **Post-routing timing repair.** It found no setup or hold violations, as expected with about 72 ns of slack.
+- **Side note.** About 2,000 "missing route to pin" warnings appear when the flow re-estimates the wires after this repair step. Since the repair made no change, they had no effect on the result.
+
+In short, repairing at a later stage does not help when the repair still uses a slightly optimistic wire model and only a small safety margin.
+
+**Decision.**
+- Keep both settings. They are harmless, and they will act if a later change creates violations visible at that stage.
+- Next, increase the safety margin of the main post-placement repair (`DESIGN_REPAIR_MAX_SLEW_PCT` 20 → 30 %). It will then size every net for 0.525 ns instead of 0.6 ns, leaving room for the extra wire load that only appears after detailed routing.
 

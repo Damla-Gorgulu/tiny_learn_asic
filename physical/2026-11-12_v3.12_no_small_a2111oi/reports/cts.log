@@ -1,0 +1,166 @@
+Reading timing models for corner max_tt_025C_1v80…
+Reading timing library for the 'max_tt_025C_1v80' corner at '/home/ubuntu/.ciel/ciel/sky130/versions/8afc8346a57fe1ab7934ba5a6056ea8b43078e71/sky130A/libs.ref/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__tt_025C_1v80.lib'…
+Reading timing models for corner min_ss_100C_1v60…
+Reading timing library for the 'min_ss_100C_1v60' corner at '/home/ubuntu/.ciel/ciel/sky130/versions/8afc8346a57fe1ab7934ba5a6056ea8b43078e71/sky130A/libs.ref/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__ss_100C_1v60.lib'…
+Reading timing models for corner nom_tt_025C_1v80…
+Reading timing library for the 'nom_tt_025C_1v80' corner at '/home/ubuntu/.ciel/ciel/sky130/versions/8afc8346a57fe1ab7934ba5a6056ea8b43078e71/sky130A/libs.ref/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__tt_025C_1v80.lib'…
+[WARNING STA-1140] /home/ubuntu/.ciel/ciel/sky130/versions/8afc8346a57fe1ab7934ba5a6056ea8b43078e71/sky130A/libs.ref/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__tt_025C_1v80.lib line 1, library sky130_fd_sc_hd__tt_025C_1v80 already exists.
+Reading timing models for corner max_ff_n40C_1v95…
+Reading timing library for the 'max_ff_n40C_1v95' corner at '/home/ubuntu/.ciel/ciel/sky130/versions/8afc8346a57fe1ab7934ba5a6056ea8b43078e71/sky130A/libs.ref/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__ff_n40C_1v95.lib'…
+Reading timing models for corner nom_ff_n40C_1v95…
+Reading timing library for the 'nom_ff_n40C_1v95' corner at '/home/ubuntu/.ciel/ciel/sky130/versions/8afc8346a57fe1ab7934ba5a6056ea8b43078e71/sky130A/libs.ref/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__ff_n40C_1v95.lib'…
+[WARNING STA-1140] /home/ubuntu/.ciel/ciel/sky130/versions/8afc8346a57fe1ab7934ba5a6056ea8b43078e71/sky130A/libs.ref/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__ff_n40C_1v95.lib line 1, library sky130_fd_sc_hd__ff_n40C_1v95 already exists.
+Reading timing models for corner max_ss_100C_1v60…
+Reading timing library for the 'max_ss_100C_1v60' corner at '/home/ubuntu/.ciel/ciel/sky130/versions/8afc8346a57fe1ab7934ba5a6056ea8b43078e71/sky130A/libs.ref/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__ss_100C_1v60.lib'…
+[WARNING STA-1140] /home/ubuntu/.ciel/ciel/sky130/versions/8afc8346a57fe1ab7934ba5a6056ea8b43078e71/sky130A/libs.ref/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__ss_100C_1v60.lib line 1, library sky130_fd_sc_hd__ss_100C_1v60 already exists.
+Reading timing models for corner min_tt_025C_1v80…
+Reading timing library for the 'min_tt_025C_1v80' corner at '/home/ubuntu/.ciel/ciel/sky130/versions/8afc8346a57fe1ab7934ba5a6056ea8b43078e71/sky130A/libs.ref/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__tt_025C_1v80.lib'…
+[WARNING STA-1140] /home/ubuntu/.ciel/ciel/sky130/versions/8afc8346a57fe1ab7934ba5a6056ea8b43078e71/sky130A/libs.ref/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__tt_025C_1v80.lib line 1, library sky130_fd_sc_hd__tt_025C_1v80 already exists.
+Reading timing models for corner nom_ss_100C_1v60…
+Reading timing library for the 'nom_ss_100C_1v60' corner at '/home/ubuntu/.ciel/ciel/sky130/versions/8afc8346a57fe1ab7934ba5a6056ea8b43078e71/sky130A/libs.ref/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__ss_100C_1v60.lib'…
+[WARNING STA-1140] /home/ubuntu/.ciel/ciel/sky130/versions/8afc8346a57fe1ab7934ba5a6056ea8b43078e71/sky130A/libs.ref/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__ss_100C_1v60.lib line 1, library sky130_fd_sc_hd__ss_100C_1v60 already exists.
+Reading timing models for corner min_ff_n40C_1v95…
+Reading timing library for the 'min_ff_n40C_1v95' corner at '/home/ubuntu/.ciel/ciel/sky130/versions/8afc8346a57fe1ab7934ba5a6056ea8b43078e71/sky130A/libs.ref/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__ff_n40C_1v95.lib'…
+[WARNING STA-1140] /home/ubuntu/.ciel/ciel/sky130/versions/8afc8346a57fe1ab7934ba5a6056ea8b43078e71/sky130A/libs.ref/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__ff_n40C_1v95.lib line 1, library sky130_fd_sc_hd__ff_n40C_1v95 already exists.
+Reading OpenROAD database at '/home/ubuntu/workspace/a840b0a7-5d15-4e2c-9616-bd20fca352e7/runs/RUN_2026-11-29_21-33-36/34-openroad-detailedplacement/tt_um_tinylearn.odb'…
+Reading design constraints file at '/home/ubuntu/workspace/a840b0a7-5d15-4e2c-9616-bd20fca352e7/pnr_maxfanout5.sdc'…
+[INFO] TinyLearn v3.8 PnR SDC: set_max_fanout 5
+[INFO] Configuring cts characterization…
++ configure_cts_characterization 
+[INFO] Performing clock tree synthesis…
+[INFO] Looking for the following net(s): clk
+[INFO] Running Clock Tree Synthesis…
++ clock_tree_synthesis -buf_list sky130_fd_sc_hd__clkbuf_8 sky130_fd_sc_hd__clkbuf_4 sky130_fd_sc_hd__clkbuf_2 -root_buf sky130_fd_sc_hd__clkbuf_16 -sink_clustering_enable -balance_levels -apply_ndr half -distance_between_buffers 40.0
+[WARNING CTS-0132] -balance_levels is obsolete.
+[INFO CTS-0050] Root buffer is sky130_fd_sc_hd__clkbuf_16.
+[INFO CTS-0051] Sink buffer is sky130_fd_sc_hd__clkbuf_8.
+[INFO CTS-0052] The following clock buffers will be used for CTS:
+                    sky130_fd_sc_hd__clkbuf_2
+                    sky130_fd_sc_hd__clkbuf_4
+                    sky130_fd_sc_hd__clkbuf_8
+[INFO CTS-0049] Characterization buffer is sky130_fd_sc_hd__clkbuf_8.
+[INFO CTS-0007] Net "clk" found for clock "clk".
+[INFO CTS-0010]  Clock net "clk" has 152 sinks.
+[INFO CTS-0008] TritonCTS found 1 clock nets.
+[INFO CTS-0097] Characterization used 3 buffer(s) types.
+[INFO CTS-0201] 0 blockages from hard placement blockages and placed macros will be used.
+[INFO CTS-0027] Generating H-Tree topology for net clk.
+[INFO CTS-0028]  Total number of sinks: 152.
+[INFO CTS-0090]  Sinks will be clustered based on buffer max cap.
+[INFO CTS-0030]  Number of static layers: 0.
+[INFO CTS-0020]  Wire segment unit: 13600  dbu (13 um).
+[INFO CTS-0021]  Distance between buffers: 1 units (40 um).
+[INFO CTS-0023]  Original sink region: [(6245, 4020), (146545, 104780)].
+[INFO CTS-0024]  Normalized sink region: [(0.459191, 0.295588), (10.7754, 7.70441)].
+[INFO CTS-0025]     Width:  10.3162.
+[INFO CTS-0026]     Height: 7.4088.
+ Level 1
+    Direction: Horizontal
+    Sinks per sub-region: 76
+    Sub-region size: 5.1581 X 7.4088
+[INFO CTS-0034]     Segment length (rounded): 2.
+ Level 2
+    Direction: Vertical
+    Sinks per sub-region: 38
+    Sub-region size: 5.1581 X 3.7044
+[INFO CTS-0034]     Segment length (rounded): 2.
+ Level 3
+    Direction: Horizontal
+    Sinks per sub-region: 19
+    Sub-region size: 2.5790 X 3.7044
+[INFO CTS-0034]     Segment length (rounded): 1.
+ Level 4
+    Direction: Vertical
+    Sinks per sub-region: 10
+    Sub-region size: 2.5790 X 1.8522
+[INFO CTS-0034]     Segment length (rounded): 1.
+ Level 5
+    Direction: Horizontal
+    Sinks per sub-region: 5
+    Sub-region size: 1.2895 X 1.8522
+[INFO CTS-0034]     Segment length (rounded): 1.
+ Level 6
+    Direction: Vertical
+    Sinks per sub-region: 3
+    Sub-region size: 1.2895 X 0.9261
+[INFO CTS-0034]     Segment length (rounded): 1.
+[INFO CTS-0032]  Stop criterion found. Max number of sinks is 5.
+[INFO CTS-0035]  Number of sinks covered: 152.
+[INFO CTS-0018]     Created 87 clock buffers.
+[INFO CTS-0012]     Minimum number of buffers in the clock path: 5.
+[INFO CTS-0013]     Maximum number of buffers in the clock path: 5.
+[INFO CTS-0015]     Created 87 clock nets.
+[INFO CTS-0016]     Fanout distribution for the current clock = 2:40, 3:24..
+[INFO CTS-0017]     Max level of the clock tree: 6.
+[INFO CTS-0098] Clock net "clk"
+[INFO CTS-0099]  Sinks 193
+[INFO CTS-0100]  Leaf buffers 0
+[INFO CTS-0101]  Average sink wire length 228.70 um
+[INFO CTS-0102]  Path depth 5 - 5
+[INFO CTS-0207]  Dummy loads inserted 41
+[INFO] Repairing long wires on clock nets…
+[INFO RSZ-0058] Using max wire length 5640um.
+Setting global connections for newly added cells…
+[INFO] Setting global connections...
+[INFO ODB-0403] 512 connections made, 0 conflicts skipped.
+Updating metrics…
+Cell type report:                       Count       Area
+  Fill cell                                78     292.78
+  Tap cell                                225     281.52
+  Buffer                                    4      20.02
+  Clock buffer                            128    1516.45
+  Timing Repair Buffer                    278    1391.33
+  Inverter                                 17      63.81
+  Sequential cell                         152    3848.69
+  Multi-Input combinational cell          616    5976.98
+  Total                                  1498   13391.59
+Writing OpenROAD database to '/home/ubuntu/workspace/a840b0a7-5d15-4e2c-9616-bd20fca352e7/runs/RUN_2026-11-29_21-33-36/35-openroad-cts/tt_um_tinylearn.odb'…
+Writing netlist to '/home/ubuntu/workspace/a840b0a7-5d15-4e2c-9616-bd20fca352e7/runs/RUN_2026-11-29_21-33-36/35-openroad-cts/tt_um_tinylearn.nl.v'…
+Writing powered netlist to '/home/ubuntu/workspace/a840b0a7-5d15-4e2c-9616-bd20fca352e7/runs/RUN_2026-11-29_21-33-36/35-openroad-cts/tt_um_tinylearn.pnl.v'…
+Writing layout to '/home/ubuntu/workspace/a840b0a7-5d15-4e2c-9616-bd20fca352e7/runs/RUN_2026-11-29_21-33-36/35-openroad-cts/tt_um_tinylearn.def'…
+Writing timing constraints to '/home/ubuntu/workspace/a840b0a7-5d15-4e2c-9616-bd20fca352e7/runs/RUN_2026-11-29_21-33-36/35-openroad-cts/tt_um_tinylearn.sdc'…
+[INFO] Legalizing…
++ detailed_placement -max_displacement  500 100 
+Placement Analysis
+---------------------------------
+total displacement       2502.1 u
+average displacement        1.7 u
+max displacement           55.0 u
+original HPWL           28560.6 u
+legalized HPWL          30991.1 u
+delta HPWL                    9 %
+
+[INFO DPL-0020] Mirrored 490 instances
+[INFO DPL-0021] HPWL before           30991.1 u
+[INFO DPL-0022] HPWL after            30084.2 u
+[INFO DPL-0023] HPWL delta               -2.9 %
+Setting global connections for newly added cells…
+[INFO] Setting global connections...
+[INFO ODB-0403] 0 connections made, 0 conflicts skipped.
+Updating metrics…
+Cell type report:                       Count       Area
+  Fill cell                                78     292.78
+  Tap cell                                225     281.52
+  Buffer                                    4      20.02
+  Clock buffer                            128    1516.45
+  Timing Repair Buffer                    278    1391.33
+  Inverter                                 17      63.81
+  Sequential cell                         152    3848.69
+  Multi-Input combinational cell          616    5976.98
+  Total                                  1498   13391.59
+Writing OpenROAD database to '/home/ubuntu/workspace/a840b0a7-5d15-4e2c-9616-bd20fca352e7/runs/RUN_2026-11-29_21-33-36/35-openroad-cts/tt_um_tinylearn.odb'…
+Writing netlist to '/home/ubuntu/workspace/a840b0a7-5d15-4e2c-9616-bd20fca352e7/runs/RUN_2026-11-29_21-33-36/35-openroad-cts/tt_um_tinylearn.nl.v'…
+Writing powered netlist to '/home/ubuntu/workspace/a840b0a7-5d15-4e2c-9616-bd20fca352e7/runs/RUN_2026-11-29_21-33-36/35-openroad-cts/tt_um_tinylearn.pnl.v'…
+Writing layout to '/home/ubuntu/workspace/a840b0a7-5d15-4e2c-9616-bd20fca352e7/runs/RUN_2026-11-29_21-33-36/35-openroad-cts/tt_um_tinylearn.def'…
+Writing timing constraints to '/home/ubuntu/workspace/a840b0a7-5d15-4e2c-9616-bd20fca352e7/runs/RUN_2026-11-29_21-33-36/35-openroad-cts/tt_um_tinylearn.sdc'…
+%OL_CREATE_REPORT cts.rpt
+Total number of Clock Roots: 1.
+Total number of Buffers Inserted: 87.
+Total number of Clock Subnets: 87.
+Total number of Sinks: 152.
+Cells used:
+  sky130_fd_sc_hd__clkbuf_8: 86
+  sky130_fd_sc_hd__clkbuf_16: 1
+Dummys used:
+  sky130_fd_sc_hd__clkbuf_4: 41
+%OL_END_REPORT

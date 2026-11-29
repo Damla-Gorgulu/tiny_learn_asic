@@ -36,6 +36,7 @@ Every Vulkos run in the project, in order. Each run has its own folder under `ph
 | [v3.9](physical/2026-11-12_v3.9_met4_clk100/) | 12 Nov | v3 | + signal routing on met1–met4 only (Tiny Tapeout rule); separate sign-off SDC with fanout limit 6 | 100 | 1,605 | 14,023.40 | 85.03 % | +71.53 | +0.107 | 545.1 | 5 | 1 | 0 / 0 / 0 |
 | [v3.10](physical/2026-11-12_v3.10_slew30_antenna_margin0/) | 12 Nov | v3 | + 30 % slew margin after global routing; antenna repair margin 0 (not applied) | 100 | 1,605 | 14,023.40 | 85.03 % | +71.53 | +0.107 | 545.1 | 5 | 1 | 0 / 0 / 0 |
 | [v3.11](physical/2026-11-12_v3.11_wirelength150_antenna_margin1/) | 12 Nov | v3 | + buffer every signal wire longer than 150 µm | 100 | 1,618 | 14,123.50 | 85.63 % | +71.29 | +0.108 | 550.8 | 2 | **0** | 0 / 0 / 0 |
+| [v3.12](physical/2026-11-12_v3.12_no_small_a2111oi/) | 12 Nov | v3 | + no small `a2111oi` gates (sizes 0/1/2 excluded) | 100 | 1,637 | 14,139.80 | 85.73 % | +72.45 | +0.109 | 546.2 | **0** | **0** | 0 / 0 / 0 |
 
 ---
 
@@ -1130,8 +1131,40 @@ Every metric matches v3.9: 1,605 cells, 13 diodes, 42,954 µm of wire, +71.53 ns
   - The same cell type (`a2111oi_2`) and the related `nor4_2` drove the remaining slew nets in v3.3 as well.
 
 **Decision.**
-- Add `a2111oi_*`, `nor4_*`, `nor4b_*` and `nor4bb_*` to `EXTRA_EXCLUDED_CELLS`. These are the gates with 4 transistors in series on the pull-up. Synthesis then builds the same logic from stronger gates.
-- This follows the v3.3 approach, which removed weak cells instead of repairing them afterwards.
-- The netlist only had 2 `a2111oi` and 6 `nor4` gates, so the area cost should be small.
+- Exclude only the smaller sizes of the one gate type that drives this net (`a2111oi_0`, `a2111oi_1`, `a2111oi_2`). Synthesis can then still use `a2111oi_4`, the same logic with twice the drive strength.
+- Because the logic function stays the same, the netlist structure (and so the placement) should hardly change. The repair already upsized one of the two `a2111oi_2` gates to `_4` in this run, so the larger size is known to fit.
 - Remove `DRT_ANTENNA_REPAIR_MARGIN` again, since it has no effect.
+
+### 7.12 Run v3.12: no small a2111oi gates
+
+**Change.** `a2111oi_0`, `a2111oi_1` and `a2111oi_2` are added to `EXTRA_EXCLUDED_CELLS`. `DRT_ANTENNA_REPAIR_MARGIN` is removed. Everything else is as in v3.11.
+
+**Motivation.** The last slew net in v3.11 was driven by an `a2111oi_2`. This gate has 4 pull-up transistors in series, so its rising output is slow. The same gate was over the limit in v3.9 (0.750 ns) and v3.11 (0.766 ns), so the cause was the gate and not the placement. Excluding only the small sizes of this one gate keeps the change to the netlist as small as possible.
+
+**Result: electrical closure reached. Every check passes at all 9 corners.**
+
+| | v3.11 | v3.12 |
+|---|---:|---:|
+| Slew / fanout / capacitance violations | 2 / 0 / 0 | **0 / 0 / 0** |
+| DRC / LVS / antenna | 0 / 0 / 0 | 0 / 0 / 0 |
+| Antenna diodes | 10 | 22 |
+| Standard cells / utilisation | 1,618 / 85.63 % | 1,637 / 85.73 % |
+| Power (typical / worst corner) | 469.6 / 550.8 µW | 465.7 / 546.2 µW |
+| Worst setup / hold slack | +71.29 / +0.108 ns | +72.45 / +0.109 ns |
+| Wire on met5 | 0 | 0 |
+
+**Why it worked.**
+- Synthesis did not pick `a2111oi_4`. It mapped the logic to other gates instead, including one `a2111o_2`, whose built-in output stage drives strongly. No `a2111oi` is left in the netlist.
+- The synthesised area hardly changed (9,915 vs 9,903 µm²).
+- The settings from the earlier runs still handle the rest:
+  - weak buffers excluded (v3.3)
+  - 30 % slew margin (v3.5, v3.10)
+  - extra clock-tree levels (v3.7)
+  - fanout 5 for place-and-route and 6 at sign-off (v3.8, v3.9)
+  - met1–met4 routing (v3.9)
+  - buffering of wires over 150 µm (v3.11)
+- After detailed routing, 21 antenna pins got 22 diodes, and no net exceeded the fanout limit of 6.
+- The power and setup slack even improved slightly.
+
+**Decision.** v3.12 is the electrically clean baseline. The clock-period study (50 ns and 20 ns) uses this configuration with only `CLOCK_PERIOD` changed.
 

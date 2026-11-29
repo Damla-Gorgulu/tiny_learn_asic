@@ -1,0 +1,159 @@
+Reading timing models for corner max_tt_025C_1v80…
+Reading timing library for the 'max_tt_025C_1v80' corner at '/home/ubuntu/.ciel/ciel/sky130/versions/8afc8346a57fe1ab7934ba5a6056ea8b43078e71/sky130A/libs.ref/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__tt_025C_1v80.lib'…
+Reading timing models for corner min_ss_100C_1v60…
+Reading timing library for the 'min_ss_100C_1v60' corner at '/home/ubuntu/.ciel/ciel/sky130/versions/8afc8346a57fe1ab7934ba5a6056ea8b43078e71/sky130A/libs.ref/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__ss_100C_1v60.lib'…
+Reading timing models for corner nom_tt_025C_1v80…
+Reading timing library for the 'nom_tt_025C_1v80' corner at '/home/ubuntu/.ciel/ciel/sky130/versions/8afc8346a57fe1ab7934ba5a6056ea8b43078e71/sky130A/libs.ref/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__tt_025C_1v80.lib'…
+[WARNING STA-1140] /home/ubuntu/.ciel/ciel/sky130/versions/8afc8346a57fe1ab7934ba5a6056ea8b43078e71/sky130A/libs.ref/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__tt_025C_1v80.lib line 1, library sky130_fd_sc_hd__tt_025C_1v80 already exists.
+Reading timing models for corner max_ff_n40C_1v95…
+Reading timing library for the 'max_ff_n40C_1v95' corner at '/home/ubuntu/.ciel/ciel/sky130/versions/8afc8346a57fe1ab7934ba5a6056ea8b43078e71/sky130A/libs.ref/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__ff_n40C_1v95.lib'…
+Reading timing models for corner nom_ff_n40C_1v95…
+Reading timing library for the 'nom_ff_n40C_1v95' corner at '/home/ubuntu/.ciel/ciel/sky130/versions/8afc8346a57fe1ab7934ba5a6056ea8b43078e71/sky130A/libs.ref/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__ff_n40C_1v95.lib'…
+[WARNING STA-1140] /home/ubuntu/.ciel/ciel/sky130/versions/8afc8346a57fe1ab7934ba5a6056ea8b43078e71/sky130A/libs.ref/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__ff_n40C_1v95.lib line 1, library sky130_fd_sc_hd__ff_n40C_1v95 already exists.
+Reading timing models for corner max_ss_100C_1v60…
+Reading timing library for the 'max_ss_100C_1v60' corner at '/home/ubuntu/.ciel/ciel/sky130/versions/8afc8346a57fe1ab7934ba5a6056ea8b43078e71/sky130A/libs.ref/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__ss_100C_1v60.lib'…
+[WARNING STA-1140] /home/ubuntu/.ciel/ciel/sky130/versions/8afc8346a57fe1ab7934ba5a6056ea8b43078e71/sky130A/libs.ref/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__ss_100C_1v60.lib line 1, library sky130_fd_sc_hd__ss_100C_1v60 already exists.
+Reading timing models for corner min_tt_025C_1v80…
+Reading timing library for the 'min_tt_025C_1v80' corner at '/home/ubuntu/.ciel/ciel/sky130/versions/8afc8346a57fe1ab7934ba5a6056ea8b43078e71/sky130A/libs.ref/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__tt_025C_1v80.lib'…
+[WARNING STA-1140] /home/ubuntu/.ciel/ciel/sky130/versions/8afc8346a57fe1ab7934ba5a6056ea8b43078e71/sky130A/libs.ref/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__tt_025C_1v80.lib line 1, library sky130_fd_sc_hd__tt_025C_1v80 already exists.
+Reading timing models for corner nom_ss_100C_1v60…
+Reading timing library for the 'nom_ss_100C_1v60' corner at '/home/ubuntu/.ciel/ciel/sky130/versions/8afc8346a57fe1ab7934ba5a6056ea8b43078e71/sky130A/libs.ref/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__ss_100C_1v60.lib'…
+[WARNING STA-1140] /home/ubuntu/.ciel/ciel/sky130/versions/8afc8346a57fe1ab7934ba5a6056ea8b43078e71/sky130A/libs.ref/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__ss_100C_1v60.lib line 1, library sky130_fd_sc_hd__ss_100C_1v60 already exists.
+Reading timing models for corner min_ff_n40C_1v95…
+Reading timing library for the 'min_ff_n40C_1v95' corner at '/home/ubuntu/.ciel/ciel/sky130/versions/8afc8346a57fe1ab7934ba5a6056ea8b43078e71/sky130A/libs.ref/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__ff_n40C_1v95.lib'…
+[WARNING STA-1140] /home/ubuntu/.ciel/ciel/sky130/versions/8afc8346a57fe1ab7934ba5a6056ea8b43078e71/sky130A/libs.ref/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__ff_n40C_1v95.lib line 1, library sky130_fd_sc_hd__ff_n40C_1v95 already exists.
+Reading OpenROAD database at '/home/ubuntu/workspace/a840b0a7-5d15-4e2c-9616-bd20fca352e7/runs/RUN_2026-11-29_21-33-36/28-openroad-globalplacement/tt_um_tinylearn.odb'…
+Reading design constraints file at '/home/ubuntu/workspace/a840b0a7-5d15-4e2c-9616-bd20fca352e7/pnr_maxfanout5.sdc'…
+[INFO] TinyLearn v3.8 PnR SDC: set_max_fanout 5
+[INFO RSZ-0027] Inserted 17 sky130_fd_sc_hd__buf_2 input buffers.
++ repair_design -verbose -max_wire_length 150.0 -slew_margin 30.0 -cap_margin 20.0
+[WARNING RSZ-0065] max wire length less than 5640u increases wire delays.
+Iteration |   Area    | Resized | Buffers | Nets repaired | Remaining
+---------------------------------------------------------------------
+        0 |     +0.0% |       0 |       0 |             0 |       841
+       10 |     +0.0% |       0 |       0 |             0 |       831
+       20 |     +0.0% |       0 |       0 |             0 |       821
+       30 |     +0.0% |       0 |       0 |             0 |       811
+       40 |     +0.0% |       0 |       0 |             0 |       801
+       50 |     +0.2% |       0 |       4 |             1 |       791
+       60 |     +0.2% |       0 |       4 |             1 |       781
+       70 |     +0.2% |       0 |       4 |             1 |       771
+       80 |     +0.2% |       0 |       4 |             1 |       761
+       90 |     +0.2% |       0 |       4 |             1 |       751
+      100 |     +0.2% |       0 |       4 |             1 |       741
+      110 |     +0.2% |       0 |       4 |             1 |       731
+      120 |     +0.2% |       0 |       4 |             1 |       721
+      130 |     +0.2% |       0 |       4 |             1 |       711
+      140 |     +0.2% |       0 |       4 |             1 |       701
+      150 |     +0.2% |       0 |       4 |             1 |       691
+      160 |     +0.5% |       0 |      10 |             2 |       681
+      170 |     +0.5% |       0 |      10 |             2 |       671
+      180 |     +1.1% |       0 |      21 |             5 |       661
+      190 |     +1.1% |       0 |      21 |             5 |       651
+      200 |     +1.2% |       0 |      23 |             6 |       641
+      210 |     +1.2% |       0 |      23 |             6 |       631
+      220 |     +1.2% |       0 |      23 |             6 |       621
+      230 |     +1.2% |       0 |      23 |             6 |       611
+      240 |     +1.2% |       0 |      23 |             6 |       601
+      250 |     +1.4% |       0 |      28 |             7 |       591
+      260 |     +1.4% |       0 |      28 |             7 |       581
+      270 |     +1.4% |       0 |      28 |             7 |       571
+      280 |     +1.5% |       0 |      29 |             8 |       561
+      290 |     +1.5% |       0 |      30 |             9 |       551
+      300 |     +1.5% |       0 |      30 |             9 |       541
+      310 |     +2.0% |       0 |      39 |            13 |       531
+      320 |     +2.0% |       0 |      40 |            14 |       521
+      330 |     +2.2% |       0 |      44 |            18 |       511
+      340 |     +2.2% |       0 |      44 |            18 |       501
+      350 |     +2.3% |       0 |      45 |            19 |       491
+      360 |     +2.6% |       0 |      52 |            23 |       481
+      370 |     +2.6% |       0 |      52 |            23 |       471
+      380 |     +2.6% |       0 |      52 |            23 |       461
+      390 |     +2.6% |       0 |      52 |            23 |       451
+      400 |     +2.6% |       0 |      52 |            23 |       441
+      410 |     +2.7% |       0 |      54 |            25 |       431
+      420 |     +2.7% |       0 |      54 |            25 |       421
+      430 |     +2.7% |       0 |      54 |            25 |       411
+      440 |     +3.0% |       0 |      59 |            26 |       401
+      450 |     +3.0% |       0 |      59 |            26 |       391
+      460 |     +3.0% |       0 |      59 |            26 |       381
+      470 |     +3.0% |       0 |      59 |            26 |       371
+      480 |     +3.0% |       0 |      59 |            26 |       361
+      490 |     +3.0% |       0 |      59 |            26 |       351
+      500 |     +3.0% |       1 |      61 |            27 |       341
+      510 |     +3.0% |       1 |      61 |            27 |       331
+      520 |     +3.0% |       1 |      61 |            27 |       321
+      530 |     +3.1% |       1 |      63 |            28 |       311
+      540 |     +3.1% |       1 |      63 |            28 |       301
+      550 |     +3.4% |       1 |      69 |            31 |       291
+      560 |     +3.5% |       1 |      71 |            32 |       281
+      570 |     +3.8% |       1 |      77 |            36 |       271
+      580 |     +4.0% |       1 |      81 |            39 |       261
+      590 |     +4.1% |       1 |      83 |            40 |       251
+      600 |     +4.3% |       1 |      86 |            42 |       241
+      610 |     +4.4% |       1 |      88 |            43 |       231
+      620 |     +5.5% |       1 |     111 |            49 |       221
+      630 |     +5.8% |       1 |     117 |            51 |       211
+      640 |     +5.8% |       1 |     117 |            51 |       201
+      650 |     +5.8% |       1 |     117 |            51 |       191
+      660 |     +5.8% |       1 |     117 |            51 |       181
+      670 |     +5.8% |       1 |     117 |            51 |       171
+      680 |     +5.8% |       1 |     117 |            51 |       161
+      690 |     +5.8% |       1 |     117 |            51 |       151
+      700 |     +5.8% |       1 |     117 |            51 |       141
+      710 |     +5.8% |       1 |     117 |            51 |       131
+      720 |     +6.9% |       1 |     139 |            55 |       121
+      730 |     +7.2% |       1 |     145 |            58 |       111
+      740 |     +9.0% |       1 |     181 |            62 |       101
+      750 |     +9.2% |       1 |     184 |            65 |        91
+      760 |     +9.4% |       1 |     188 |            67 |        81
+      770 |     +9.4% |       1 |     188 |            67 |        71
+      780 |     +9.9% |       1 |     198 |            72 |        61
+      790 |    +13.0% |       1 |     261 |            78 |        51
+      800 |    +13.0% |       1 |     261 |            78 |        41
+      810 |    +13.0% |       1 |     261 |            78 |        31
+      820 |    +13.0% |       1 |     261 |            78 |        21
+      830 |    +13.0% |       1 |     261 |            78 |        11
+      840 |    +13.0% |       1 |     261 |            78 |         1
+    final |    +13.0% |       1 |     261 |            78 |         0
+---------------------------------------------------------------------
+[INFO RSZ-0034] Found 9 slew violations.
+[INFO RSZ-0035] Found 72 fanout violations.
+[INFO RSZ-0039] Resized 1 instances.
+[INFO RSZ-0038] Inserted 261 buffers in 78 nets.
+[INFO RSZ-0042] Inserted 16 tie sky130_fd_sc_hd__conb_1 instances.
+[WARNING RSZ-0020] found 2 floating nets.
+ VGND
+ VPWR
++ detailed_placement -max_displacement  500 100 
+Placement Analysis
+---------------------------------
+total displacement       4140.5 u
+average displacement        3.0 u
+max displacement           14.8 u
+original HPWL           22887.7 u
+legalized HPWL          26959.6 u
+delta HPWL                   18 %
+
+[INFO DPL-0020] Mirrored 381 instances
+[INFO DPL-0021] HPWL before           26959.6 u
+[INFO DPL-0022] HPWL after            26403.2 u
+[INFO DPL-0023] HPWL delta               -2.1 %
+Setting global connections for newly added cells…
+[INFO] Setting global connections...
+[INFO ODB-0403] 1176 connections made, 0 conflicts skipped.
+Updating metrics…
+Cell type report:                       Count       Area
+  Fill cell                                78     292.78
+  Tap cell                                225     281.52
+  Buffer                                    4      20.02
+  Timing Repair Buffer                    278    1391.33
+  Inverter                                 17      63.81
+  Sequential cell                         152    3848.69
+  Multi-Input combinational cell          616    5976.98
+  Total                                  1370   11875.14
+Writing OpenROAD database to '/home/ubuntu/workspace/a840b0a7-5d15-4e2c-9616-bd20fca352e7/runs/RUN_2026-11-29_21-33-36/32-openroad-repairdesignpostgpl/tt_um_tinylearn.odb'…
+Writing netlist to '/home/ubuntu/workspace/a840b0a7-5d15-4e2c-9616-bd20fca352e7/runs/RUN_2026-11-29_21-33-36/32-openroad-repairdesignpostgpl/tt_um_tinylearn.nl.v'…
+Writing powered netlist to '/home/ubuntu/workspace/a840b0a7-5d15-4e2c-9616-bd20fca352e7/runs/RUN_2026-11-29_21-33-36/32-openroad-repairdesignpostgpl/tt_um_tinylearn.pnl.v'…
+Writing layout to '/home/ubuntu/workspace/a840b0a7-5d15-4e2c-9616-bd20fca352e7/runs/RUN_2026-11-29_21-33-36/32-openroad-repairdesignpostgpl/tt_um_tinylearn.def'…
+Writing timing constraints to '/home/ubuntu/workspace/a840b0a7-5d15-4e2c-9616-bd20fca352e7/runs/RUN_2026-11-29_21-33-36/32-openroad-repairdesignpostgpl/tt_um_tinylearn.sdc'…

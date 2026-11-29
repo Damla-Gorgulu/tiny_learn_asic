@@ -29,6 +29,7 @@ Every Vulkos run in the project, in order. Each run has its own folder under `ph
 | [v3.2](physical/2026-11-11_v3.2_max_fanout_6/) | 11 Nov | v3 | + `MAX_FANOUT_CONSTRAINT` 10 → 6 | 100 | 1,380 | 14,358.80 | 87.06 % | +69.69 | +0.134 | 547.8 | 75 | 1 | 0 / 0 / 0 |
 | [v3.3](physical/2026-11-11_v3.3_exclude_weak_buffers/) | 11 Nov | v3 | + exclude weak delay/low-drive cells (`EXTRA_EXCLUDED_CELLS`) | 100 | 1,421 | 13,055.00 | 79.15 % | +72.54 | +0.107 | 493.0 | 6 | 1 | 0 / 0 / 0 |
 | [v3.4](physical/2026-11-11_v3.4_repair_after_routing/) | 11 Nov | v3 | + repair design and timing again after global routing | 100 | 1,421 | 13,055.00 | 79.15 % | +72.54 | +0.107 | 493.1 | 6 | 1 | 0 / 0 / 0 |
+| [v3.5](physical/2026-11-11_v3.5_slew_margin_30/) | 11 Nov | v3 | + `DESIGN_REPAIR_MAX_SLEW_PCT` 20 → 30 | 100 | 1,427 | 13,097.60 | 79.41 % | +72.36 | +0.106 | 493.9 | **0** | 3 | 0 / 0 / 0 |
 
 ---
 
@@ -871,4 +872,40 @@ In short, repairing at a later stage does not help when the repair still uses a 
 **Decision.**
 - Keep both settings. They are harmless, and they will act if a later change creates violations visible at that stage.
 - Next, increase the safety margin of the main post-placement repair (`DESIGN_REPAIR_MAX_SLEW_PCT` 20 → 30 %). It will then size every net for 0.525 ns instead of 0.6 ns, leaving room for the extra wire load that only appears after detailed routing.
+
+### 7.5 Run v3.5: slew margin 30 %
+
+**Change.** `"DESIGN_REPAIR_MAX_SLEW_PCT": 30` (default 20). All earlier settings are kept.
+
+**Motivation.** v3.4 showed that the remaining problem is the *size of the safety margin*, not the stage at which the repair runs. The post-placement repair aims each net at 0.6 ns, which is 20 % below the 0.75 ns limit. After detailed routing, the 2 marginal nets came out at up to 0.83 ns. A 30 % margin aims at **0.525 ns**, giving about twice the headroom for wire load that only appears after routing.
+
+**Result: all slew violations removed (6 → 0, at every corner), but fanout violations rose from 1 to 3.**
+
+| | v3.4 | v3.5 |
+|---|---:|---:|
+| Slew violations | 6 | **0** |
+| Fanout violations | 1 | **3** |
+| Buffers inserted / cells resized by the repair | 157 / 0 | 161 / 2 |
+| Standard cells / utilisation | 1,421 / 79.15 % | 1,427 / 79.41 % |
+| Power (worst corner) | 493.1 µW | 493.9 µW |
+| Worst setup / hold slack | +72.54 / +0.107 ns | +72.36 / +0.106 ns |
+
+**Why it worked.**
+- With the tighter target, the repair treated the 2 marginal nets as violations already at placement. It upsized 2 cells and added 4 buffers.
+- After routing, these nets now meet 0.75 ns with room to spare.
+- The cost is tiny: +6 cells, +42.6 µm² (+0.26 points of utilisation) and +0.8 µW.
+
+**Why the fanout count went up.**
+- The 2 new fanout violations are **not** caused by the margin change. They are on buffers `fanout139` and `fanout141`, which each drive 7 pins against the limit of 6.
+- During detailed routing, the flow found 2 **antenna violations** and fixed them by inserting antenna **diodes** (`ANTENNA_1`, `ANTENNA_2`). Each diode adds a pin to a net that already had exactly 6 loads.
+
+  An antenna violation is a long metal wire, connected only to a transistor gate, that collects charge during manufacturing and can damage the gate oxide. A diode gives that charge a safe path to the substrate.
+- The repair that enforces the fanout limit of 6 ran *before* routing, so it could not know about these later diodes.
+- Small layout differences change which nets need diodes, which explains why this did not happen in v3.3 or v3.4.
+- The clock root (`clkbuf_0_clk`, 16 branches) is unchanged.
+
+**Decision.**
+- Keep the 30 % margin. Slew is now closed.
+- Next, fix antenna violations **without diodes**, using routing *jumpers* instead. A jumper briefly moves the wire to a higher metal layer, which breaks the long antenna wire into shorter pieces and adds no pin to the net. This should remove the 2 diode-caused fanout violations.
+- The clock-root fanout comes after that, as a separate clock-tree change.
 

@@ -35,6 +35,7 @@ Every Vulkos run in the project, in order. Each run has its own folder under `ph
 | [v3.8](physical/2026-11-11_v3.8_fanout5_pnr_diodes/) | 11 Nov | v3 | + place-and-route SDC with max fanout 5; diodes allowed in detailed-routing antenna repair | 100 | 1,611 | 14,043.50 | 85.15 % | +71.88 | +0.107 | 542.8 | 0 | 1 | 0 / 0 / **0** |
 | [v3.9](physical/2026-11-12_v3.9_met4_clk100/) | 12 Nov | v3 | + signal routing on met1–met4 only (Tiny Tapeout rule); separate sign-off SDC with fanout limit 6 | 100 | 1,605 | 14,023.40 | 85.03 % | +71.53 | +0.107 | 545.1 | 5 | 1 | 0 / 0 / 0 |
 | [v3.10](physical/2026-11-12_v3.10_slew30_antenna_margin0/) | 12 Nov | v3 | + 30 % slew margin after global routing; antenna repair margin 0 (not applied) | 100 | 1,605 | 14,023.40 | 85.03 % | +71.53 | +0.107 | 545.1 | 5 | 1 | 0 / 0 / 0 |
+| [v3.11](physical/2026-11-12_v3.11_wirelength150_antenna_margin1/) | 12 Nov | v3 | + buffer every signal wire longer than 150 µm | 100 | 1,618 | 14,123.50 | 85.63 % | +71.29 | +0.108 | 550.8 | 2 | **0** | 0 / 0 / 0 |
 
 ---
 
@@ -1098,4 +1099,39 @@ Every metric matches v3.9: 1,605 cells, 13 diodes, 42,954 µm of wire, +71.53 ns
   - About 10 nets are over 150 µm, so the area cost is small.
 - **Antenna margin:** use 1 % instead of 0, so that the value is actually applied.
 - The second slew net, `_0295_` (47 µm, 0.3 ps over the limit), is too short to be split. Its margin is small enough that the changes around it may clear it. If it stays, it is the next target.
+
+### 7.11 Run v3.11: buffer wires longer than 150 µm
+
+**Change.**
+- `"DESIGN_REPAIR_MAX_WIRE_LENGTH": 150` and `"GRT_DESIGN_REPAIR_MAX_WIRE_LENGTH": 150` (default 0, meaning off): the repairs after placement and after global routing insert a buffer in every signal wire longer than 150 µm.
+- `"DRT_ANTENNA_REPAIR_MARGIN": 1`, to test whether a non-zero value reaches the antenna repair.
+
+**Motivation.** Both remaining problem nets are among the longest wires in the design: `net210`, the fanout net, is 279 µm and the longest of all, and `_0277_`, the worst slew net, is 208 µm. A bigger slew margin did not help in v3.10, because the repair underestimates the load on these wires before detailed routing. Splitting a long wire fixes the slew directly. It also cuts the metal area each gate input sees, which lowers the antenna ratio and so the number of diodes.
+
+**Result: fanout violation fixed, slew 5 → 2 pins, all other checks still clean.**
+
+| | v3.9 / v3.10 | v3.11 |
+|---|---:|---:|
+| Slew / fanout / capacitance violations | 5 / 1 / 0 | **2 / 0 / 0** |
+| Antenna violations / diodes | 0 / 13 | 0 / **10** |
+| Standard cells / utilisation | 1,605 / 85.03 % | 1,618 / 85.63 % |
+| Wire length | 42,954 µm | 46,621 µm |
+| Power (worst corner) | 545.1 µW | 550.8 µW |
+| Worst setup / hold slack | +71.53 / +0.107 ns | +71.29 / +0.108 ns |
+
+**Why it worked, and what is left.**
+- The repair after global routing found 14 wires over 150 µm and inserted 15 buffers. These included `_0277_` and `net210`. The area cost was 0.7 %.
+- 9 pins still broke the antenna rule after detailed routing. The repair placed 9 diodes, then 1 more on a second pass, and no net goes over the fanout limit of 6.
+- The antenna repair ran with `-ratio_margin 10` again. `DRT_ANTENNA_REPAIR_MARGIN` does not reach this command in this LibreLane version, with 0 or with 1. The fix therefore came from the shorter wires alone.
+- **Remaining slew:** one net, `_0295_`, is 0.766 ns against 0.75 ns, and only at the slowest corner (`max_ss_100C_1v60`). The other 8 corners are clean.
+  - Its driver is an `a2111oi_2`, a gate with 4 transistors in series on the pull-up, so its rising output is slow.
+  - It drives a 58 µm wire, too short to split.
+  - The repair after global routing estimated 0.587 ns, above its 30 % target, but it resized no cells.
+  - The same cell type (`a2111oi_2`) and the related `nor4_2` drove the remaining slew nets in v3.3 as well.
+
+**Decision.**
+- Add `a2111oi_*`, `nor4_*`, `nor4b_*` and `nor4bb_*` to `EXTRA_EXCLUDED_CELLS`. These are the gates with 4 transistors in series on the pull-up. Synthesis then builds the same logic from stronger gates.
+- This follows the v3.3 approach, which removed weak cells instead of repairing them afterwards.
+- The netlist only had 2 `a2111oi` and 6 `nor4` gates, so the area cost should be small.
+- Remove `DRT_ANTENNA_REPAIR_MARGIN` again, since it has no effect.
 

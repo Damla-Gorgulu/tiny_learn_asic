@@ -32,6 +32,7 @@ Every Vulkos run in the project, in order. Each run has its own folder under `ph
 | [v3.5](physical/2026-11-11_v3.5_slew_margin_30/) | 11 Nov | v3 | + `DESIGN_REPAIR_MAX_SLEW_PCT` 20 → 30 | 100 | 1,427 | 13,097.60 | 79.41 % | +72.36 | +0.106 | 493.9 | **0** | 3 | 0 / 0 / 0 |
 | [v3.6](physical/2026-11-11_v3.6_antenna_jumpers_only/) | 11 Nov | v3 | + antenna repair with jumpers only (no diodes) | 100 | 1,425 | 13,092.60 | 79.38 % | +72.40 | +0.106 | 493.9 | 0 | 1 | 0 / 0 / **2** |
 | [v3.7](physical/2026-11-11_v3.7_clock_tree/) | 11 Nov | v3 | + clock tree: buffer every 40 µm, balanced levels | 100 | 1,432 | 13,180.10 | 79.91 % | +72.64 | +0.106 | 502.4 | 0 | **0** | 0 / 0 / **1** |
+| [v3.8](physical/2026-11-11_v3.8_fanout5_pnr_diodes/) | 11 Nov | v3 | + place-and-route SDC with max fanout 5; diodes allowed in detailed-routing antenna repair | 100 | 1,611 | 14,043.50 | 85.15 % | +71.88 | +0.107 | 542.8 | 0 | 1 | 0 / 0 / **0** |
 
 ---
 
@@ -994,3 +995,40 @@ All earlier settings are kept.
 
 This does not relax any sign-off check. It makes the earlier repair stricter, so that the later antenna fix fits within the limit.
 
+### 7.8 Run v3.8: fanout 5 in place-and-route, diodes allowed
+
+**Change.**
+- `"PNR_SDC_FILE": "dir::pnr_maxfanout5.sdc"`: a copy of the constraints LibreLane generates by default (clock, I/O delays, loads, derates, slew limit) with `set_max_fanout 5`.
+- `"DRT_ANTENNA_REPAIR_JUMPER_ONLY": false`: detailed-routing antenna repair may insert diodes again. Global-routing repair still uses jumpers only.
+
+All earlier settings are kept.
+
+**Motivation.** In v3.7 the last antenna violation sat on a net that already had 6 loads, the fanout limit. A diode adds a load, so fixing the antenna would break the fanout limit. Repairing every net to at most 5 loads during placement leaves one free pin for a diode.
+
+**Result: antenna violations 1 → 0, but one fanout violation is back (7 loads on one net).**
+
+| | v3.7 | v3.8 |
+|---|---:|---:|
+| Antenna violations | 1 | **0** (12 diodes inserted) |
+| Slew / fanout / capacitance violations | 0 / 0 / 0 | 0 / **1** / 0 |
+| Repair buffers (fanout, slew, hold) | 353 | 457 |
+| Clock buffers (incl. dummy loads) | 66 | 129 |
+| Wire length | 34,303 µm | 42,948 µm |
+| Standard cells / utilisation | 1,432 / 79.91 % | 1,611 / **85.15 %** |
+| Power (worst corner) | 502.4 µW | 542.8 µW |
+| Worst setup / hold slack | +72.64 / +0.106 ns | +71.88 / +0.107 ns |
+
+**Why it only partly worked.**
+- The antenna part worked. After detailed routing, 8 nets were over the antenna limit, and 12 diodes fixed all of them.
+- The violating net is `net214` (it was `net139` in v3.7, ending at the OR gate `_0707_`). It has 5 logic loads.
+- It had **two** antenna violations, one on `via4` and one on metal 3. The repair adds one diode per violating pin, not per net, so it got two diodes: 5 + 2 = **7** loads.
+- The report shows a limit of **5**, not 6. With no `SIGNOFF_SDC_FILE` set, LibreLane uses the place-and-route SDC for sign-off as well. Even against the intended limit of 6, 7 loads would fail.
+
+**Side effects of fanout 5.**
+- Repair inserted 262 buffers in 76 nets, against 157 in 55 nets at fanout 6 (v3.2). Utilisation rose by 5.2 points and wire length by 25 %.
+- The clock-tree tool also follows the fanout limit. It clustered at most 5 flip-flops per buffer: 87 clock buffers plus 42 dummy loads, against 55 and 11 in v3.7. Together with the extra repair buffers, power rises by 40 µW at the worst corner.
+- Timing is unaffected: setup slack is still above +71 ns.
+
+**Decision.**
+- The `via4` violation is on the via from metal 4 to metal 5. Tiny Tapeout does not allow signal routing on metal 5 (the Tiny Tapeout template sets `RT_MAX_LAYER` to `met4`), and every run so far has routed some wires on it. The next run limits routing to metal 4, which is a requirement anyway and also removes that via.
+- Sign-off gets its own SDC with the real limit of 6 (`SIGNOFF_SDC_FILE`). Place-and-route keeps the limit of 5, so a net that needs one diode still passes.

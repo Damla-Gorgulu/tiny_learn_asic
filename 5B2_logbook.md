@@ -37,6 +37,7 @@ Every Vulkos run in the project, in order. Each run has its own folder under `ph
 | [v3.10](physical/2026-11-12_v3.10_slew30_antenna_margin0/) | 12 Nov | v3 | + 30 % slew margin after global routing; antenna repair margin 0 (not applied) | 100 | 1,605 | 14,023.40 | 85.03 % | +71.53 | +0.107 | 545.1 | 5 | 1 | 0 / 0 / 0 |
 | [v3.11](physical/2026-11-12_v3.11_wirelength150_antenna_margin1/) | 12 Nov | v3 | + buffer every signal wire longer than 150 µm | 100 | 1,618 | 14,123.50 | 85.63 % | +71.29 | +0.108 | 550.8 | 2 | **0** | 0 / 0 / 0 |
 | [v3.12](physical/2026-11-12_v3.12_no_small_a2111oi/) | 12 Nov | v3 | + no small `a2111oi` gates (sizes 0/1/2 excluded) | 100 | 1,637 | 14,139.80 | 85.73 % | +72.45 | +0.109 | 546.2 | **0** | **0** | 0 / 0 / 0 |
+| [v3.13](physical/2026-11-12_v3.13_clk20/) | 12 Nov | v3 | Clock period 100 → 20 ns (50 MHz); nothing else changed | **20** | 1,641 | 14,157.30 | 85.84 % | +7.32 | +0.111 | 2,728.1 | **0** | **0** | 0 / 0 / 0 |
 
 ---
 
@@ -1166,5 +1167,41 @@ Every metric matches v3.9: 1,605 cells, 13 diodes, 42,954 µm of wire, +71.53 ns
 - After detailed routing, 21 antenna pins got 22 diodes, and no net exceeded the fanout limit of 6.
 - The power and setup slack even improved slightly.
 
-**Decision.** v3.12 is the electrically clean baseline. The clock-period study (50 ns and 20 ns) uses this configuration with only `CLOCK_PERIOD` changed.
+**Decision.** v3.12 is the electrically clean baseline. The clock-period study (v3.13) uses this configuration with only `CLOCK_PERIOD` changed.
 
+### 7.13 Run v3.13: clock period 20 ns (50 MHz)
+
+**Change.** `CLOCK_PERIOD` 100 → 20 ns. Everything else is identical to v3.12.
+
+**Motivation.**
+- 20 ns (50 MHz) is the default clock of the Tiny Tapeout template.
+- In v3.12 the worst setup path was an input path: 20 ns input delay plus about 8.5 ns of logic. The input and output delays are 20 % of the period. At 20 ns they become 4 ns, so the expected slack at the slow corner was about +8 ns.
+
+**Result: clean at all 9 corners at 5× the clock frequency.**
+
+| | v3.12 · 100 ns | v3.13 · 20 ns |
+|---|---:|---:|
+| Worst setup slack (slow corner / typical corner) | +72.45 / +76.32 ns | **+7.32 / +12.35 ns** |
+| Worst hold slack | +0.109 ns | +0.111 ns |
+| Slew / fanout / capacitance violations | 0 / 0 / 0 | **0 / 0 / 0** |
+| DRC / LVS / antenna | 0 / 0 / 0 | 0 / 0 / 0 |
+| Standard cells / utilisation | 1,637 / 85.73 % | 1,641 / 85.84 % |
+| Antenna diodes | 22 | 24 |
+| Power (typical / worst corner) | 465.7 / 546.2 µW | 2,326.2 / 2,728.1 µW |
+
+**Why.**
+- **Synthesis does not depend on the clock period.** The netlist is cell-for-cell identical to v3.12 (789 cells, 9,914.51 µm²). Only place-and-route changed, by +4 cells and +2 diodes.
+- **No setup repair was needed.** Both timing-repair passes found no setup violations, so no extra buffers were added for timing.
+- **Hold is unchanged.** It depends on clock skew, not on the period, so the same 174 hold buffers were inserted.
+- **Power scales with frequency.** Dynamic power is P = α·C·V²·f, and leakage is only 19 nW. 5× the frequency gives 5.0× the power.
+- **The slew and fanout repairs from v3.3 to v3.12 still work at the new period.** The repair after placement and the repair after global routing handled the same kinds of nets as before.
+
+**Worst path.** At the slow corner the worst setup path is register to register: `index[0]` → weight-select decoder → compare logic → `mux2` → a weight register. This is the training update path. It has 12.09 ns of data path and +7.32 ns of slack.
+- The path already existed at 100 ns, with about 87 ns of slack. It did not show up because the STA report keeps only the worst path per endpoint.
+- At 100 ns the 20 ns input delay made the input-port paths into the same registers worse. For example, `uio_in[0]` → `_1315_` had +74.49 ns slack. The register-to-register value reported in v3.12 (96.09 ns) therefore came from a shorter path.
+- At 20 ns the input delay is only 4 ns, so this register-to-register path becomes the critical one.
+- On this path alone, the shortest possible clock period at the slow corner is about 12.7 ns, roughly 79 MHz.
+
+**Reproducibility.** The flow was run twice at 20 ns (`RUN_2026-11-30_02-17-49` and `RUN_2026-11-30_12-19-33`). All 324 metrics were identical, so the flow is deterministic.
+
+**Decision.** v3.13 is the candidate for the final design. It is as clean as v3.12, runs at the Tiny Tapeout default of 50 MHz, and costs only 17.5 µm² of extra cell area. Next step: area optimisation.

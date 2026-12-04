@@ -62,14 +62,6 @@ Python is the right place to answer these questions. Experiments take seconds, a
 
 The same Python code also becomes the **golden reference model**: the RTL must later reproduce it bit for bit.
 
-**Alternatives considered first, and why they were not chosen:**
-
-| Alternative | Reason not chosen |
-|---|---|
-| Swipe-gesture classifier (4 sensors × 4 time steps) | Linearly separable by construction, so it shows less |
-| 8×8 "MicroResNet" (inference only) | Residual blocks give little at 4×4; large area risk; learning would happen off chip |
-| Multilayer network with backpropagation | Too much storage and verification effort for one tile |
-
 ### 1.2 Test setup
 
 **Data.**

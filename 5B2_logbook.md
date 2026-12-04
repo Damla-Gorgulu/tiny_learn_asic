@@ -1204,4 +1204,9 @@ Every metric matches v3.9: 1,605 cells, 13 diodes, 42,954 µm of wire, +71.53 ns
 
 **Reproducibility.** The flow was run twice at 20 ns (`RUN_2026-11-30_02-17-49` and `RUN_2026-11-30_12-19-33`). All 324 metrics were identical, so the flow is deterministic.
 
+**Intermediate period, 50 ns (not kept).** 50 ns (20 MHz) was also run twice (`RUN_2026-11-30_12-31-40` and an earlier run). Both runs gave **6 max-slew violations at `nom_ss_100C_1v60` and `max_ss_100C_1v60`**, 0 at every other corner. Everything else was clean: setup / hold / fanout / capacitance 0, DRC / LVS / antenna 0, worst setup slack +32.34 ns, power 1,093.5 µW (2.0× v3.12).
+- Synthesis and the repair after placement were identical to 20 ns. The runs diverge after global routing: at 50 ns, 22 long wires were found and 27 buffers inserted (20 ns: 19 and 23). The likely cause is that hold repair, which must preserve setup slack and therefore depends on the period, places its 174 buffers differently.
+- The repair after global routing works on estimated parasitics. Sign-off uses the extracted wires after detailed routing, where a few nets close to the 0.75 ns limit tip over at the slow corner.
+- **Lesson:** a slower clock does not guarantee a cleaner layout. Slew is an electrical check, independent of timing slack, and it depends on where place-and-route puts the cells. Under the project rule, failed runs are not kept, so 50 ns has no folder.
+
 **Decision.** v3.13 is the candidate for the final design. It is as clean as v3.12, runs at the Tiny Tapeout default of 50 MHz, and costs only 17.5 µm² of extra cell area. Next step: area optimisation.

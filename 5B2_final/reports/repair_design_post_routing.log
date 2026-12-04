@@ -1,0 +1,1414 @@
+Reading timing models for corner max_tt_025C_1v80…
+Reading timing library for the 'max_tt_025C_1v80' corner at '/home/ubuntu/.ciel/ciel/sky130/versions/8afc8346a57fe1ab7934ba5a6056ea8b43078e71/sky130A/libs.ref/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__tt_025C_1v80.lib'…
+Reading timing models for corner min_ss_100C_1v60…
+Reading timing library for the 'min_ss_100C_1v60' corner at '/home/ubuntu/.ciel/ciel/sky130/versions/8afc8346a57fe1ab7934ba5a6056ea8b43078e71/sky130A/libs.ref/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__ss_100C_1v60.lib'…
+Reading timing models for corner nom_tt_025C_1v80…
+Reading timing library for the 'nom_tt_025C_1v80' corner at '/home/ubuntu/.ciel/ciel/sky130/versions/8afc8346a57fe1ab7934ba5a6056ea8b43078e71/sky130A/libs.ref/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__tt_025C_1v80.lib'…
+[WARNING STA-1140] /home/ubuntu/.ciel/ciel/sky130/versions/8afc8346a57fe1ab7934ba5a6056ea8b43078e71/sky130A/libs.ref/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__tt_025C_1v80.lib line 1, library sky130_fd_sc_hd__tt_025C_1v80 already exists.
+Reading timing models for corner max_ff_n40C_1v95…
+Reading timing library for the 'max_ff_n40C_1v95' corner at '/home/ubuntu/.ciel/ciel/sky130/versions/8afc8346a57fe1ab7934ba5a6056ea8b43078e71/sky130A/libs.ref/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__ff_n40C_1v95.lib'…
+Reading timing models for corner nom_ff_n40C_1v95…
+Reading timing library for the 'nom_ff_n40C_1v95' corner at '/home/ubuntu/.ciel/ciel/sky130/versions/8afc8346a57fe1ab7934ba5a6056ea8b43078e71/sky130A/libs.ref/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__ff_n40C_1v95.lib'…
+[WARNING STA-1140] /home/ubuntu/.ciel/ciel/sky130/versions/8afc8346a57fe1ab7934ba5a6056ea8b43078e71/sky130A/libs.ref/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__ff_n40C_1v95.lib line 1, library sky130_fd_sc_hd__ff_n40C_1v95 already exists.
+Reading timing models for corner max_ss_100C_1v60…
+Reading timing library for the 'max_ss_100C_1v60' corner at '/home/ubuntu/.ciel/ciel/sky130/versions/8afc8346a57fe1ab7934ba5a6056ea8b43078e71/sky130A/libs.ref/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__ss_100C_1v60.lib'…
+[WARNING STA-1140] /home/ubuntu/.ciel/ciel/sky130/versions/8afc8346a57fe1ab7934ba5a6056ea8b43078e71/sky130A/libs.ref/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__ss_100C_1v60.lib line 1, library sky130_fd_sc_hd__ss_100C_1v60 already exists.
+Reading timing models for corner min_tt_025C_1v80…
+Reading timing library for the 'min_tt_025C_1v80' corner at '/home/ubuntu/.ciel/ciel/sky130/versions/8afc8346a57fe1ab7934ba5a6056ea8b43078e71/sky130A/libs.ref/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__tt_025C_1v80.lib'…
+[WARNING STA-1140] /home/ubuntu/.ciel/ciel/sky130/versions/8afc8346a57fe1ab7934ba5a6056ea8b43078e71/sky130A/libs.ref/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__tt_025C_1v80.lib line 1, library sky130_fd_sc_hd__tt_025C_1v80 already exists.
+Reading timing models for corner nom_ss_100C_1v60…
+Reading timing library for the 'nom_ss_100C_1v60' corner at '/home/ubuntu/.ciel/ciel/sky130/versions/8afc8346a57fe1ab7934ba5a6056ea8b43078e71/sky130A/libs.ref/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__ss_100C_1v60.lib'…
+[WARNING STA-1140] /home/ubuntu/.ciel/ciel/sky130/versions/8afc8346a57fe1ab7934ba5a6056ea8b43078e71/sky130A/libs.ref/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__ss_100C_1v60.lib line 1, library sky130_fd_sc_hd__ss_100C_1v60 already exists.
+Reading timing models for corner min_ff_n40C_1v95…
+Reading timing library for the 'min_ff_n40C_1v95' corner at '/home/ubuntu/.ciel/ciel/sky130/versions/8afc8346a57fe1ab7934ba5a6056ea8b43078e71/sky130A/libs.ref/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__ff_n40C_1v95.lib'…
+[WARNING STA-1140] /home/ubuntu/.ciel/ciel/sky130/versions/8afc8346a57fe1ab7934ba5a6056ea8b43078e71/sky130A/libs.ref/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__ff_n40C_1v95.lib line 1, library sky130_fd_sc_hd__ff_n40C_1v95 already exists.
+Reading OpenROAD database at '/home/ubuntu/workspace/b86d908a-64f5-4b46-a965-a7921e7fdbc9/runs/RUN_2026-11-30_12-19-33/39-openroad-globalrouting/tt_um_tinylearn.odb'…
+Reading design constraints file at '/home/ubuntu/workspace/b86d908a-64f5-4b46-a965-a7921e7fdbc9/pnr_maxfanout5.sdc'…
+[INFO] TinyLearn v3.8 PnR SDC: set_max_fanout 5
+[INFO] Setting signal min routing layer to: met1 and clock min routing layer to met1. 
+[INFO] Setting signal max routing layer to: met4 and clock max routing layer to met4. 
++ global_route -congestion_iterations 50 -verbose -allow_congestion
+[INFO GRT-0020] Min routing layer: met1
+[INFO GRT-0021] Max routing layer: met4
+[INFO GRT-0022] Global adjustment: 30%
+[INFO GRT-0023] Grid origin: (0, 0)
+[INFO GRT-0088] Layer li1     Track-Pitch = 0.4600  line-2-Via Pitch: 0.3400
+[INFO GRT-0088] Layer met1    Track-Pitch = 0.3400  line-2-Via Pitch: 0.3400
+[INFO GRT-0088] Layer met2    Track-Pitch = 0.4600  line-2-Via Pitch: 0.3500
+[INFO GRT-0088] Layer met3    Track-Pitch = 0.6800  line-2-Via Pitch: 0.6150
+[INFO GRT-0088] Layer met4    Track-Pitch = 0.9200  line-2-Via Pitch: 0.6150
+[INFO GRT-0003] Macros: 0
+[INFO GRT-0004] Blockages: 2285
+[INFO GRT-0019] Found 88 clock nets.
+[INFO GRT-0001] Minimum degree: 2
+[INFO GRT-0002] Maximum degree: 6
+
+[INFO GRT-0053] Routing resources analysis:
+          Routing      Original      Derated      Resource
+Layer     Direction    Resources     Resources    Reduction (%)
+---------------------------------------------------------------
+li1        Vertical            0             0          0.00%
+met1       Horizontal       4471          2974          33.48%
+met2       Vertical         4755          3150          33.75%
+met3       Horizontal       3440          2336          32.09%
+met4       Vertical         2370          1455          38.61%
+---------------------------------------------------------------
+
+[INFO GRT-0101] Running extra iterations to remove overflow.
+[INFO GRT-0102] Start extra iteration 1/50
+[INFO GRT-0102] Start extra iteration 2/50
+[INFO GRT-0102] Start extra iteration 3/50
+[INFO GRT-0102] Start extra iteration 4/50
+[INFO GRT-0102] Start extra iteration 5/50
+[INFO GRT-0102] Start extra iteration 6/50
+[INFO GRT-0102] Start extra iteration 7/50
+[INFO GRT-0102] Start extra iteration 8/50
+[INFO GRT-0102] Start extra iteration 9/50
+[INFO GRT-0102] Start extra iteration 10/50
+[INFO GRT-0102] Start extra iteration 11/50
+[INFO GRT-0102] Start extra iteration 12/50
+[INFO GRT-0102] Start extra iteration 13/50
+[INFO GRT-0102] Start extra iteration 14/50
+[INFO GRT-0102] Start extra iteration 15/50
+[INFO GRT-0102] Start extra iteration 16/50
+[INFO GRT-0102] Start extra iteration 17/50
+[INFO GRT-0102] Start extra iteration 18/50
+[INFO GRT-0102] Start extra iteration 19/50
+[INFO GRT-0102] Start extra iteration 20/50
+[INFO GRT-0102] Start extra iteration 21/50
+[INFO GRT-0102] Start extra iteration 22/50
+[INFO GRT-0102] Start extra iteration 23/50
+[INFO GRT-0102] Start extra iteration 24/50
+[INFO GRT-0102] Start extra iteration 25/50
+[INFO GRT-0102] Start extra iteration 26/50
+[INFO GRT-0102] Start extra iteration 27/50
+[INFO GRT-0102] Start extra iteration 28/50
+[INFO GRT-0102] Start extra iteration 29/50
+[INFO GRT-0102] Start extra iteration 30/50
+[INFO GRT-0102] Start extra iteration 31/50
+[INFO GRT-0102] Start extra iteration 32/50
+[INFO GRT-0102] Start extra iteration 33/50
+[INFO GRT-0102] Start extra iteration 34/50
+[INFO GRT-0102] Start extra iteration 35/50
+[INFO GRT-0102] Start extra iteration 36/50
+[INFO GRT-0102] Start extra iteration 37/50
+[INFO GRT-0102] Start extra iteration 38/50
+[INFO GRT-0102] Start extra iteration 39/50
+[INFO GRT-0102] Start extra iteration 40/50
+[INFO GRT-0102] Start extra iteration 41/50
+[INFO GRT-0102] Start extra iteration 42/50
+[INFO GRT-0102] Start extra iteration 43/50
+[INFO GRT-0102] Start extra iteration 44/50
+[INFO GRT-0102] Start extra iteration 45/50
+[INFO GRT-0102] Start extra iteration 46/50
+[INFO GRT-0102] Start extra iteration 47/50
+[INFO GRT-0102] Start extra iteration 48/50
+[INFO GRT-0102] Start extra iteration 49/50
+[INFO GRT-0102] Start extra iteration 50/50
+[INFO GRT-0197] Via related to pin nodes: 8247
+[INFO GRT-0198] Via related Steiner nodes: 184
+[INFO GRT-0199] Via filling finished.
+[INFO GRT-0111] Final number of vias: 11159
+[INFO GRT-0112] Final usage 3D: 39930
+
+[INFO GRT-0096] Final congestion report:
+Layer         Resource        Demand        Usage (%)    Max H / Max V / Total Overflow
+---------------------------------------------------------------------------------------
+li1                  0             0            0.00%             0 /  0 /  0
+met1              2974          2240           75.32%             0 /  0 /  0
+met2              3150          2447           77.68%             0 /  0 /  0
+met3              2336          1164           49.83%             1 /  0 /  1
+met4              1455           602           41.37%             0 /  0 /  0
+---------------------------------------------------------------------------------------
+Total             9915          6453           65.08%             1 /  0 /  1
+
+[INFO GRT-0018] Total wirelength: 69848 um
+[INFO GRT-0014] Routed nets: 1346
+[WARNING GRT-0704] Try reduce the layer adjustment from 30.000002% to 25%
+[WARNING GRT-0115] Global routing finished with congestion. Check the congestion regions in the DRC Viewer.
+[INFO GRT-0303] Global routing runtime = 00:00:09
++ repair_design -verbose -max_wire_length 150.0 -slew_margin 30.0 -cap_margin 10.0
+[WARNING RSZ-0065] max wire length less than 5640u increases wire delays.
+Iteration |   Area    | Resized | Buffers | Nets repaired | Remaining
+---------------------------------------------------------------------
+        0 |     +0.0% |       0 |       0 |             0 |      1404
+       10 |     +0.0% |       0 |       0 |             0 |      1394
+       20 |     +0.0% |       0 |       0 |             0 |      1384
+       30 |     +0.0% |       0 |       0 |             0 |      1374
+       40 |     +0.0% |       0 |       0 |             0 |      1364
+       50 |     +0.0% |       0 |       0 |             0 |      1354
+       60 |     +0.0% |       0 |       0 |             0 |      1344
+       70 |     +0.0% |       0 |       0 |             0 |      1334
+       80 |     +0.0% |       0 |       0 |             0 |      1324
+       90 |     +0.0% |       0 |       0 |             0 |      1314
+      100 |     +0.0% |       0 |       0 |             0 |      1304
+      110 |     +0.0% |       0 |       0 |             0 |      1294
+      120 |     +0.0% |       0 |       0 |             0 |      1284
+      130 |     +0.0% |       0 |       0 |             0 |      1274
+      140 |     +0.0% |       0 |       0 |             0 |      1264
+      150 |     +0.0% |       0 |       0 |             0 |      1254
+      160 |     +0.0% |       0 |       0 |             0 |      1244
+      170 |     +0.0% |       0 |       0 |             0 |      1234
+      180 |     +0.0% |       0 |       0 |             0 |      1224
+      190 |     +0.0% |       0 |       0 |             0 |      1214
+      200 |     +0.0% |       0 |       0 |             0 |      1204
+      210 |     +0.0% |       0 |       0 |             0 |      1194
+      220 |     +0.0% |       0 |       0 |             0 |      1184
+      230 |     +0.0% |       0 |       0 |             0 |      1174
+      240 |     +0.0% |       0 |       0 |             0 |      1164
+      250 |     +0.0% |       0 |       0 |             0 |      1154
+      260 |     +0.0% |       0 |       0 |             0 |      1144
+      270 |     +0.0% |       0 |       0 |             0 |      1134
+      280 |     +0.0% |       0 |       0 |             0 |      1124
+      290 |     +0.0% |       0 |       0 |             0 |      1114
+      300 |     +0.0% |       0 |       0 |             0 |      1104
+      310 |     +0.0% |       0 |       0 |             0 |      1094
+      320 |     +0.0% |       0 |       0 |             0 |      1084
+      330 |     +0.0% |       0 |       0 |             0 |      1074
+      340 |     +0.0% |       0 |       1 |             1 |      1064
+      350 |     +0.0% |       0 |       1 |             1 |      1054
+      360 |     +0.0% |       0 |       1 |             1 |      1044
+      370 |     +0.0% |       0 |       1 |             1 |      1034
+      380 |     +0.0% |       0 |       1 |             1 |      1024
+      390 |     +0.0% |       0 |       1 |             1 |      1014
+      400 |     +0.0% |       0 |       1 |             1 |      1004
+      410 |     +0.0% |       0 |       1 |             1 |       994
+      420 |     +0.0% |       0 |       1 |             1 |       984
+      430 |     +0.0% |       0 |       1 |             1 |       974
+      440 |     +0.1% |       0 |       3 |             3 |       964
+      450 |     +0.1% |       0 |       3 |             3 |       954
+      460 |     +0.1% |       1 |       5 |             4 |       944
+      470 |     +0.1% |       1 |       5 |             4 |       934
+      480 |     +0.1% |       1 |       5 |             4 |       924
+      490 |     +0.3% |       1 |       9 |             8 |       914
+      500 |     +0.3% |       1 |       9 |             8 |       904
+      510 |     +0.3% |       1 |       9 |             8 |       894
+      520 |     +0.3% |       1 |       9 |             8 |       884
+      530 |     +0.3% |       1 |       9 |             8 |       874
+      540 |     +0.3% |       1 |       9 |             8 |       864
+      550 |     +0.3% |       1 |       9 |             8 |       854
+      560 |     +0.3% |       1 |       9 |             8 |       844
+      570 |     +0.4% |       1 |      11 |            10 |       834
+      580 |     +0.4% |       1 |      11 |            10 |       824
+      590 |     +0.4% |       1 |      11 |            10 |       814
+      600 |     +0.4% |       1 |      11 |            10 |       804
+      610 |     +0.4% |       1 |      11 |            10 |       794
+      620 |     +0.5% |       1 |      12 |            11 |       784
+      630 |     +0.5% |       1 |      12 |            11 |       774
+      640 |     +0.5% |       1 |      12 |            11 |       764
+      650 |     +0.5% |       1 |      12 |            11 |       754
+      660 |     +0.5% |       1 |      12 |            11 |       744
+      670 |     +0.5% |       1 |      12 |            11 |       734
+      680 |     +0.5% |       1 |      12 |            11 |       724
+      690 |     +0.5% |       1 |      12 |            11 |       714
+      700 |     +0.6% |       1 |      14 |            12 |       704
+      710 |     +0.6% |       1 |      14 |            12 |       694
+      720 |     +0.6% |       1 |      14 |            12 |       684
+      730 |     +0.6% |       1 |      14 |            12 |       674
+      740 |     +0.6% |       1 |      14 |            12 |       664
+      750 |     +0.6% |       1 |      14 |            12 |       654
+      760 |     +0.6% |       1 |      14 |            12 |       644
+      770 |     +0.6% |       1 |      14 |            12 |       634
+      780 |     +0.6% |       1 |      14 |            12 |       624
+      790 |     +0.6% |       1 |      14 |            12 |       614
+      800 |     +0.6% |       1 |      14 |            12 |       604
+      810 |     +0.6% |       1 |      14 |            12 |       594
+      820 |     +0.6% |       1 |      14 |            12 |       584
+      830 |     +0.6% |       1 |      14 |            12 |       574
+      840 |     +0.6% |       1 |      14 |            12 |       564
+      850 |     +0.6% |       1 |      14 |            12 |       554
+      860 |     +0.6% |       1 |      14 |            12 |       544
+      870 |     +0.6% |       1 |      14 |            12 |       534
+      880 |     +0.6% |       1 |      14 |            12 |       524
+      890 |     +0.6% |       1 |      14 |            12 |       514
+      900 |     +0.7% |       1 |      18 |            15 |       504
+      910 |     +0.7% |       1 |      18 |            15 |       494
+      920 |     +0.7% |       1 |      18 |            15 |       484
+      930 |     +0.7% |       1 |      18 |            15 |       474
+      940 |     +0.7% |       1 |      18 |            15 |       464
+      950 |     +0.7% |       1 |      18 |            15 |       454
+      960 |     +0.7% |       1 |      18 |            15 |       444
+      970 |     +0.7% |       1 |      18 |            15 |       434
+      980 |     +0.7% |       1 |      18 |            15 |       424
+      990 |     +0.7% |       1 |      18 |            15 |       414
+     1000 |     +0.7% |       1 |      18 |            15 |       404
+     1010 |     +0.7% |       1 |      18 |            15 |       394
+     1020 |     +0.7% |       1 |      18 |            15 |       384
+     1030 |     +0.7% |       1 |      18 |            15 |       374
+     1040 |     +0.7% |       1 |      18 |            15 |       364
+     1050 |     +0.7% |       1 |      18 |            15 |       354
+     1060 |     +0.7% |       1 |      18 |            15 |       344
+     1070 |     +0.7% |       1 |      18 |            15 |       334
+     1080 |     +0.7% |       1 |      18 |            15 |       324
+     1090 |     +0.7% |       1 |      18 |            15 |       314
+     1100 |     +0.7% |       1 |      18 |            15 |       304
+     1110 |     +0.7% |       1 |      18 |            15 |       294
+     1120 |     +0.7% |       1 |      18 |            15 |       284
+     1130 |     +0.7% |       1 |      18 |            15 |       274
+     1140 |     +0.8% |       1 |      19 |            16 |       264
+     1150 |     +0.8% |       1 |      21 |            18 |       254
+     1160 |     +0.8% |       1 |      21 |            18 |       244
+     1170 |     +0.8% |       1 |      21 |            18 |       234
+     1180 |     +0.8% |       1 |      21 |            18 |       224
+     1190 |     +0.8% |       1 |      21 |            18 |       214
+     1200 |     +0.8% |       1 |      21 |            18 |       204
+     1210 |     +0.8% |       1 |      21 |            18 |       194
+     1220 |     +0.8% |       1 |      21 |            18 |       184
+     1230 |     +0.8% |       1 |      21 |            18 |       174
+     1240 |     +0.8% |       1 |      21 |            18 |       164
+     1250 |     +0.8% |       1 |      21 |            18 |       154
+     1260 |     +0.8% |       1 |      21 |            18 |       144
+     1270 |     +0.8% |       1 |      21 |            18 |       134
+     1280 |     +0.8% |       1 |      21 |            18 |       124
+     1290 |     +0.8% |       1 |      21 |            18 |       114
+     1300 |     +0.8% |       1 |      21 |            18 |       104
+     1310 |     +0.8% |       1 |      21 |            18 |        94
+     1320 |     +0.8% |       1 |      21 |            18 |        84
+     1330 |     +0.8% |       1 |      21 |            18 |        74
+     1340 |     +0.9% |       1 |      22 |            19 |        64
+     1350 |     +0.9% |       1 |      23 |            20 |        54
+     1360 |     +0.9% |       1 |      23 |            20 |        44
+     1370 |     +0.9% |       1 |      23 |            20 |        34
+     1380 |     +0.9% |       1 |      23 |            20 |        24
+     1390 |     +0.9% |       1 |      23 |            20 |        14
+     1400 |     +0.9% |       1 |      23 |            20 |         4
+    final |     +0.9% |       1 |      23 |            20 |         0
+---------------------------------------------------------------------
+[INFO RSZ-0034] Found 1 slew violations.
+[INFO RSZ-0037] Found 19 long wires.
+[INFO RSZ-0039] Resized 1 instances.
+[INFO RSZ-0038] Inserted 23 buffers in 20 nets.
++ detailed_placement -max_displacement  500 100 
+Placement Analysis
+---------------------------------
+total displacement       1497.3 u
+average displacement        0.9 u
+max displacement          114.0 u
+original HPWL           39611.0 u
+legalized HPWL          41980.3 u
+delta HPWL                    6 %
+
+[INFO DPL-0020] Mirrored 636 instances
+[INFO DPL-0021] HPWL before           41980.3 u
+[INFO DPL-0022] HPWL after            40889.2 u
+[INFO DPL-0023] HPWL delta               -2.6 %
++ global_route -congestion_iterations 50 -verbose -allow_congestion
+[INFO GRT-0020] Min routing layer: met1
+[INFO GRT-0021] Max routing layer: met4
+[INFO GRT-0022] Global adjustment: 30%
+[INFO GRT-0023] Grid origin: (0, 0)
+[INFO GRT-0088] Layer li1     Track-Pitch = 0.4600  line-2-Via Pitch: 0.3400
+[INFO GRT-0088] Layer met1    Track-Pitch = 0.3400  line-2-Via Pitch: 0.3400
+[INFO GRT-0088] Layer met2    Track-Pitch = 0.4600  line-2-Via Pitch: 0.3500
+[INFO GRT-0088] Layer met3    Track-Pitch = 0.6800  line-2-Via Pitch: 0.6150
+[INFO GRT-0088] Layer met4    Track-Pitch = 0.9200  line-2-Via Pitch: 0.6150
+[INFO GRT-0003] Macros: 0
+[INFO GRT-0004] Blockages: 2285
+[INFO GRT-0019] Found 88 clock nets.
+[INFO GRT-0001] Minimum degree: 2
+[INFO GRT-0002] Maximum degree: 6
+
+[INFO GRT-0053] Routing resources analysis:
+          Routing      Original      Derated      Resource
+Layer     Direction    Resources     Resources    Reduction (%)
+---------------------------------------------------------------
+li1        Vertical            0             0          0.00%
+met1       Horizontal       4477          2980          33.44%
+met2       Vertical         4755          3150          33.75%
+met3       Horizontal       3440          2336          32.09%
+met4       Vertical         2370          1455          38.61%
+---------------------------------------------------------------
+
+[INFO GRT-0101] Running extra iterations to remove overflow.
+[INFO GRT-0102] Start extra iteration 1/50
+[INFO GRT-0102] Start extra iteration 2/50
+[INFO GRT-0102] Start extra iteration 3/50
+[WARNING EST-0026] Missing route to pin _1377_/D in net _0000_.
+[WARNING EST-0026] Missing route to pin _1041_/B in net _0000_.
+[WARNING EST-0026] Missing route to pin _0629_/X in net _0000_.
+[WARNING EST-0026] Missing route to pin _1377_/D in net _0000_.
+[WARNING EST-0026] Missing route to pin _1041_/B in net _0000_.
+[WARNING EST-0026] Missing route to pin _0629_/X in net _0000_.
+[WARNING EST-0026] Missing route to pin _1377_/D in net _0000_.
+[WARNING EST-0026] Missing route to pin _1041_/B in net _0000_.
+[WARNING EST-0026] Missing route to pin _0629_/X in net _0000_.
+[WARNING EST-0026] Missing route to pin _1377_/D in net _0000_.
+[WARNING EST-0026] Missing route to pin _1041_/B in net _0000_.
+[WARNING EST-0026] Missing route to pin _0629_/X in net _0000_.
+[WARNING EST-0026] Missing route to pin _1377_/D in net _0000_.
+[WARNING EST-0026] Missing route to pin _1041_/B in net _0000_.
+[WARNING EST-0026] Missing route to pin _0629_/X in net _0000_.
+[WARNING EST-0026] Missing route to pin _1377_/D in net _0000_.
+[WARNING EST-0026] Missing route to pin _1041_/B in net _0000_.
+[WARNING EST-0026] Missing route to pin _0629_/X in net _0000_.
+[WARNING EST-0026] Missing route to pin _1377_/D in net _0000_.
+[WARNING EST-0026] Missing route to pin _1041_/B in net _0000_.
+[WARNING EST-0026] Missing route to pin _0629_/X in net _0000_.
+[WARNING EST-0026] Missing route to pin _1377_/D in net _0000_.
+[WARNING EST-0026] Missing route to pin _1041_/B in net _0000_.
+[WARNING EST-0026] Missing route to pin _0629_/X in net _0000_.
+[WARNING EST-0026] Missing route to pin _1377_/D in net _0000_.
+[WARNING EST-0026] Missing route to pin _1041_/B in net _0000_.
+[WARNING EST-0026] Missing route to pin _0629_/X in net _0000_.
+[WARNING EST-0026] Missing route to pin _1378_/D in net _0001_.
+[WARNING EST-0026] Missing route to pin _1041_/A in net _0001_.
+[WARNING EST-0026] Missing route to pin _0628_/X in net _0001_.
+[WARNING EST-0026] Missing route to pin _1378_/D in net _0001_.
+[WARNING EST-0026] Missing route to pin _1041_/A in net _0001_.
+[WARNING EST-0026] Missing route to pin _0628_/X in net _0001_.
+[WARNING EST-0026] Missing route to pin _1378_/D in net _0001_.
+[WARNING EST-0026] Missing route to pin _1041_/A in net _0001_.
+[WARNING EST-0026] Missing route to pin _0628_/X in net _0001_.
+[WARNING EST-0026] Missing route to pin _1378_/D in net _0001_.
+[WARNING EST-0026] Missing route to pin _1041_/A in net _0001_.
+[WARNING EST-0026] Missing route to pin _0628_/X in net _0001_.
+[WARNING EST-0026] Missing route to pin _1378_/D in net _0001_.
+[WARNING EST-0026] Missing route to pin _1041_/A in net _0001_.
+[WARNING EST-0026] Missing route to pin _0628_/X in net _0001_.
+[WARNING EST-0026] Missing route to pin _1378_/D in net _0001_.
+[WARNING EST-0026] Missing route to pin _1041_/A in net _0001_.
+[WARNING EST-0026] Missing route to pin _0628_/X in net _0001_.
+[WARNING EST-0026] Missing route to pin _1378_/D in net _0001_.
+[WARNING EST-0026] Missing route to pin _1041_/A in net _0001_.
+[WARNING EST-0026] Missing route to pin _0628_/X in net _0001_.
+[WARNING EST-0026] Missing route to pin _1378_/D in net _0001_.
+[WARNING EST-0026] Missing route to pin _1041_/A in net _0001_.
+[WARNING EST-0026] Missing route to pin _0628_/X in net _0001_.
+[WARNING EST-0026] Missing route to pin _1378_/D in net _0001_.
+[WARNING EST-0026] Missing route to pin _1041_/A in net _0001_.
+[WARNING EST-0026] Missing route to pin _0628_/X in net _0001_.
+[WARNING EST-0026] Missing route to pin _1376_/D in net _0002_.
+[WARNING EST-0026] Missing route to pin _0642_/X in net _0002_.
+[WARNING EST-0026] Missing route to pin _1376_/D in net _0002_.
+[WARNING EST-0026] Missing route to pin _0642_/X in net _0002_.
+[WARNING EST-0026] Missing route to pin _1376_/D in net _0002_.
+[WARNING EST-0026] Missing route to pin _0642_/X in net _0002_.
+[WARNING EST-0026] Missing route to pin _1376_/D in net _0002_.
+[WARNING EST-0026] Missing route to pin _0642_/X in net _0002_.
+[WARNING EST-0026] Missing route to pin _1376_/D in net _0002_.
+[WARNING EST-0026] Missing route to pin _0642_/X in net _0002_.
+[WARNING EST-0026] Missing route to pin _1376_/D in net _0002_.
+[WARNING EST-0026] Missing route to pin _0642_/X in net _0002_.
+[WARNING EST-0026] Missing route to pin _1376_/D in net _0002_.
+[WARNING EST-0026] Missing route to pin _0642_/X in net _0002_.
+[WARNING EST-0026] Missing route to pin _1376_/D in net _0002_.
+[WARNING EST-0026] Missing route to pin _0642_/X in net _0002_.
+[WARNING EST-0026] Missing route to pin _1376_/D in net _0002_.
+[WARNING EST-0026] Missing route to pin _0642_/X in net _0002_.
+[WARNING EST-0026] Missing route to pin _1379_/D in net _0003_.
+[WARNING EST-0026] Missing route to pin _0639_/Y in net _0003_.
+[WARNING EST-0026] Missing route to pin _1379_/D in net _0003_.
+[WARNING EST-0026] Missing route to pin _0639_/Y in net _0003_.
+[WARNING EST-0026] Missing route to pin _1379_/D in net _0003_.
+[WARNING EST-0026] Missing route to pin _0639_/Y in net _0003_.
+[WARNING EST-0026] Missing route to pin _1379_/D in net _0003_.
+[WARNING EST-0026] Missing route to pin _0639_/Y in net _0003_.
+[WARNING EST-0026] Missing route to pin _1379_/D in net _0003_.
+[WARNING EST-0026] Missing route to pin _0639_/Y in net _0003_.
+[WARNING EST-0026] Missing route to pin _1379_/D in net _0003_.
+[WARNING EST-0026] Missing route to pin _0639_/Y in net _0003_.
+[WARNING EST-0026] Missing route to pin _1379_/D in net _0003_.
+[WARNING EST-0026] Missing route to pin _0639_/Y in net _0003_.
+[WARNING EST-0026] Missing route to pin _1379_/D in net _0003_.
+[WARNING EST-0026] Missing route to pin _0639_/Y in net _0003_.
+[WARNING EST-0026] Missing route to pin _1379_/D in net _0003_.
+[WARNING EST-0026] Missing route to pin _0639_/Y in net _0003_.
+[WARNING EST-0026] Missing route to pin _1380_/D in net _0004_.
+[WARNING EST-0026] Missing route to pin _0633_/Y in net _0004_.
+[WARNING EST-0026] Missing route to pin _1380_/D in net _0004_.
+[WARNING EST-0026] Missing route to pin _0633_/Y in net _0004_.
+[WARNING EST-0026] Missing route to pin _1380_/D in net _0004_.
+[WARNING EST-0026] Missing route to pin _0633_/Y in net _0004_.
+[WARNING EST-0026] Missing route to pin _1380_/D in net _0004_.
+[WARNING EST-0026] Missing route to pin _0633_/Y in net _0004_.
+[WARNING EST-0026] Missing route to pin _1380_/D in net _0004_.
+[WARNING EST-0026] Missing route to pin _0633_/Y in net _0004_.
+[WARNING EST-0026] Missing route to pin _1380_/D in net _0004_.
+[WARNING EST-0026] Missing route to pin _0633_/Y in net _0004_.
+[WARNING EST-0026] Missing route to pin _1380_/D in net _0004_.
+[WARNING EST-0026] Missing route to pin _0633_/Y in net _0004_.
+[WARNING EST-0026] Missing route to pin _1380_/D in net _0004_.
+[WARNING EST-0026] Missing route to pin _0633_/Y in net _0004_.
+[WARNING EST-0026] Missing route to pin _1380_/D in net _0004_.
+[WARNING EST-0026] Missing route to pin _0633_/Y in net _0004_.
+[WARNING EST-0026] Missing route to pin hold363/A in net _0006_.
+[WARNING EST-0026] Missing route to pin _0783_/X in net _0006_.
+[WARNING EST-0026] Missing route to pin hold363/A in net _0006_.
+[WARNING EST-0026] Missing route to pin _0783_/X in net _0006_.
+[WARNING EST-0026] Missing route to pin hold363/A in net _0006_.
+[WARNING EST-0026] Missing route to pin _0783_/X in net _0006_.
+[WARNING EST-0026] Missing route to pin hold363/A in net _0006_.
+[WARNING EST-0026] Missing route to pin _0783_/X in net _0006_.
+[WARNING EST-0026] Missing route to pin hold363/A in net _0006_.
+[WARNING EST-0026] Missing route to pin _0783_/X in net _0006_.
+[WARNING EST-0026] Missing route to pin hold363/A in net _0006_.
+[WARNING EST-0026] Missing route to pin _0783_/X in net _0006_.
+[WARNING EST-0026] Missing route to pin hold363/A in net _0006_.
+[WARNING EST-0026] Missing route to pin _0783_/X in net _0006_.
+[WARNING EST-0026] Missing route to pin hold363/A in net _0006_.
+[WARNING EST-0026] Missing route to pin _0783_/X in net _0006_.
+[WARNING EST-0026] Missing route to pin hold363/A in net _0006_.
+[WARNING EST-0026] Missing route to pin _0783_/X in net _0006_.
+[WARNING EST-0026] Missing route to pin hold371/A in net _0007_.
+[WARNING EST-0026] Missing route to pin _0788_/X in net _0007_.
+[WARNING EST-0026] Missing route to pin hold371/A in net _0007_.
+[WARNING EST-0026] Missing route to pin _0788_/X in net _0007_.
+[WARNING EST-0026] Missing route to pin hold371/A in net _0007_.
+[WARNING EST-0026] Missing route to pin _0788_/X in net _0007_.
+[WARNING EST-0026] Missing route to pin hold371/A in net _0007_.
+[WARNING EST-0026] Missing route to pin _0788_/X in net _0007_.
+[WARNING EST-0026] Missing route to pin hold371/A in net _0007_.
+[WARNING EST-0026] Missing route to pin _0788_/X in net _0007_.
+[WARNING EST-0026] Missing route to pin hold371/A in net _0007_.
+[WARNING EST-0026] Missing route to pin _0788_/X in net _0007_.
+[WARNING EST-0026] Missing route to pin hold371/A in net _0007_.
+[WARNING EST-0026] Missing route to pin _0788_/X in net _0007_.
+[WARNING EST-0026] Missing route to pin hold371/A in net _0007_.
+[WARNING EST-0026] Missing route to pin _0788_/X in net _0007_.
+[WARNING EST-0026] Missing route to pin hold371/A in net _0007_.
+[WARNING EST-0026] Missing route to pin _0788_/X in net _0007_.
+[WARNING EST-0026] Missing route to pin _1233_/D in net _0008_.
+[WARNING EST-0026] Missing route to pin _0793_/X in net _0008_.
+[WARNING EST-0026] Missing route to pin _1233_/D in net _0008_.
+[WARNING EST-0026] Missing route to pin _0793_/X in net _0008_.
+[WARNING EST-0026] Missing route to pin _1233_/D in net _0008_.
+[WARNING EST-0026] Missing route to pin _0793_/X in net _0008_.
+[WARNING EST-0026] Missing route to pin _1233_/D in net _0008_.
+[WARNING EST-0026] Missing route to pin _0793_/X in net _0008_.
+[WARNING EST-0026] Missing route to pin _1233_/D in net _0008_.
+[WARNING EST-0026] Missing route to pin _0793_/X in net _0008_.
+[WARNING EST-0026] Missing route to pin _1233_/D in net _0008_.
+[WARNING EST-0026] Missing route to pin _0793_/X in net _0008_.
+[WARNING EST-0026] Missing route to pin _1233_/D in net _0008_.
+[WARNING EST-0026] Missing route to pin _0793_/X in net _0008_.
+[WARNING EST-0026] Missing route to pin _1233_/D in net _0008_.
+[WARNING EST-0026] Missing route to pin _0793_/X in net _0008_.
+[WARNING EST-0026] Missing route to pin _1233_/D in net _0008_.
+[WARNING EST-0026] Missing route to pin _0793_/X in net _0008_.
+[WARNING EST-0026] Missing route to pin _1234_/D in net _0009_.
+[WARNING EST-0026] Missing route to pin _0797_/X in net _0009_.
+[WARNING EST-0026] Missing route to pin _1234_/D in net _0009_.
+[WARNING EST-0026] Missing route to pin _0797_/X in net _0009_.
+[WARNING EST-0026] Missing route to pin _1234_/D in net _0009_.
+[WARNING EST-0026] Missing route to pin _0797_/X in net _0009_.
+[WARNING EST-0026] Missing route to pin _1234_/D in net _0009_.
+[WARNING EST-0026] Missing route to pin _0797_/X in net _0009_.
+[WARNING EST-0026] Missing route to pin _1234_/D in net _0009_.
+[WARNING EST-0026] Missing route to pin _0797_/X in net _0009_.
+[WARNING EST-0026] Missing route to pin _1234_/D in net _0009_.
+[WARNING EST-0026] Missing route to pin _0797_/X in net _0009_.
+[WARNING EST-0026] Missing route to pin _1234_/D in net _0009_.
+[WARNING EST-0026] Missing route to pin _0797_/X in net _0009_.
+[WARNING EST-0026] Missing route to pin _1234_/D in net _0009_.
+[WARNING EST-0026] Missing route to pin _0797_/X in net _0009_.
+[WARNING EST-0026] Missing route to pin _1234_/D in net _0009_.
+[WARNING EST-0026] Missing route to pin _0797_/X in net _0009_.
+[WARNING EST-0026] Missing route to pin _1235_/D in net _0010_.
+[WARNING EST-0026] Missing route to pin _0802_/X in net _0010_.
+[WARNING EST-0026] Missing route to pin _1235_/D in net _0010_.
+[WARNING EST-0026] Missing route to pin _0802_/X in net _0010_.
+[WARNING EST-0026] Missing route to pin _1235_/D in net _0010_.
+[WARNING EST-0026] Missing route to pin _0802_/X in net _0010_.
+[WARNING EST-0026] Missing route to pin _1235_/D in net _0010_.
+[WARNING EST-0026] Missing route to pin _0802_/X in net _0010_.
+[WARNING EST-0026] Missing route to pin _1235_/D in net _0010_.
+[WARNING EST-0026] Missing route to pin _0802_/X in net _0010_.
+[WARNING EST-0026] Missing route to pin _1235_/D in net _0010_.
+[WARNING EST-0026] Missing route to pin _0802_/X in net _0010_.
+[WARNING EST-0026] Missing route to pin _1235_/D in net _0010_.
+[WARNING EST-0026] Missing route to pin _0802_/X in net _0010_.
+[WARNING EST-0026] Missing route to pin _1235_/D in net _0010_.
+[WARNING EST-0026] Missing route to pin _0802_/X in net _0010_.
+[WARNING EST-0026] Missing route to pin _1235_/D in net _0010_.
+[WARNING EST-0026] Missing route to pin _0802_/X in net _0010_.
+[WARNING EST-0026] Missing route to pin hold373/A in net _0012_.
+[WARNING EST-0026] Missing route to pin _0813_/X in net _0012_.
+[WARNING EST-0026] Missing route to pin hold373/A in net _0012_.
+[WARNING EST-0026] Missing route to pin _0813_/X in net _0012_.
+[WARNING EST-0026] Missing route to pin hold373/A in net _0012_.
+[WARNING EST-0026] Missing route to pin _0813_/X in net _0012_.
+[WARNING EST-0026] Missing route to pin hold373/A in net _0012_.
+[WARNING EST-0026] Missing route to pin _0813_/X in net _0012_.
+[WARNING EST-0026] Missing route to pin hold373/A in net _0012_.
+[WARNING EST-0026] Missing route to pin _0813_/X in net _0012_.
+[WARNING EST-0026] Missing route to pin hold373/A in net _0012_.
+[WARNING EST-0026] Missing route to pin _0813_/X in net _0012_.
+[WARNING EST-0026] Missing route to pin hold373/A in net _0012_.
+[WARNING EST-0026] Missing route to pin _0813_/X in net _0012_.
+[WARNING EST-0026] Missing route to pin hold373/A in net _0012_.
+[WARNING EST-0026] Missing route to pin _0813_/X in net _0012_.
+[WARNING EST-0026] Missing route to pin hold373/A in net _0012_.
+[WARNING EST-0026] Missing route to pin _0813_/X in net _0012_.
+[WARNING EST-0026] Missing route to pin hold361/A in net _0013_.
+[WARNING EST-0026] Missing route to pin _0819_/X in net _0013_.
+[WARNING EST-0026] Missing route to pin hold361/A in net _0013_.
+[WARNING EST-0026] Missing route to pin _0819_/X in net _0013_.
+[WARNING EST-0026] Missing route to pin hold361/A in net _0013_.
+[WARNING EST-0026] Missing route to pin _0819_/X in net _0013_.
+[WARNING EST-0026] Missing route to pin hold361/A in net _0013_.
+[WARNING EST-0026] Missing route to pin _0819_/X in net _0013_.
+[WARNING EST-0026] Missing route to pin hold361/A in net _0013_.
+[WARNING EST-0026] Missing route to pin _0819_/X in net _0013_.
+[WARNING EST-0026] Missing route to pin hold361/A in net _0013_.
+[WARNING EST-0026] Missing route to pin _0819_/X in net _0013_.
+[WARNING EST-0026] Missing route to pin hold361/A in net _0013_.
+[WARNING EST-0026] Missing route to pin _0819_/X in net _0013_.
+[WARNING EST-0026] Missing route to pin hold361/A in net _0013_.
+[WARNING EST-0026] Missing route to pin _0819_/X in net _0013_.
+[WARNING EST-0026] Missing route to pin hold361/A in net _0013_.
+[WARNING EST-0026] Missing route to pin _0819_/X in net _0013_.
+[WARNING EST-0026] Missing route to pin _1239_/D in net _0014_.
+[WARNING EST-0026] Missing route to pin _0823_/X in net _0014_.
+[WARNING EST-0026] Missing route to pin _1239_/D in net _0014_.
+[WARNING EST-0026] Missing route to pin _0823_/X in net _0014_.
+[WARNING EST-0026] Missing route to pin _1239_/D in net _0014_.
+[WARNING EST-0026] Missing route to pin _0823_/X in net _0014_.
+[WARNING EST-0026] Missing route to pin _1239_/D in net _0014_.
+[WARNING EST-0026] Missing route to pin _0823_/X in net _0014_.
+[WARNING EST-0026] Missing route to pin _1239_/D in net _0014_.
+[WARNING EST-0026] Missing route to pin _0823_/X in net _0014_.
+[WARNING EST-0026] Missing route to pin _1239_/D in net _0014_.
+[WARNING EST-0026] Missing route to pin _0823_/X in net _0014_.
+[WARNING EST-0026] Missing route to pin _1239_/D in net _0014_.
+[WARNING EST-0026] Missing route to pin _0823_/X in net _0014_.
+[WARNING EST-0026] Missing route to pin _1239_/D in net _0014_.
+[WARNING EST-0026] Missing route to pin _0823_/X in net _0014_.
+[WARNING EST-0026] Missing route to pin _1239_/D in net _0014_.
+[WARNING EST-0026] Missing route to pin _0823_/X in net _0014_.
+[WARNING EST-0026] Missing route to pin hold365/A in net _0015_.
+[WARNING EST-0026] Missing route to pin _0827_/X in net _0015_.
+[WARNING EST-0026] Missing route to pin hold365/A in net _0015_.
+[WARNING EST-0026] Missing route to pin _0827_/X in net _0015_.
+[WARNING EST-0026] Missing route to pin hold365/A in net _0015_.
+[WARNING EST-0026] Missing route to pin _0827_/X in net _0015_.
+[WARNING EST-0026] Missing route to pin hold365/A in net _0015_.
+[WARNING EST-0026] Missing route to pin _0827_/X in net _0015_.
+[WARNING EST-0026] Missing route to pin hold365/A in net _0015_.
+[WARNING EST-0026] Missing route to pin _0827_/X in net _0015_.
+[WARNING EST-0026] Missing route to pin hold365/A in net _0015_.
+[WARNING EST-0026] Missing route to pin _0827_/X in net _0015_.
+[WARNING EST-0026] Missing route to pin hold365/A in net _0015_.
+[WARNING EST-0026] Missing route to pin _0827_/X in net _0015_.
+[WARNING EST-0026] Missing route to pin hold365/A in net _0015_.
+[WARNING EST-0026] Missing route to pin _0827_/X in net _0015_.
+[WARNING EST-0026] Missing route to pin hold365/A in net _0015_.
+[WARNING EST-0026] Missing route to pin _0827_/X in net _0015_.
+[WARNING EST-0026] Missing route to pin _1242_/D in net _0017_.
+[WARNING EST-0026] Missing route to pin _0835_/X in net _0017_.
+[WARNING EST-0026] Missing route to pin _1242_/D in net _0017_.
+[WARNING EST-0026] Missing route to pin _0835_/X in net _0017_.
+[WARNING EST-0026] Missing route to pin _1242_/D in net _0017_.
+[WARNING EST-0026] Missing route to pin _0835_/X in net _0017_.
+[WARNING EST-0026] Missing route to pin _1242_/D in net _0017_.
+[WARNING EST-0026] Missing route to pin _0835_/X in net _0017_.
+[WARNING EST-0026] Missing route to pin _1242_/D in net _0017_.
+[WARNING EST-0026] Missing route to pin _0835_/X in net _0017_.
+[WARNING EST-0026] Missing route to pin _1242_/D in net _0017_.
+[WARNING EST-0026] Missing route to pin _0835_/X in net _0017_.
+[WARNING EST-0026] Missing route to pin _1242_/D in net _0017_.
+[WARNING EST-0026] Missing route to pin _0835_/X in net _0017_.
+[WARNING EST-0026] Missing route to pin _1242_/D in net _0017_.
+[WARNING EST-0026] Missing route to pin _0835_/X in net _0017_.
+[WARNING EST-0026] Missing route to pin _1242_/D in net _0017_.
+[WARNING EST-0026] Missing route to pin _0835_/X in net _0017_.
+[WARNING EST-0026] Missing route to pin _1243_/D in net _0018_.
+[WARNING EST-0026] Missing route to pin _0840_/X in net _0018_.
+[WARNING EST-0026] Missing route to pin _1243_/D in net _0018_.
+[WARNING EST-0026] Missing route to pin _0840_/X in net _0018_.
+[WARNING EST-0026] Missing route to pin _1243_/D in net _0018_.
+[WARNING EST-0026] Missing route to pin _0840_/X in net _0018_.
+[WARNING EST-0026] Missing route to pin _1243_/D in net _0018_.
+[WARNING EST-0026] Missing route to pin _0840_/X in net _0018_.
+[WARNING EST-0026] Missing route to pin _1243_/D in net _0018_.
+[WARNING EST-0026] Missing route to pin _0840_/X in net _0018_.
+[WARNING EST-0026] Missing route to pin _1243_/D in net _0018_.
+[WARNING EST-0026] Missing route to pin _0840_/X in net _0018_.
+[WARNING EST-0026] Missing route to pin _1243_/D in net _0018_.
+[WARNING EST-0026] Missing route to pin _0840_/X in net _0018_.
+[WARNING EST-0026] Missing route to pin _1243_/D in net _0018_.
+[WARNING EST-0026] Missing route to pin _0840_/X in net _0018_.
+[WARNING EST-0026] Missing route to pin _1243_/D in net _0018_.
+[WARNING EST-0026] Missing route to pin _0840_/X in net _0018_.
+[WARNING EST-0026] Missing route to pin _1246_/D in net _0021_.
+[WARNING EST-0026] Missing route to pin _0862_/X in net _0021_.
+[WARNING EST-0026] Missing route to pin _1246_/D in net _0021_.
+[WARNING EST-0026] Missing route to pin _0862_/X in net _0021_.
+[WARNING EST-0026] Missing route to pin _1246_/D in net _0021_.
+[WARNING EST-0026] Missing route to pin _0862_/X in net _0021_.
+[WARNING EST-0026] Missing route to pin _1246_/D in net _0021_.
+[WARNING EST-0026] Missing route to pin _0862_/X in net _0021_.
+[WARNING EST-0026] Missing route to pin _1246_/D in net _0021_.
+[WARNING EST-0026] Missing route to pin _0862_/X in net _0021_.
+[WARNING EST-0026] Missing route to pin _1246_/D in net _0021_.
+[WARNING EST-0026] Missing route to pin _0862_/X in net _0021_.
+[WARNING EST-0026] Missing route to pin _1246_/D in net _0021_.
+[WARNING EST-0026] Missing route to pin _0862_/X in net _0021_.
+[WARNING EST-0026] Missing route to pin _1246_/D in net _0021_.
+[WARNING EST-0026] Missing route to pin _0862_/X in net _0021_.
+[WARNING EST-0026] Missing route to pin _1246_/D in net _0021_.
+[WARNING EST-0026] Missing route to pin _0862_/X in net _0021_.
+[WARNING EST-0026] Missing route to pin _1248_/D in net _0023_.
+[WARNING EST-0026] Missing route to pin _0876_/X in net _0023_.
+[WARNING EST-0026] Missing route to pin _1248_/D in net _0023_.
+[WARNING EST-0026] Missing route to pin _0876_/X in net _0023_.
+[WARNING EST-0026] Missing route to pin _1248_/D in net _0023_.
+[WARNING EST-0026] Missing route to pin _0876_/X in net _0023_.
+[WARNING EST-0026] Missing route to pin _1248_/D in net _0023_.
+[WARNING EST-0026] Missing route to pin _0876_/X in net _0023_.
+[WARNING EST-0026] Missing route to pin _1248_/D in net _0023_.
+[WARNING EST-0026] Missing route to pin _0876_/X in net _0023_.
+[WARNING EST-0026] Missing route to pin _1248_/D in net _0023_.
+[WARNING EST-0026] Missing route to pin _0876_/X in net _0023_.
+[WARNING EST-0026] Missing route to pin _1248_/D in net _0023_.
+[WARNING EST-0026] Missing route to pin _0876_/X in net _0023_.
+[WARNING EST-0026] Missing route to pin _1248_/D in net _0023_.
+[WARNING EST-0026] Missing route to pin _0876_/X in net _0023_.
+[WARNING EST-0026] Missing route to pin _1248_/D in net _0023_.
+[WARNING EST-0026] Missing route to pin _0876_/X in net _0023_.
+[WARNING EST-0026] Missing route to pin _1249_/D in net _0024_.
+[WARNING EST-0026] Missing route to pin _0885_/X in net _0024_.
+[WARNING EST-0026] Missing route to pin _1249_/D in net _0024_.
+[WARNING EST-0026] Missing route to pin _0885_/X in net _0024_.
+[WARNING EST-0026] Missing route to pin _1249_/D in net _0024_.
+[WARNING EST-0026] Missing route to pin _0885_/X in net _0024_.
+[WARNING EST-0026] Missing route to pin _1249_/D in net _0024_.
+[WARNING EST-0026] Missing route to pin _0885_/X in net _0024_.
+[WARNING EST-0026] Missing route to pin _1249_/D in net _0024_.
+[WARNING EST-0026] Missing route to pin _0885_/X in net _0024_.
+[WARNING EST-0026] Missing route to pin _1249_/D in net _0024_.
+[WARNING EST-0026] Missing route to pin _0885_/X in net _0024_.
+[WARNING EST-0026] Missing route to pin _1249_/D in net _0024_.
+[WARNING EST-0026] Missing route to pin _0885_/X in net _0024_.
+[WARNING EST-0026] Missing route to pin _1249_/D in net _0024_.
+[WARNING EST-0026] Missing route to pin _0885_/X in net _0024_.
+[WARNING EST-0026] Missing route to pin _1249_/D in net _0024_.
+[WARNING EST-0026] Missing route to pin _0885_/X in net _0024_.
+[WARNING EST-0026] Missing route to pin _1250_/D in net _0025_.
+[WARNING EST-0026] Missing route to pin _0892_/X in net _0025_.
+[WARNING EST-0026] Missing route to pin _1250_/D in net _0025_.
+[WARNING EST-0026] Missing route to pin _0892_/X in net _0025_.
+[WARNING EST-0026] Missing route to pin _1250_/D in net _0025_.
+[WARNING EST-0026] Missing route to pin _0892_/X in net _0025_.
+[WARNING EST-0026] Missing route to pin _1250_/D in net _0025_.
+[WARNING EST-0026] Missing route to pin _0892_/X in net _0025_.
+[WARNING EST-0026] Missing route to pin _1250_/D in net _0025_.
+[WARNING EST-0026] Missing route to pin _0892_/X in net _0025_.
+[WARNING EST-0026] Missing route to pin _1250_/D in net _0025_.
+[WARNING EST-0026] Missing route to pin _0892_/X in net _0025_.
+[WARNING EST-0026] Missing route to pin _1250_/D in net _0025_.
+[WARNING EST-0026] Missing route to pin _0892_/X in net _0025_.
+[WARNING EST-0026] Missing route to pin _1250_/D in net _0025_.
+[WARNING EST-0026] Missing route to pin _0892_/X in net _0025_.
+[WARNING EST-0026] Missing route to pin _1250_/D in net _0025_.
+[WARNING EST-0026] Missing route to pin _0892_/X in net _0025_.
+[WARNING EST-0026] Missing route to pin _1251_/D in net _0026_.
+[WARNING EST-0026] Missing route to pin _0898_/X in net _0026_.
+[WARNING EST-0026] Missing route to pin _1251_/D in net _0026_.
+[WARNING EST-0026] Missing route to pin _0898_/X in net _0026_.
+[WARNING EST-0026] Missing route to pin _1251_/D in net _0026_.
+[WARNING EST-0026] Missing route to pin _0898_/X in net _0026_.
+[WARNING EST-0026] Missing route to pin _1251_/D in net _0026_.
+[WARNING EST-0026] Missing route to pin _0898_/X in net _0026_.
+[WARNING EST-0026] Missing route to pin _1251_/D in net _0026_.
+[WARNING EST-0026] Missing route to pin _0898_/X in net _0026_.
+[WARNING EST-0026] Missing route to pin _1251_/D in net _0026_.
+[WARNING EST-0026] Missing route to pin _0898_/X in net _0026_.
+[WARNING EST-0026] Missing route to pin _1251_/D in net _0026_.
+[WARNING EST-0026] Missing route to pin _0898_/X in net _0026_.
+[WARNING EST-0026] Missing route to pin _1251_/D in net _0026_.
+[WARNING EST-0026] Missing route to pin _0898_/X in net _0026_.
+[WARNING EST-0026] Missing route to pin _1251_/D in net _0026_.
+[WARNING EST-0026] Missing route to pin _0898_/X in net _0026_.
+[WARNING EST-0026] Missing route to pin _1252_/D in net _0027_.
+[WARNING EST-0026] Missing route to pin _0942_/X in net _0027_.
+[WARNING EST-0026] Missing route to pin _1252_/D in net _0027_.
+[WARNING EST-0026] Missing route to pin _0942_/X in net _0027_.
+[WARNING EST-0026] Missing route to pin _1252_/D in net _0027_.
+[WARNING EST-0026] Missing route to pin _0942_/X in net _0027_.
+[WARNING EST-0026] Missing route to pin _1252_/D in net _0027_.
+[WARNING EST-0026] Missing route to pin _0942_/X in net _0027_.
+[WARNING EST-0026] Missing route to pin _1252_/D in net _0027_.
+[WARNING EST-0026] Missing route to pin _0942_/X in net _0027_.
+[WARNING EST-0026] Missing route to pin _1252_/D in net _0027_.
+[WARNING EST-0026] Missing route to pin _0942_/X in net _0027_.
+[WARNING EST-0026] Missing route to pin _1252_/D in net _0027_.
+[WARNING EST-0026] Missing route to pin _0942_/X in net _0027_.
+[WARNING EST-0026] Missing route to pin _1252_/D in net _0027_.
+[WARNING EST-0026] Missing route to pin _0942_/X in net _0027_.
+[WARNING EST-0026] Missing route to pin _1252_/D in net _0027_.
+[WARNING EST-0026] Missing route to pin _0942_/X in net _0027_.
+[WARNING EST-0026] Missing route to pin _1253_/D in net _0028_.
+[WARNING EST-0026] Missing route to pin _0960_/X in net _0028_.
+[WARNING EST-0026] Missing route to pin _1253_/D in net _0028_.
+[WARNING EST-0026] Missing route to pin _0960_/X in net _0028_.
+[WARNING EST-0026] Missing route to pin _1253_/D in net _0028_.
+[WARNING EST-0026] Missing route to pin _0960_/X in net _0028_.
+[WARNING EST-0026] Missing route to pin _1253_/D in net _0028_.
+[WARNING EST-0026] Missing route to pin _0960_/X in net _0028_.
+[WARNING EST-0026] Missing route to pin _1253_/D in net _0028_.
+[WARNING EST-0026] Missing route to pin _0960_/X in net _0028_.
+[WARNING EST-0026] Missing route to pin _1253_/D in net _0028_.
+[WARNING EST-0026] Missing route to pin _0960_/X in net _0028_.
+[WARNING EST-0026] Missing route to pin _1253_/D in net _0028_.
+[WARNING EST-0026] Missing route to pin _0960_/X in net _0028_.
+[WARNING EST-0026] Missing route to pin _1253_/D in net _0028_.
+[WARNING EST-0026] Missing route to pin _0960_/X in net _0028_.
+[WARNING EST-0026] Missing route to pin _1253_/D in net _0028_.
+[WARNING EST-0026] Missing route to pin _0960_/X in net _0028_.
+[WARNING EST-0026] Missing route to pin hold369/A in net _0029_.
+[WARNING EST-0026] Missing route to pin _0978_/X in net _0029_.
+[WARNING EST-0026] Missing route to pin hold369/A in net _0029_.
+[WARNING EST-0026] Missing route to pin _0978_/X in net _0029_.
+[WARNING EST-0026] Missing route to pin hold369/A in net _0029_.
+[WARNING EST-0026] Missing route to pin _0978_/X in net _0029_.
+[WARNING EST-0026] Missing route to pin hold369/A in net _0029_.
+[WARNING EST-0026] Missing route to pin _0978_/X in net _0029_.
+[WARNING EST-0026] Missing route to pin hold369/A in net _0029_.
+[WARNING EST-0026] Missing route to pin _0978_/X in net _0029_.
+[WARNING EST-0026] Missing route to pin hold369/A in net _0029_.
+[WARNING EST-0026] Missing route to pin _0978_/X in net _0029_.
+[WARNING EST-0026] Missing route to pin hold369/A in net _0029_.
+[WARNING EST-0026] Missing route to pin _0978_/X in net _0029_.
+[WARNING EST-0026] Missing route to pin hold369/A in net _0029_.
+[WARNING EST-0026] Missing route to pin _0978_/X in net _0029_.
+[WARNING EST-0026] Missing route to pin hold369/A in net _0029_.
+[WARNING EST-0026] Missing route to pin _0978_/X in net _0029_.
+[WARNING EST-0026] Missing route to pin hold435/A in net _0030_.
+[WARNING EST-0026] Missing route to pin _0997_/X in net _0030_.
+[WARNING EST-0026] Missing route to pin hold435/A in net _0030_.
+[WARNING EST-0026] Missing route to pin _0997_/X in net _0030_.
+[WARNING EST-0026] Missing route to pin hold435/A in net _0030_.
+[WARNING EST-0026] Missing route to pin _0997_/X in net _0030_.
+[WARNING EST-0026] Missing route to pin hold435/A in net _0030_.
+[WARNING EST-0026] Missing route to pin _0997_/X in net _0030_.
+[WARNING EST-0026] Missing route to pin hold435/A in net _0030_.
+[WARNING EST-0026] Missing route to pin _0997_/X in net _0030_.
+[WARNING EST-0026] Missing route to pin hold435/A in net _0030_.
+[WARNING EST-0026] Missing route to pin _0997_/X in net _0030_.
+[WARNING EST-0026] Missing route to pin hold435/A in net _0030_.
+[WARNING EST-0026] Missing route to pin _0997_/X in net _0030_.
+[WARNING EST-0026] Missing route to pin hold435/A in net _0030_.
+[WARNING EST-0026] Missing route to pin _0997_/X in net _0030_.
+[WARNING EST-0026] Missing route to pin hold435/A in net _0030_.
+[WARNING EST-0026] Missing route to pin _0997_/X in net _0030_.
+[WARNING EST-0026] Missing route to pin hold446/A in net _0031_.
+[WARNING EST-0026] Missing route to pin _1004_/X in net _0031_.
+[WARNING EST-0026] Missing route to pin hold446/A in net _0031_.
+[WARNING EST-0026] Missing route to pin _1004_/X in net _0031_.
+[WARNING EST-0026] Missing route to pin hold446/A in net _0031_.
+[WARNING EST-0026] Missing route to pin _1004_/X in net _0031_.
+[WARNING EST-0026] Missing route to pin hold446/A in net _0031_.
+[WARNING EST-0026] Missing route to pin _1004_/X in net _0031_.
+[WARNING EST-0026] Missing route to pin hold446/A in net _0031_.
+[WARNING EST-0026] Missing route to pin _1004_/X in net _0031_.
+[WARNING EST-0026] Missing route to pin hold446/A in net _0031_.
+[WARNING EST-0026] Missing route to pin _1004_/X in net _0031_.
+[WARNING EST-0026] Missing route to pin hold446/A in net _0031_.
+[WARNING EST-0026] Missing route to pin _1004_/X in net _0031_.
+[WARNING EST-0026] Missing route to pin hold446/A in net _0031_.
+[WARNING EST-0026] Missing route to pin _1004_/X in net _0031_.
+[WARNING EST-0026] Missing route to pin hold446/A in net _0031_.
+[WARNING EST-0026] Missing route to pin _1004_/X in net _0031_.
+[WARNING EST-0026] Missing route to pin _1258_/D in net _0033_.
+[WARNING EST-0026] Missing route to pin _1020_/X in net _0033_.
+[WARNING EST-0026] Missing route to pin _1258_/D in net _0033_.
+[WARNING EST-0026] Missing route to pin _1020_/X in net _0033_.
+[WARNING EST-0026] Missing route to pin _1258_/D in net _0033_.
+[WARNING EST-0026] Missing route to pin _1020_/X in net _0033_.
+[WARNING EST-0026] Missing route to pin _1258_/D in net _0033_.
+[WARNING EST-0026] Missing route to pin _1020_/X in net _0033_.
+[WARNING EST-0026] Missing route to pin _1258_/D in net _0033_.
+[WARNING EST-0026] Missing route to pin _1020_/X in net _0033_.
+[WARNING EST-0026] Missing route to pin _1258_/D in net _0033_.
+[WARNING EST-0026] Missing route to pin _1020_/X in net _0033_.
+[WARNING EST-0026] Missing route to pin _1258_/D in net _0033_.
+[WARNING EST-0026] Missing route to pin _1020_/X in net _0033_.
+[WARNING EST-0026] Missing route to pin _1258_/D in net _0033_.
+[WARNING EST-0026] Missing route to pin _1020_/X in net _0033_.
+[WARNING EST-0026] Missing route to pin _1258_/D in net _0033_.
+[WARNING EST-0026] Missing route to pin _1020_/X in net _0033_.
+[WARNING EST-0026] Missing route to pin _1260_/D in net _0035_.
+[WARNING EST-0026] Missing route to pin _1034_/X in net _0035_.
+[WARNING EST-0026] Missing route to pin _1260_/D in net _0035_.
+[WARNING EST-0026] Missing route to pin _1034_/X in net _0035_.
+[WARNING EST-0026] Missing route to pin _1260_/D in net _0035_.
+[WARNING EST-0026] Missing route to pin _1034_/X in net _0035_.
+[WARNING EST-0026] Missing route to pin _1260_/D in net _0035_.
+[WARNING EST-0026] Missing route to pin _1034_/X in net _0035_.
+[WARNING EST-0026] Missing route to pin _1260_/D in net _0035_.
+[WARNING EST-0026] Missing route to pin _1034_/X in net _0035_.
+[WARNING EST-0026] Missing route to pin _1260_/D in net _0035_.
+[WARNING EST-0026] Missing route to pin _1034_/X in net _0035_.
+[WARNING EST-0026] Missing route to pin _1260_/D in net _0035_.
+[WARNING EST-0026] Missing route to pin _1034_/X in net _0035_.
+[WARNING EST-0026] Missing route to pin _1260_/D in net _0035_.
+[WARNING EST-0026] Missing route to pin _1034_/X in net _0035_.
+[WARNING EST-0026] Missing route to pin _1260_/D in net _0035_.
+[WARNING EST-0026] Missing route to pin _1034_/X in net _0035_.
+[WARNING EST-0026] Missing route to pin _1264_/D in net _0039_.
+[WARNING EST-0026] Missing route to pin _1048_/X in net _0039_.
+[WARNING EST-0026] Missing route to pin _1264_/D in net _0039_.
+[WARNING EST-0026] Missing route to pin _1048_/X in net _0039_.
+[WARNING EST-0026] Missing route to pin _1264_/D in net _0039_.
+[WARNING EST-0026] Missing route to pin _1048_/X in net _0039_.
+[WARNING EST-0026] Missing route to pin _1264_/D in net _0039_.
+[WARNING EST-0026] Missing route to pin _1048_/X in net _0039_.
+[WARNING EST-0026] Missing route to pin _1264_/D in net _0039_.
+[WARNING EST-0026] Missing route to pin _1048_/X in net _0039_.
+[WARNING EST-0026] Missing route to pin _1264_/D in net _0039_.
+[WARNING EST-0026] Missing route to pin _1048_/X in net _0039_.
+[WARNING EST-0026] Missing route to pin _1264_/D in net _0039_.
+[WARNING EST-0026] Missing route to pin _1048_/X in net _0039_.
+[WARNING EST-0026] Missing route to pin _1264_/D in net _0039_.
+[WARNING EST-0026] Missing route to pin _1048_/X in net _0039_.
+[WARNING EST-0026] Missing route to pin _1264_/D in net _0039_.
+[WARNING EST-0026] Missing route to pin _1048_/X in net _0039_.
+[WARNING EST-0026] Missing route to pin _1265_/D in net _0040_.
+[WARNING EST-0026] Missing route to pin _1050_/X in net _0040_.
+[WARNING EST-0026] Missing route to pin _1265_/D in net _0040_.
+[WARNING EST-0026] Missing route to pin _1050_/X in net _0040_.
+[WARNING EST-0026] Missing route to pin _1265_/D in net _0040_.
+[WARNING EST-0026] Missing route to pin _1050_/X in net _0040_.
+[WARNING EST-0026] Missing route to pin _1265_/D in net _0040_.
+[WARNING EST-0026] Missing route to pin _1050_/X in net _0040_.
+[WARNING EST-0026] Missing route to pin _1265_/D in net _0040_.
+[WARNING EST-0026] Missing route to pin _1050_/X in net _0040_.
+[WARNING EST-0026] Missing route to pin _1265_/D in net _0040_.
+[WARNING EST-0026] Missing route to pin _1050_/X in net _0040_.
+[WARNING EST-0026] Missing route to pin _1265_/D in net _0040_.
+[WARNING EST-0026] Missing route to pin _1050_/X in net _0040_.
+[WARNING EST-0026] Missing route to pin _1265_/D in net _0040_.
+[WARNING EST-0026] Missing route to pin _1050_/X in net _0040_.
+[WARNING EST-0026] Missing route to pin _1265_/D in net _0040_.
+[WARNING EST-0026] Missing route to pin _1050_/X in net _0040_.
+[WARNING EST-0026] Missing route to pin _1266_/D in net _0041_.
+[WARNING EST-0026] Missing route to pin _1052_/X in net _0041_.
+[WARNING EST-0026] Missing route to pin _1266_/D in net _0041_.
+[WARNING EST-0026] Missing route to pin _1052_/X in net _0041_.
+[WARNING EST-0026] Missing route to pin _1266_/D in net _0041_.
+[WARNING EST-0026] Missing route to pin _1052_/X in net _0041_.
+[WARNING EST-0026] Missing route to pin _1266_/D in net _0041_.
+[WARNING EST-0026] Missing route to pin _1052_/X in net _0041_.
+[WARNING EST-0026] Missing route to pin _1266_/D in net _0041_.
+[WARNING EST-0026] Missing route to pin _1052_/X in net _0041_.
+[WARNING EST-0026] Missing route to pin _1266_/D in net _0041_.
+[WARNING EST-0026] Missing route to pin _1052_/X in net _0041_.
+[WARNING EST-0026] Missing route to pin _1266_/D in net _0041_.
+[WARNING EST-0026] Missing route to pin _1052_/X in net _0041_.
+[WARNING EST-0026] Missing route to pin _1266_/D in net _0041_.
+[WARNING EST-0026] Missing route to pin _1052_/X in net _0041_.
+[WARNING EST-0026] Missing route to pin _1266_/D in net _0041_.
+[WARNING EST-0026] Missing route to pin _1052_/X in net _0041_.
+[WARNING EST-0026] Missing route to pin _1267_/D in net _0042_.
+[WARNING EST-0026] Missing route to pin _1053_/X in net _0042_.
+[WARNING EST-0026] Missing route to pin _1267_/D in net _0042_.
+[WARNING EST-0026] Missing route to pin _1053_/X in net _0042_.
+[WARNING EST-0026] Missing route to pin _1267_/D in net _0042_.
+[WARNING EST-0026] Missing route to pin _1053_/X in net _0042_.
+[WARNING EST-0026] Missing route to pin _1267_/D in net _0042_.
+[WARNING EST-0026] Missing route to pin _1053_/X in net _0042_.
+[WARNING EST-0026] Missing route to pin _1267_/D in net _0042_.
+[WARNING EST-0026] Missing route to pin _1053_/X in net _0042_.
+[WARNING EST-0026] Missing route to pin _1267_/D in net _0042_.
+[WARNING EST-0026] Missing route to pin _1053_/X in net _0042_.
+[WARNING EST-0026] Missing route to pin _1267_/D in net _0042_.
+[WARNING EST-0026] Missing route to pin _1053_/X in net _0042_.
+[WARNING EST-0026] Missing route to pin _1267_/D in net _0042_.
+[WARNING EST-0026] Missing route to pin _1053_/X in net _0042_.
+[WARNING EST-0026] Missing route to pin _1267_/D in net _0042_.
+[WARNING EST-0026] Missing route to pin _1053_/X in net _0042_.
+[WARNING EST-0026] Missing route to pin _1268_/D in net _0043_.
+[WARNING EST-0026] Missing route to pin _1054_/X in net _0043_.
+[WARNING EST-0026] Missing route to pin _1268_/D in net _0043_.
+[WARNING EST-0026] Missing route to pin _1054_/X in net _0043_.
+[WARNING EST-0026] Missing route to pin _1268_/D in net _0043_.
+[WARNING EST-0026] Missing route to pin _1054_/X in net _0043_.
+[WARNING EST-0026] Missing route to pin _1268_/D in net _0043_.
+[WARNING EST-0026] Missing route to pin _1054_/X in net _0043_.
+[WARNING EST-0026] Missing route to pin _1268_/D in net _0043_.
+[WARNING EST-0026] Missing route to pin _1054_/X in net _0043_.
+[WARNING EST-0026] Missing route to pin _1268_/D in net _0043_.
+[WARNING EST-0026] Missing route to pin _1054_/X in net _0043_.
+[WARNING EST-0026] Missing route to pin _1268_/D in net _0043_.
+[WARNING EST-0026] Missing route to pin _1054_/X in net _0043_.
+[WARNING EST-0026] Missing route to pin _1268_/D in net _0043_.
+[WARNING EST-0026] Missing route to pin _1054_/X in net _0043_.
+[WARNING EST-0026] Missing route to pin _1268_/D in net _0043_.
+[WARNING EST-0026] Missing route to pin _1054_/X in net _0043_.
+[WARNING EST-0026] Missing route to pin _1269_/D in net _0044_.
+[WARNING EST-0026] Missing route to pin _1055_/X in net _0044_.
+[WARNING EST-0026] Missing route to pin _1269_/D in net _0044_.
+[WARNING EST-0026] Missing route to pin _1055_/X in net _0044_.
+[WARNING EST-0026] Missing route to pin _1269_/D in net _0044_.
+[WARNING EST-0026] Missing route to pin _1055_/X in net _0044_.
+[WARNING EST-0026] Missing route to pin _1269_/D in net _0044_.
+[WARNING EST-0026] Missing route to pin _1055_/X in net _0044_.
+[WARNING EST-0026] Missing route to pin _1269_/D in net _0044_.
+[WARNING EST-0026] Missing route to pin _1055_/X in net _0044_.
+[WARNING EST-0026] Missing route to pin _1269_/D in net _0044_.
+[WARNING EST-0026] Missing route to pin _1055_/X in net _0044_.
+[WARNING EST-0026] Missing route to pin _1269_/D in net _0044_.
+[WARNING EST-0026] Missing route to pin _1055_/X in net _0044_.
+[WARNING EST-0026] Missing route to pin _1269_/D in net _0044_.
+[WARNING EST-0026] Missing route to pin _1055_/X in net _0044_.
+[WARNING EST-0026] Missing route to pin _1269_/D in net _0044_.
+[WARNING EST-0026] Missing route to pin _1055_/X in net _0044_.
+[WARNING EST-0026] Missing route to pin hold355/A in net _0045_.
+[WARNING EST-0026] Missing route to pin _1056_/X in net _0045_.
+[WARNING EST-0026] Missing route to pin hold355/A in net _0045_.
+[WARNING EST-0026] Missing route to pin _1056_/X in net _0045_.
+[WARNING EST-0026] Missing route to pin hold355/A in net _0045_.
+[WARNING EST-0026] Missing route to pin _1056_/X in net _0045_.
+[WARNING EST-0026] Missing route to pin hold355/A in net _0045_.
+[WARNING EST-0026] Missing route to pin _1056_/X in net _0045_.
+[WARNING EST-0026] Missing route to pin hold355/A in net _0045_.
+[WARNING EST-0026] Missing route to pin _1056_/X in net _0045_.
+[WARNING EST-0026] Missing route to pin hold355/A in net _0045_.
+[WARNING EST-0026] Missing route to pin _1056_/X in net _0045_.
+[WARNING EST-0026] Missing route to pin hold355/A in net _0045_.
+[WARNING EST-0026] Missing route to pin _1056_/X in net _0045_.
+[WARNING EST-0026] Missing route to pin hold355/A in net _0045_.
+[WARNING EST-0026] Missing route to pin _1056_/X in net _0045_.
+[WARNING EST-0026] Missing route to pin hold355/A in net _0045_.
+[WARNING EST-0026] Missing route to pin _1056_/X in net _0045_.
+[WARNING EST-0026] Missing route to pin _1271_/D in net _0046_.
+[WARNING EST-0026] Missing route to pin _1060_/Y in net _0046_.
+[WARNING EST-0026] Missing route to pin _1271_/D in net _0046_.
+[WARNING EST-0026] Missing route to pin _1060_/Y in net _0046_.
+[WARNING EST-0026] Missing route to pin _1271_/D in net _0046_.
+[WARNING EST-0026] Missing route to pin _1060_/Y in net _0046_.
+[WARNING EST-0026] Missing route to pin _1271_/D in net _0046_.
+[WARNING EST-0026] Missing route to pin _1060_/Y in net _0046_.
+[WARNING EST-0026] Missing route to pin _1271_/D in net _0046_.
+[WARNING EST-0026] Missing route to pin _1060_/Y in net _0046_.
+[WARNING EST-0026] Missing route to pin _1271_/D in net _0046_.
+[WARNING EST-0026] Missing route to pin _1060_/Y in net _0046_.
+[WARNING EST-0026] Missing route to pin _1271_/D in net _0046_.
+[WARNING EST-0026] Missing route to pin _1060_/Y in net _0046_.
+[WARNING EST-0026] Missing route to pin _1271_/D in net _0046_.
+[WARNING EST-0026] Missing route to pin _1060_/Y in net _0046_.
+[WARNING EST-0026] Missing route to pin _1271_/D in net _0046_.
+[WARNING EST-0026] Missing route to pin _1060_/Y in net _0046_.
+[WARNING EST-0026] Missing route to pin hold353/A in net _0047_.
+[WARNING EST-0026] Missing route to pin _1061_/X in net _0047_.
+[WARNING EST-0026] Missing route to pin hold353/A in net _0047_.
+[WARNING EST-0026] Missing route to pin _1061_/X in net _0047_.
+[WARNING EST-0026] Missing route to pin hold353/A in net _0047_.
+[WARNING EST-0026] Missing route to pin _1061_/X in net _0047_.
+[WARNING EST-0026] Missing route to pin hold353/A in net _0047_.
+[WARNING EST-0026] Missing route to pin _1061_/X in net _0047_.
+[WARNING EST-0026] Missing route to pin hold353/A in net _0047_.
+[WARNING EST-0026] Missing route to pin _1061_/X in net _0047_.
+[WARNING EST-0026] Missing route to pin hold353/A in net _0047_.
+[WARNING EST-0026] Missing route to pin _1061_/X in net _0047_.
+[WARNING EST-0026] Missing route to pin hold353/A in net _0047_.
+[WARNING EST-0026] Missing route to pin _1061_/X in net _0047_.
+[WARNING EST-0026] Missing route to pin hold353/A in net _0047_.
+[WARNING EST-0026] Missing route to pin _1061_/X in net _0047_.
+[WARNING EST-0026] Missing route to pin hold353/A in net _0047_.
+[WARNING EST-0026] Missing route to pin _1061_/X in net _0047_.
+[WARNING EST-0026] Missing route to pin _1276_/D in net _0051_.
+[WARNING EST-0026] Missing route to pin _1071_/X in net _0051_.
+[WARNING EST-0026] Missing route to pin _1276_/D in net _0051_.
+[WARNING EST-0026] Missing route to pin _1071_/X in net _0051_.
+[WARNING EST-0026] Missing route to pin _1276_/D in net _0051_.
+[WARNING EST-0026] Missing route to pin _1071_/X in net _0051_.
+[WARNING EST-0026] Missing route to pin _1276_/D in net _0051_.
+[WARNING EST-0026] Missing route to pin _1071_/X in net _0051_.
+[WARNING EST-0026] Missing route to pin _1276_/D in net _0051_.
+[WARNING EST-0026] Missing route to pin _1071_/X in net _0051_.
+[WARNING EST-0026] Missing route to pin _1276_/D in net _0051_.
+[WARNING EST-0026] Missing route to pin _1071_/X in net _0051_.
+[WARNING EST-0026] Missing route to pin _1276_/D in net _0051_.
+[WARNING EST-0026] Missing route to pin _1071_/X in net _0051_.
+[WARNING EST-0026] Missing route to pin _1276_/D in net _0051_.
+[WARNING EST-0026] Missing route to pin _1071_/X in net _0051_.
+[WARNING EST-0026] Missing route to pin _1276_/D in net _0051_.
+[WARNING EST-0026] Missing route to pin _1071_/X in net _0051_.
+[WARNING EST-0026] Missing route to pin _1277_/D in net _0052_.
+[WARNING EST-0026] Missing route to pin _1075_/X in net _0052_.
+[WARNING EST-0026] Missing route to pin _1277_/D in net _0052_.
+[WARNING EST-0026] Missing route to pin _1075_/X in net _0052_.
+[WARNING EST-0026] Missing route to pin _1277_/D in net _0052_.
+[WARNING EST-0026] Missing route to pin _1075_/X in net _0052_.
+[WARNING EST-0026] Missing route to pin _1277_/D in net _0052_.
+[WARNING EST-0026] Missing route to pin _1075_/X in net _0052_.
+[WARNING EST-0026] Missing route to pin _1277_/D in net _0052_.
+[WARNING EST-0026] Missing route to pin _1075_/X in net _0052_.
+[WARNING EST-0026] Missing route to pin _1277_/D in net _0052_.
+[WARNING EST-0026] Missing route to pin _1075_/X in net _0052_.
+[WARNING EST-0026] Missing route to pin _1277_/D in net _0052_.
+[WARNING EST-0026] Missing route to pin _1075_/X in net _0052_.
+[WARNING EST-0026] Missing route to pin _1277_/D in net _0052_.
+[WARNING EST-0026] Missing route to pin _1075_/X in net _0052_.
+[WARNING EST-0026] Missing route to pin _1277_/D in net _0052_.
+[WARNING EST-0026] Missing route to pin _1075_/X in net _0052_.
+[WARNING EST-0026] Missing route to pin _1278_/D in net _0053_.
+[WARNING EST-0026] Missing route to pin _1078_/X in net _0053_.
+[WARNING EST-0026] Missing route to pin _1278_/D in net _0053_.
+[WARNING EST-0026] Missing route to pin _1078_/X in net _0053_.
+[WARNING EST-0026] Missing route to pin _1278_/D in net _0053_.
+[WARNING EST-0026] Missing route to pin _1078_/X in net _0053_.
+[WARNING EST-0026] Missing route to pin _1278_/D in net _0053_.
+[WARNING EST-0026] Missing route to pin _1078_/X in net _0053_.
+[WARNING EST-0026] Missing route to pin _1278_/D in net _0053_.
+[WARNING EST-0026] Missing route to pin _1078_/X in net _0053_.
+[WARNING EST-0026] Missing route to pin _1278_/D in net _0053_.
+[WARNING EST-0026] Missing route to pin _1078_/X in net _0053_.
+[WARNING EST-0026] Missing route to pin _1278_/D in net _0053_.
+[WARNING EST-0026] Missing route to pin _1078_/X in net _0053_.
+[WARNING EST-0026] Missing route to pin _1278_/D in net _0053_.
+[WARNING EST-0026] Missing route to pin _1078_/X in net _0053_.
+[WARNING EST-0026] Missing route to pin _1278_/D in net _0053_.
+[WARNING EST-0026] Missing route to pin _1078_/X in net _0053_.
+[WARNING EST-0026] Missing route to pin _1279_/D in net _0054_.
+[WARNING EST-0026] Missing route to pin _1080_/X in net _0054_.
+[WARNING EST-0026] Missing route to pin _1279_/D in net _0054_.
+[WARNING EST-0026] Missing route to pin _1080_/X in net _0054_.
+[WARNING EST-0026] Missing route to pin _1279_/D in net _0054_.
+[WARNING EST-0026] Missing route to pin _1080_/X in net _0054_.
+[WARNING EST-0026] Missing route to pin _1279_/D in net _0054_.
+[WARNING EST-0026] Missing route to pin _1080_/X in net _0054_.
+[WARNING EST-0026] Missing route to pin _1279_/D in net _0054_.
+[WARNING EST-0026] Missing route to pin _1080_/X in net _0054_.
+[WARNING EST-0026] Missing route to pin _1279_/D in net _0054_.
+[WARNING EST-0026] Missing route to pin _1080_/X in net _0054_.
+[WARNING EST-0026] Missing route to pin _1279_/D in net _0054_.
+[WARNING EST-0026] Missing route to pin _1080_/X in net _0054_.
+[WARNING EST-0026] Missing route to pin _1279_/D in net _0054_.
+[WARNING EST-0026] Missing route to pin _1080_/X in net _0054_.
+[WARNING EST-0026] Missing route to pin _1279_/D in net _0054_.
+[WARNING EST-0026] Missing route to pin _1080_/X in net _0054_.
+[WARNING EST-0026] Missing route to pin _1280_/D in net _0055_.
+[WARNING EST-0026] Missing route to pin _1083_/Y in net _0055_.
+[WARNING EST-0026] Missing route to pin _1280_/D in net _0055_.
+[WARNING EST-0026] Missing route to pin _1083_/Y in net _0055_.
+[WARNING EST-0026] Missing route to pin _1280_/D in net _0055_.
+[WARNING EST-0026] Missing route to pin _1083_/Y in net _0055_.
+[WARNING EST-0026] Missing route to pin _1280_/D in net _0055_.
+[WARNING EST-0026] Missing route to pin _1083_/Y in net _0055_.
+[WARNING EST-0026] Missing route to pin _1280_/D in net _0055_.
+[WARNING EST-0026] Missing route to pin _1083_/Y in net _0055_.
+[WARNING EST-0026] Missing route to pin _1280_/D in net _0055_.
+[WARNING EST-0026] Missing route to pin _1083_/Y in net _0055_.
+[WARNING EST-0026] Missing route to pin _1280_/D in net _0055_.
+[WARNING EST-0026] Missing route to pin _1083_/Y in net _0055_.
+[WARNING EST-0026] Missing route to pin _1280_/D in net _0055_.
+[WARNING EST-0026] Missing route to pin _1083_/Y in net _0055_.
+[WARNING EST-0026] Missing route to pin _1280_/D in net _0055_.
+[WARNING EST-0026] Missing route to pin _1083_/Y in net _0055_.
+[WARNING EST-0026] Missing route to pin _1281_/D in net _0056_.
+[WARNING EST-0026] Missing route to pin _1086_/X in net _0056_.
+[WARNING EST-0026] Missing route to pin _1281_/D in net _0056_.
+[WARNING EST-0026] Missing route to pin _1086_/X in net _0056_.
+[WARNING EST-0026] Missing route to pin _1281_/D in net _0056_.
+[WARNING EST-0026] Missing route to pin _1086_/X in net _0056_.
+[WARNING EST-0026] Missing route to pin _1281_/D in net _0056_.
+[WARNING EST-0026] Missing route to pin _1086_/X in net _0056_.
+[WARNING EST-0026] Missing route to pin _1281_/D in net _0056_.
+[WARNING EST-0026] Missing route to pin _1086_/X in net _0056_.
+[WARNING EST-0026] Missing route to pin _1281_/D in net _0056_.
+[WARNING EST-0026] Missing route to pin _1086_/X in net _0056_.
+[WARNING EST-0026] Missing route to pin _1281_/D in net _0056_.
+[WARNING EST-0026] Missing route to pin _1086_/X in net _0056_.
+[WARNING EST-0026] Missing route to pin _1281_/D in net _0056_.
+[WARNING EST-0026] Missing route to pin _1086_/X in net _0056_.
+[WARNING EST-0026] Missing route to pin _1281_/D in net _0056_.
+[WARNING EST-0026] Missing route to pin _1086_/X in net _0056_.
+[WARNING EST-0026] Missing route to pin _1282_/D in net _0057_.
+[WARNING EST-0026] Missing route to pin _1087_/X in net _0057_.
+[WARNING EST-0026] Missing route to pin _1282_/D in net _0057_.
+[WARNING EST-0026] Missing route to pin _1087_/X in net _0057_.
+[WARNING EST-0026] Missing route to pin _1282_/D in net _0057_.
+[WARNING EST-0026] Missing route to pin _1087_/X in net _0057_.
+[WARNING EST-0026] Missing route to pin _1282_/D in net _0057_.
+[WARNING EST-0026] Missing route to pin _1087_/X in net _0057_.
+[WARNING EST-0026] Missing route to pin _1282_/D in net _0057_.
+[WARNING EST-0026] Missing route to pin _1087_/X in net _0057_.
+[WARNING EST-0026] Missing route to pin _1282_/D in net _0057_.
+[WARNING EST-0026] Missing route to pin _1087_/X in net _0057_.
+[WARNING EST-0026] Missing route to pin _1282_/D in net _0057_.
+[WARNING EST-0026] Missing route to pin _1087_/X in net _0057_.
+[WARNING EST-0026] Missing route to pin _1282_/D in net _0057_.
+[WARNING EST-0026] Missing route to pin _1087_/X in net _0057_.
+[WARNING EST-0026] Missing route to pin _1282_/D in net _0057_.
+[WARNING EST-0026] Missing route to pin _1087_/X in net _0057_.
+[WARNING EST-0026] Missing route to pin hold357/A in net _0058_.
+[WARNING EST-0026] Missing route to pin _1091_/X in net _0058_.
+[WARNING EST-0026] Missing route to pin hold357/A in net _0058_.
+[WARNING EST-0026] Missing route to pin _1091_/X in net _0058_.
+[WARNING EST-0026] Missing route to pin hold357/A in net _0058_.
+[WARNING EST-0026] Missing route to pin _1091_/X in net _0058_.
+[WARNING EST-0026] Missing route to pin hold357/A in net _0058_.
+[WARNING EST-0026] Missing route to pin _1091_/X in net _0058_.
+[WARNING EST-0026] Missing route to pin hold357/A in net _0058_.
+[WARNING EST-0026] Missing route to pin _1091_/X in net _0058_.
+[WARNING EST-0026] Missing route to pin hold357/A in net _0058_.
+[WARNING EST-0026] Missing route to pin _1091_/X in net _0058_.
+[WARNING EST-0026] Missing route to pin hold357/A in net _0058_.
+[WARNING EST-0026] Missing route to pin _1091_/X in net _0058_.
+[WARNING EST-0026] Missing route to pin hold357/A in net _0058_.
+[WARNING EST-0026] Missing route to pin _1091_/X in net _0058_.
+[WARNING EST-0026] Missing route to pin hold357/A in net _0058_.
+[WARNING EST-0026] Missing route to pin _1091_/X in net _0058_.
+[WARNING EST-0026] Missing route to pin wire478/A in net _0059_.
+[WARNING EST-0026] Missing route to pin _1092_/X in net _0059_.
+[WARNING EST-0026] Missing route to pin wire478/A in net _0059_.
+[WARNING EST-0026] Missing route to pin _1092_/X in net _0059_.
+[WARNING EST-0026] Missing route to pin wire478/A in net _0059_.
+[WARNING EST-0026] Missing route to pin _1092_/X in net _0059_.
+[WARNING EST-0026] Missing route to pin wire478/A in net _0059_.
+[WARNING EST-0026] Missing route to pin _1092_/X in net _0059_.
+[WARNING EST-0026] Missing route to pin wire478/A in net _0059_.
+[WARNING EST-0026] Missing route to pin _1092_/X in net _0059_.
+[WARNING EST-0026] Missing route to pin wire478/A in net _0059_.
+[WARNING EST-0026] Missing route to pin _1092_/X in net _0059_.
+[WARNING EST-0026] Missing route to pin wire478/A in net _0059_.
+[WARNING EST-0026] Missing route to pin _1092_/X in net _0059_.
+[WARNING EST-0026] Missing route to pin wire478/A in net _0059_.
+[WARNING EST-0026] Missing route to pin _1092_/X in net _0059_.
+[WARNING EST-0026] Missing route to pin wire478/A in net _0059_.
+[WARNING EST-0026] Missing route to pin _1092_/X in net _0059_.
+[WARNING EST-0026] Missing route to pin hold341/A in net _0060_.
+[WARNING EST-0026] Missing route to pin _1093_/X in net _0060_.
+[WARNING EST-0026] Missing route to pin hold341/A in net _0060_.
+[WARNING EST-0026] Missing route to pin _1093_/X in net _0060_.
+[WARNING EST-0026] Missing route to pin hold341/A in net _0060_.
+[WARNING EST-0026] Missing route to pin _1093_/X in net _0060_.
+[WARNING EST-0026] Missing route to pin hold341/A in net _0060_.
+[WARNING EST-0026] Missing route to pin _1093_/X in net _0060_.
+[WARNING EST-0026] Missing route to pin hold341/A in net _0060_.
+[WARNING EST-0026] Missing route to pin _1093_/X in net _0060_.
+[WARNING EST-0026] Missing route to pin hold341/A in net _0060_.
+[WARNING EST-0026] Missing route to pin _1093_/X in net _0060_.
+[WARNING EST-0026] Missing route to pin hold341/A in net _0060_.
+[WARNING EST-0026] Missing route to pin _1093_/X in net _0060_.
+[WARNING EST-0026] Missing route to pin hold341/A in net _0060_.
+[WARNING EST-0026] Missing route to pin _1093_/X in net _0060_.
+[WARNING EST-0026] Missing route to pin hold341/A in net _0060_.
+[WARNING EST-0026] Missing route to pin _1093_/X in net _0060_.
+[WARNING EST-0026] Missing route to pin hold349/A in net _0061_.
+[WARNING EST-0026] Missing route to pin _1094_/X in net _0061_.
+[WARNING EST-0026] Missing route to pin hold349/A in net _0061_.
+[WARNING EST-0026] Missing route to pin _1094_/X in net _0061_.
+[WARNING EST-0026] Missing route to pin hold349/A in net _0061_.
+[WARNING EST-0026] Missing route to pin _1094_/X in net _0061_.
+[WARNING EST-0026] Missing route to pin hold349/A in net _0061_.
+[WARNING EST-0026] Missing route to pin _1094_/X in net _0061_.
+[WARNING EST-0026] Missing route to pin hold349/A in net _0061_.
+[WARNING EST-0026] Missing route to pin _1094_/X in net _0061_.
+[WARNING EST-0026] Missing route to pin hold349/A in net _0061_.
+[WARNING EST-0026] Missing route to pin _1094_/X in net _0061_.
+[WARNING EST-0026] Missing route to pin hold349/A in net _0061_.
+[WARNING EST-0026] Missing route to pin _1094_/X in net _0061_.
+[WARNING EST-0026] Missing route to pin hold349/A in net _0061_.
+[WARNING EST-0026] Missing route to pin _1094_/X in net _0061_.
+[WARNING EST-0026] Missing route to pin hold349/A in net _0061_.
+[WARNING EST-0026] Missing route to pin _1094_/X in net _0061_.
+[WARNING EST-0026] Missing route to pin hold343/A in net _0062_.
+[WARNING EST-0026] Missing route to pin _1095_/X in net _0062_.
+[WARNING EST-0026] Missing route to pin hold343/A in net _0062_.
+[WARNING EST-0026] Missing route to pin _1095_/X in net _0062_.
+[WARNING EST-0026] Missing route to pin hold343/A in net _0062_.
+[WARNING EST-0026] Missing route to pin _1095_/X in net _0062_.
+[WARNING EST-0026] Missing route to pin hold343/A in net _0062_.
+[WARNING EST-0026] Missing route to pin _1095_/X in net _0062_.
+[WARNING EST-0026] Missing route to pin hold343/A in net _0062_.
+[WARNING EST-0026] Missing route to pin _1095_/X in net _0062_.
+[WARNING EST-0026] Missing route to pin hold343/A in net _0062_.
+[WARNING EST-0026] Missing route to pin _1095_/X in net _0062_.
+[WARNING EST-0026] Missing route to pin hold343/A in net _0062_.
+[WARNING EST-0026] Missing route to pin _1095_/X in net _0062_.
+[WARNING EST-0026] Missing route to pin hold343/A in net _0062_.
+[WARNING EST-0026] Missing route to pin _1095_/X in net _0062_.
+[WARNING EST-0026] Missing route to pin hold343/A in net _0062_.
+[WARNING EST-0026] Missing route to pin _1095_/X in net _0062_.
+[WARNING EST-0026] Missing route to pin _1288_/D in net _0063_.
+[WARNING EST-0026] Missing route to pin _1106_/X in net _0063_.
+[WARNING EST-0026] Missing route to pin _1288_/D in net _0063_.
+[WARNING EST-0026] Missing route to pin _1106_/X in net _0063_.
+[WARNING EST-0026] Missing route to pin _1288_/D in net _0063_.
+[WARNING EST-0026] Missing route to pin _1106_/X in net _0063_.
+[WARNING EST-0026] Missing route to pin _1288_/D in net _0063_.
+[WARNING EST-0026] Missing route to pin _1106_/X in net _0063_.
+[WARNING EST-0026] Missing route to pin _1288_/D in net _0063_.
+[WARNING EST-0026] Missing route to pin _1106_/X in net _0063_.
+[WARNING EST-0026] Missing route to pin _1288_/D in net _0063_.
+[WARNING EST-0026] Missing route to pin _1106_/X in net _0063_.
+[WARNING EST-0026] Missing route to pin _1288_/D in net _0063_.
+[WARNING EST-0026] Missing route to pin _1106_/X in net _0063_.
+[WARNING EST-0026] Missing route to pin _1288_/D in net _0063_.
+[WARNING EST-0026] Missing route to pin _1106_/X in net _0063_.
+[WARNING EST-0026] Missing route to pin _1288_/D in net _0063_.
+[WARNING EST-0026] Missing route to pin _1106_/X in net _0063_.
+[WARNING EST-0026] Missing route to pin _1289_/D in net _0064_.
+[WARNING EST-0026] Missing route to pin _1114_/X in net _0064_.
+[WARNING EST-0026] Missing route to pin _1289_/D in net _0064_.
+[WARNING EST-0026] Missing route to pin _1114_/X in net _0064_.
+[WARNING EST-0026] Missing route to pin _1289_/D in net _0064_.
+[WARNING EST-0026] Missing route to pin _1114_/X in net _0064_.
+[WARNING EST-0026] Missing route to pin _1289_/D in net _0064_.
+[WARNING EST-0026] Missing route to pin _1114_/X in net _0064_.
+[WARNING EST-0026] Missing route to pin _1289_/D in net _0064_.
+[WARNING EST-0026] Missing route to pin _1114_/X in net _0064_.
+[WARNING EST-0026] Missing route to pin _1289_/D in net _0064_.
+[WARNING EST-0026] Missing route to pin _1114_/X in net _0064_.
+[WARNING EST-0026] Missing route to pin _1289_/D in net _0064_.
+[WARNING EST-0026] Missing route to pin _1114_/X in net _0064_.
+[WARNING EST-0026] Missing route to pin _1289_/D in net _0064_.
+[WARNING EST-0026] Missing route to pin _1114_/X in net _0064_.
+[WARNING EST-0026] Missing route to pin _1289_/D in net _0064_.
+[WARNING EST-0026] Missing route to pin _1114_/X in net _0064_.
+[WARNING EST-0026] Missing route to pin _1290_/D in net _0065_.
+[WARNING EST-0026] Missing route to pin _1119_/X in net _0065_.
+[WARNING EST-0026] Missing route to pin _1290_/D in net _0065_.
+[WARNING EST-0026] Missing route to pin _1119_/X in net _0065_.
+[WARNING EST-0026] Missing route to pin _1290_/D in net _0065_.
+[WARNING EST-0026] Missing route to pin _1119_/X in net _0065_.
+[WARNING EST-0026] Missing route to pin _1290_/D in net _0065_.
+[WARNING EST-0026] Missing route to pin _1119_/X in net _0065_.
+[WARNING EST-0026] Missing route to pin _1290_/D in net _0065_.
+[WARNING EST-0026] Missing route to pin _1119_/X in net _0065_.
+[WARNING EST-0026] Missing route to pin _1290_/D in net _0065_.
+[WARNING EST-0026] Missing route to pin _1119_/X in net _0065_.
+[WARNING EST-0026] Missing route to pin _1290_/D in net _0065_.
+[WARNING EST-0026] Missing route to pin _1119_/X in net _0065_.
+[WARNING EST-0026] Missing route to pin _1290_/D in net _0065_.
+[WARNING EST-0026] Missing route to pin _1119_/X in net _0065_.
+[WARNING EST-0026] Missing route to pin _1290_/D in net _0065_.
+[WARNING EST-0026] Missing route to pin _1119_/X in net _0065_.
+[WARNING EST-0026] Missing route to pin _1291_/D in net _0066_.
+[WARNING EST-0026] Missing route to pin _1124_/X in net _0066_.
+[WARNING EST-0026] Missing route to pin _1291_/D in net _0066_.
+[WARNING EST-0026] Missing route to pin _1124_/X in net _0066_.
+[WARNING EST-0026] Missing route to pin _1291_/D in net _0066_.
+[WARNING EST-0026] Missing route to pin _1124_/X in net _0066_.
+[WARNING EST-0026] Missing route to pin _1291_/D in net _0066_.
+[WARNING EST-0026] Missing route to pin _1124_/X in net _0066_.
+[WARNING EST-0026] Missing route to pin _1291_/D in net _0066_.
+[WARNING EST-0026] Missing route to pin _1124_/X in net _0066_.
+[WARNING EST-0026] Missing route to pin _1291_/D in net _0066_.
+[WARNING EST-0026] Missing route to pin _1124_/X in net _0066_.
+[WARNING EST-0026] Missing route to pin _1291_/D in net _0066_.
+[WARNING EST-0026] Missing route to pin _1124_/X in net _0066_.
+[WARNING EST-0026] Missing route to pin _1291_/D in net _0066_.
+[WARNING EST-0026] Missing route to pin _1124_/X in net _0066_.
+[WARNING EST-0026] Missing route to pin _1291_/D in net _0066_.
+[WARNING EST-0026] Missing route to pin _1124_/X in net _0066_.
+[WARNING EST-0026] Missing route to pin _1292_/D in net _0067_.
+[WARNING EST-0026] Missing route to pin _1127_/X in net _0067_.
+[WARNING EST-0026] Missing route to pin _1292_/D in net _0067_.
+[WARNING EST-0026] Missing route to pin _1127_/X in net _0067_.
+[WARNING EST-0026] Missing route to pin _1292_/D in net _0067_.
+[WARNING EST-0026] Missing route to pin _1127_/X in net _0067_.
+[WARNING EST-0026] Missing route to pin _1292_/D in net _0067_.
+[WARNING EST-0026] Missing route to pin _1127_/X in net _0067_.
+[WARNING EST-0026] Missing route to pin _1292_/D in net _0067_.
+[WARNING EST-0026] Missing route to pin _1127_/X in net _0067_.
+[WARNING EST-0026] Missing route to pin _1292_/D in net _0067_.
+[WARNING EST-0026] Missing route to pin _1127_/X in net _0067_.
+[WARNING EST-0026] Missing route to pin _1292_/D in net _0067_.
+[WARNING EST-0026] Missing route to pin _1127_/X in net _0067_.
+[WARNING EST-0026] Missing route to pin _1292_/D in net _0067_.
+[WARNING EST-0026] Missing route to pin _1127_/X in net _0067_.
+[WARNING EST-0026] Missing route to pin _1292_/D in net _0067_.
+[WARNING EST-0026] Missing route to pin _1127_/X in net _0067_.
+[WARNING EST-0026] Missing route to pin _1293_/D in net _0068_.
+[WARNING EST-0026] Missing route to pin _1128_/X in net _0068_.
+[WARNING EST-0026] Missing route to pin _1293_/D in net _0068_.
+[WARNING EST-0026] Missing route to pin _1128_/X in net _0068_.
+[WARNING EST-0026] Missing route to pin _1293_/D in net _0068_.
+[WARNING EST-0026] Missing route to pin _1128_/X in net _0068_.
+[WARNING EST-0026] Missing route to pin _1293_/D in net _0068_.
+[WARNING EST-0026] Missing route to pin _1128_/X in net _0068_.
+[WARNING EST-0026] Missing route to pin _1293_/D in net _0068_.
+[WARNING EST-0026] Missing route to pin _1128_/X in net _0068_.
+[WARNING EST-0026] message limit (1000) reached. This message will no longer print.
+[INFO GRT-0102] Start extra iteration 4/50
+[INFO GRT-0102] Start extra iteration 5/50
+[INFO GRT-0102] Start extra iteration 6/50
+[INFO GRT-0102] Start extra iteration 7/50
+[INFO GRT-0102] Start extra iteration 8/50
+[INFO GRT-0102] Start extra iteration 9/50
+[INFO GRT-0102] Start extra iteration 10/50
+[INFO GRT-0102] Start extra iteration 11/50
+[INFO GRT-0102] Start extra iteration 12/50
+[INFO GRT-0102] Start extra iteration 13/50
+[INFO GRT-0102] Start extra iteration 14/50
+[INFO GRT-0102] Start extra iteration 15/50
+[INFO GRT-0102] Start extra iteration 16/50
+[INFO GRT-0102] Start extra iteration 17/50
+[INFO GRT-0102] Start extra iteration 18/50
+[INFO GRT-0102] Start extra iteration 19/50
+[INFO GRT-0102] Start extra iteration 20/50
+[INFO GRT-0102] Start extra iteration 21/50
+[INFO GRT-0102] Start extra iteration 22/50
+[INFO GRT-0102] Start extra iteration 23/50
+[INFO GRT-0102] Start extra iteration 24/50
+[INFO GRT-0102] Start extra iteration 25/50
+[INFO GRT-0102] Start extra iteration 26/50
+[INFO GRT-0102] Start extra iteration 27/50
+[INFO GRT-0102] Start extra iteration 28/50
+[INFO GRT-0102] Start extra iteration 29/50
+[INFO GRT-0102] Start extra iteration 30/50
+[INFO GRT-0102] Start extra iteration 31/50
+[INFO GRT-0102] Start extra iteration 32/50
+[INFO GRT-0102] Start extra iteration 33/50
+[INFO GRT-0102] Start extra iteration 34/50
+[INFO GRT-0102] Start extra iteration 35/50
+[INFO GRT-0102] Start extra iteration 36/50
+[INFO GRT-0102] Start extra iteration 37/50
+[INFO GRT-0102] Start extra iteration 38/50
+[INFO GRT-0102] Start extra iteration 39/50
+[INFO GRT-0102] Start extra iteration 40/50
+[INFO GRT-0102] Start extra iteration 41/50
+[INFO GRT-0102] Start extra iteration 42/50
+[INFO GRT-0102] Start extra iteration 43/50
+[INFO GRT-0102] Start extra iteration 44/50
+[INFO GRT-0102] Start extra iteration 45/50
+[INFO GRT-0102] Start extra iteration 46/50
+[INFO GRT-0102] Start extra iteration 47/50
+[INFO GRT-0102] Start extra iteration 48/50
+[INFO GRT-0102] Start extra iteration 49/50
+[INFO GRT-0102] Start extra iteration 50/50
+[INFO GRT-0197] Via related to pin nodes: 8399
+[INFO GRT-0198] Via related Steiner nodes: 172
+[INFO GRT-0199] Via filling finished.
+[INFO GRT-0111] Final number of vias: 11577
+[INFO GRT-0112] Final usage 3D: 41505
+
+[INFO GRT-0096] Final congestion report:
+Layer         Resource        Demand        Usage (%)    Max H / Max V / Total Overflow
+---------------------------------------------------------------------------------------
+li1                  0             0            0.00%             0 /  0 /  0
+met1              2980          2281           76.54%             0 /  0 /  0
+met2              3150          2542           80.70%             0 /  1 /  2
+met3              2336          1293           55.35%             1 /  0 /  3
+met4              1455           658           45.22%             0 /  1 /  1
+---------------------------------------------------------------------------------------
+Total             9921          6774           68.28%             1 /  2 /  6
+
+[INFO GRT-0018] Total wirelength: 73761 um
+[INFO GRT-0014] Routed nets: 1369
+[WARNING GRT-0704] Try reduce the layer adjustment from 30.000002% to 25%
+[WARNING GRT-0115] Global routing finished with congestion. Check the congestion regions in the DRC Viewer.
+[INFO GRT-0303] Global routing runtime = 00:00:05
+Setting global connections for newly added cells…
+[INFO] Setting global connections...
+[INFO ODB-0403] 92 connections made, 0 conflicts skipped.
+Updating metrics…
+Cell type report:                       Count       Area
+  Fill cell                                78     292.78
+  Tap cell                                225     281.52
+  Buffer                                    4      20.02
+  Clock buffer                            128    1516.45
+  Timing Repair Buffer                    475    2396.05
+  Inverter                                 17      63.81
+  Sequential cell                         152    3848.69
+  Multi-Input combinational cell          616    5970.73
+  Total                                  1695   14390.05
+Writing OpenROAD database to '/home/ubuntu/workspace/b86d908a-64f5-4b46-a965-a7921e7fdbc9/runs/RUN_2026-11-30_12-19-33/41-openroad-repairdesignpostgrt/tt_um_tinylearn.odb'…
+Writing netlist to '/home/ubuntu/workspace/b86d908a-64f5-4b46-a965-a7921e7fdbc9/runs/RUN_2026-11-30_12-19-33/41-openroad-repairdesignpostgrt/tt_um_tinylearn.nl.v'…
+Writing powered netlist to '/home/ubuntu/workspace/b86d908a-64f5-4b46-a965-a7921e7fdbc9/runs/RUN_2026-11-30_12-19-33/41-openroad-repairdesignpostgrt/tt_um_tinylearn.pnl.v'…
+Writing layout to '/home/ubuntu/workspace/b86d908a-64f5-4b46-a965-a7921e7fdbc9/runs/RUN_2026-11-30_12-19-33/41-openroad-repairdesignpostgrt/tt_um_tinylearn.def'…
+Writing timing constraints to '/home/ubuntu/workspace/b86d908a-64f5-4b46-a965-a7921e7fdbc9/runs/RUN_2026-11-30_12-19-33/41-openroad-repairdesignpostgrt/tt_um_tinylearn.sdc'…

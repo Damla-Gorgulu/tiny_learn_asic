@@ -1,0 +1,12 @@
+PASS: zero frame
+PASS: full-on frame
+PASS: exact threshold boundary (31 vs 32)
+PASS: bottom-right block produces bit15
+PASS: incomplete frame blocks execute
+PASS: invalid grayscale rejected
+PASS: fresh frame after aborted reception
+PASS: on-chip training through raw grayscale input
+PASS: post-training inference and retained model
+PASS: old direct 4x4 mode preserved
+ALL 10 PREPROCESS + TRAINING CHECKS PASSED
+tb/tb_v3_preprocess.v:168: $finish called at 9986000 (1ps)
